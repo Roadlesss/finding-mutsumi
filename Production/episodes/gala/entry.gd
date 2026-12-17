@@ -174,14 +174,14 @@ func _areas():
 		winter_drops[1].visible=front_open<.998
 		winter_drops[0].position.y=6.2*rear_open
 		winter_drops[1].position.y=6.2*front_open
-	var gate=(int(breakout.active)*1024+int(curtain_open)*512+int(pos.z> -117.)*128+int(pos.z> -53.)+int(pos.z> -145.)*2+int(pos.z< -33.)*4+int(pos.z< -66.)*8+section*16)
+	var gate=(int(breakout.active)*2048+int(curtain_open)*1024+int(pos.z> -117.)*512+int(pos.z> -38.)+int(pos.z> -90.5)*2+int(pos.z< -42.)*4+int(pos.z> -154.)*8+int(pos.z< -80.)*16+section*32)
 	if _near_set==gate:return
 	_near_set=gate
-	reception.visible=pos.z> -53.
-	rink.visible=pos.z> -145.
-	salon.visible=pos.z< -33. and not breakout.active
+	reception.visible=pos.z> -38.
+	rink.visible=pos.z> -90.5
+	salon.visible=pos.z< -42. and pos.z> -154. and not breakout.active
 	loge.hall.visible=section==APPLAUSE and curtain_open
-	scene.visible=pos.z< -66.
+	scene.visible=pos.z< -80.
 	cart.visible=pos.z> -117.
 	soyo.visible=section in [FOYER,NIGHTFALL,APPLAUSE]
 	warm_cone.visible=section==APPLAUSE and not breakout.active and not sudden.active

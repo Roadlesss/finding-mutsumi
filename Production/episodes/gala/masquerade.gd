@@ -313,7 +313,7 @@ func _patrol(dt:float):
 		var delta:Vector3=from-cam.global_position
 		var distance=from.distance_to(pos+Y()*.93)
 		var clear=distance<6.4 and _seen(from,pos+Y()*(.732 if duck>.56 else 1.164))
-		var in_view=delta.length()<9.714 and delta.normalized().dot(-cam.global_basis.z)>.21
+		var in_view=costume=="fur" and not flash_ok and delta.length()<9.714 and delta.normalized().dot(-cam.global_basis.z)>.21
 		if in_view and not pinned and cooldown<.018 and _seen(cam.global_position,from):flash_ok=true
 		if distance<near_lamp and clear and not pinned:
 			near_lamp=distance

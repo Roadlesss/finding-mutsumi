@@ -44,6 +44,15 @@ const STEMS={
 	8:["rush","rush","finale",""]}
 const ALIAS={"step":"step0","camera":"snap","shutter":"snap","cut":"clapper","flash":"snap","fold":"paper","rush":"swoop","plum":"g64","whoosh":"dash","alarm":"warn","shut":"slam","turn":"page1","end":"success","ice":"hiss","bird_low":"g60","bird_mid":"g64","bird_high":"g69","note0":"piano_note0","note1":"piano_note1","note2":"piano_note2","note3":"piano_note3","note4":"piano_note4","note5":"piano_note5","note6":"piano_note6","note7":"piano_note7","beat1":"g60","beat2":"g64","beat3":"g69","bird":"g69","open":"door"}
 const CAB_TRACKS:=["cab_flight","cab_rush","cab_boss"]
+# RMS-calibrated per-track music trim (dB) so Suno 6-stem masters and dynamic
+# acoustic masters all play at a full, punchy, balanced level without clipping.
+const SCORE_TRIM:={
+	"train":0.8,"machine":0.6,"hearing":2.0,"ch4_garden_octopath":1.8,"heist":1.8,
+	"ch5_gunfight_007":2.0,"concert":2.2,"storm":1.5,"rush":1.5,"finale":1.6,
+	"cab_flight":1.8,"cab_rush":1.5,"cab_boss":1.5,
+	"coast":5.8,"title":4.5,"voyage":3.2,"skywalk":3.0,"departure":4.5,
+	"deep":4.5,"stalk":3.5,"nest":2.0,"nocturne":2.0,"dawn":4.5
+}
 const LEVEL={"cab_coin":-11.,"cab_mode":-15.,"cab_fire":-20.,"cab_hit":-11.,"cab_pop":-17.,"cab_plate":-13.,"cab_burst":-14.,"cab_prize":-21.,"cab_alarm":-16.,"cab_win":-11.,"cab_lose":-12.,"cab_leave":-15.,"cab_rank":-12.,"cab_jump":-15.,"cab_entry":-15.,"booth_panic":-5.5,"booth_glass":-8.,"booth_knock":-5.8,"step":-21,"chalk":-19,"hover":-25,"click":-18,"tick":-22,"bell":-15,"chime":-16,"success":-16,"star":-17,"fail":-13,"motor":-18,"paper":-16,"gull":-21,"drop":-18,"whistle":-20,"warn":-17,"slide":-18,"glass":-14,"horn":-7,"pencil":-6,"snap":-12,"lock":-15,"dash":-16}
 var game
 var _data:={}
@@ -174,10 +183,11 @@ func _beds_quiet(music:bool):
 func bed(key:String,db:float,music:=false):
 	if _muted or dry or key=="":return
 	var k:=("M/" if music else "F/")+key
+	var target_db:float=db+(float(SCORE_TRIM.get(key,0.)) if music and db>-75. else 0.)
 	if _beds.has(k):
-		_beds[k][1]=db
+		_beds[k][1]=target_db
 		return
-	if db<=-80.:return
+	if target_db<=-80.:return
 	var stream:=_load(key,music,true)
 	if not stream:return
 	var p:=AudioStreamPlayer.new()
@@ -187,9 +197,9 @@ func bed(key:String,db:float,music:=false):
 	p.volume_db=-80.
 	p.play()
 	_trace(p,k,key,"music" if music else "ambience",music)
-	_beds[k]=[p,db,music,-80.]
+	_beds[k]=[p,target_db,music,-80.]
 
-func underscore(key:String,db:=-16.):
+func underscore(key:String,db:=-8.0):
 	if key!=_score:_beds_quiet(true)
 	_score=key
 	bed(key,db,true)
@@ -204,7 +214,7 @@ func arcade_track(choice:String=""):
 		return
 	if choice not in CAB_TRACKS or _chapter!=1 or _bar!=2:return
 	var tag:="M/"+choice
-	underscore(choice,-15.4 if choice!="cab_boss" else -14.7)
+	underscore(choice,-7.6 if choice!="cab_boss" else -7.0)
 	if _beds.has(tag):
 		var take:AudioStreamPlayer=_beds[tag][0]
 		take.process_mode=Node.PROCESS_MODE_PAUSABLE
@@ -737,8 +747,8 @@ func close_room():
 	_room_duck=1.
 
 var concert:AudioStreamPlayer
-var _concert_gain:=.49
-func begin_concert(key:String="concert",gain:float=.49)->AudioStreamPlayer:
+var _concert_gain:=.78
+func begin_concert(key:String="concert",gain:float=.78)->AudioStreamPlayer:
 	close_room()
 	end_ballroom()
 	_cut_trial()
@@ -812,7 +822,7 @@ func _cut_trial():
 
 func _trial_mix(dt:float):
 	_bench=move_toward(_bench,0. if _lowering else 1.,dt*(4.6 if _lowering else 15.))
-	trial.volume_linear=.214*float(game.controls.prefs.music)*smoothstep(0.,1.,_bench)*mix_gain
+	trial.volume_linear=.58*float(game.controls.prefs.music)*smoothstep(0.,1.,_bench)*mix_gain
 	if _lowering and _bench<=.0:_cut_trial()
 
 func _solo_mix(dt:float):
@@ -948,13 +958,13 @@ func _choose():
 		return
 	if _chapter==6 and _bar==4 and _room_key=="ch6_studio_fan":return
 	if _terrace():
-		underscore("coast" if game.live.breakout.finale else "ch5_gunfight_007",-17.)
+		underscore("coast" if game.live.breakout.finale else "ch5_gunfight_007",-7.8)
 		return
 	var k:String=STEMS[_chapter][clampi(_bar-1,0,3)]
 	if k.is_empty():
 		underscore("")
 		return
-	underscore(k,-21. if _chapter in [0,2,7] else -16.2)
+	underscore(k,-11.0 if _chapter in [0,2,7] else -8.0)
 
 func _process(dt):
 	if _muted or dry:return

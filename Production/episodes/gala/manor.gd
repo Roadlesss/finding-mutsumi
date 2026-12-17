@@ -187,9 +187,10 @@ func _lamp(parent:Node3D,at:Vector3,tint:String,reach:float,power:float)->OmniLi
 	var n=lamp(parent,at,tint,reach,power)
 	n.light_specular=.646
 	n.omni_attenuation=.873
+	n.light_volumetric_fog_energy=.0
 	n.distance_fade_enabled=true
-	n.distance_fade_begin=21.
-	n.distance_fade_length=13.
+	n.distance_fade_begin=15.
+	n.distance_fade_length=8.
 	n.light_cull_mask=(1<<19)-1
 	return n
 
@@ -210,7 +211,7 @@ func _key(parent:Node3D,at:Vector3,hits:Vector3,spread:float,energy:float,tint:S
 	source.spot_attenuation=.886
 	source.spot_angle_attenuation=1.048
 	source.light_specular=.822
-	source.light_volumetric_fog_energy=.271
+	source.light_volumetric_fog_energy=.14
 	source.light_color=Color(tint)
 	source.light_size=.124
 	source.shadow_enabled=true
@@ -219,9 +220,9 @@ func _key(parent:Node3D,at:Vector3,hits:Vector3,spread:float,energy:float,tint:S
 	source.shadow_opacity=.64
 	source.light_cull_mask=(1<<19)-1
 	source.distance_fade_enabled=true
-	source.distance_fade_begin=18.42
-	source.distance_fade_shadow=10.32
-	source.distance_fade_length=8.71
+	source.distance_fade_begin=16.5
+	source.distance_fade_shadow=9.0
+	source.distance_fade_length=6.5
 
 func _lustre():
 	Exposure.zone(reception,V(.0,4.011,-3.21),V(17.72,8.28,14.56),true,.697,V(.185,-1.936,1.633))
@@ -268,23 +269,23 @@ func _floorplan(h):
 	var e=cam.environment
 	e.fog_density=.0078
 	e.volumetric_fog_enabled=host.controls.prefs.quality>0
-	e.volumetric_fog_density=.0071
+	e.volumetric_fog_density=.0064
 	e.volumetric_fog_albedo=Color("aeac9e")
 	e.volumetric_fog_ambient_inject=.131
 	e.volumetric_fog_anisotropy=.447
-	e.volumetric_fog_length=40.
-	e.volumetric_fog_detail_spread=1.457
-	e.volumetric_fog_temporal_reprojection_amount=.756
+	e.volumetric_fog_length=28.
+	e.volumetric_fog_detail_spread=2.0
+	e.volumetric_fog_temporal_reprojection_amount=.82
 	e.ssr_enabled=host.controls.prefs.quality>0
-	e.ssr_max_steps=43
+	e.ssr_max_steps=20
 	e.ssr_depth_tolerance=.375
 	e.fog_light_energy=.515
-	e.ssao_intensity=3.162
-	e.ssao_radius=.704
-	e.ssao_detail=1.48
+	e.ssao_intensity=2.6
+	e.ssao_radius=.68
+	e.ssao_detail=.5
 	e.fog_sun_scatter=.017
 	sun.rotation=V(-.826,.619,.0)
-	sun.directional_shadow_max_distance=32
+	sun.directional_shadow_max_distance=24
 	sun.shadow_opacity=.911
 	sun.light_angular_distance=.638
 	sun.light_cull_mask=(1<<19)-1
@@ -666,6 +667,7 @@ func _tailor(parent:Node3D,id:String,offset:=Vector3.ZERO)->MeshInstance3D:
 	var n=Art.put(parent,id,offset,.0,SOCIETY)
 	n.visibility_range_end=26.4
 	n.visibility_range_end_margin=1.86
+	n.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Silk.finish(n)
 	return n
 
@@ -721,6 +723,7 @@ func _reception_seat(center:Vector3,angle:float,key:int):
 	var p=center+1.977*direction
 	var heading=angle+PI
 	var chair=_art(salon,"Fauteuil",p,heading,23.)
+	chair.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	Art.solid(salon,p+V(.0,.53,.0),V(.591,1.06,.589))
 	Hotel.footprint(chair,V(.0,.011,.0),Vector2(.746,.721),true)
 	_supper(p,heading,key)
@@ -748,14 +751,10 @@ func _attendant(where:Vector3,row:int,seed:float):
 	fire.name="Follow"
 	fire.light_size=.091
 	fire.light_specular=.242
-	fire.shadow_enabled=true
-	fire.shadow_opacity=.73
-	fire.shadow_normal_bias=.27
-	fire.shadow_bias=.032
+	fire.shadow_enabled=false
 	fire.distance_fade_begin=12.1
-	fire.distance_fade_shadow=6.74
 	fire.distance_fade_length=5.87
-	fire.light_volumetric_fog_energy=.79
+	fire.light_volumetric_fog_energy=.0
 	guards.append([n,where,row,seed])
 
 func _dining_room():
@@ -785,7 +784,9 @@ func _dining_room():
 				var skirts=[]
 				for d in [-1.,1.]:
 					var half=group(pivot)
-					_art(half,"Skirt").scale=V(d,DINING,1.)
+					var sk=_art(half,"Skirt")
+					sk.scale=V(d,DINING,1.)
+					sk.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 					skirts.append(half)
 				var hull=StaticBody3D.new()
 				pivot.add_child(hull)
@@ -812,10 +813,13 @@ func _dining_room():
 							if k==1 and seat_side*side*end>0. and absf(x)>10.031:continue
 							_reception_seat(pivot.position,spin+seat_side*(.343+.027*sin(j+end*side)),key+int(seat_side>.0))
 				Hotel.footprint(pivot,V(.0,.018,.0),Vector2(3.416,3.416),true)
-				var rim=_lamp(pivot,V(.0,1.886*DINING,.0),"ffc984",3.721,1.496 if k==0 else 1.336)
-				rim.light_volumetric_fog_energy=.034
-				rim.light_size=.241
-				rim.light_specular=.393
+				if k==0:
+					var rim=_lamp(pivot,V(.0,1.886*DINING,.0),"ffc984",4.2,1.68)
+					rim.light_volumetric_fog_energy=.0
+					rim.light_size=.241
+					rim.light_specular=.393
+					rim.distance_fade_begin=11.
+					rim.distance_fade_length=6.
 			if j<4:
 				# The screen and its returns fit between the occupied dining seats.
 				var outer=(j+int(side>0.))%2==1
@@ -842,10 +846,11 @@ func _dining_room():
 	for i in 7:
 		var pivot=group(salon,V((2.577 if i%2==0 else -2.539),.0,-93.718-i*4.891))
 		dancers.append([pivot,pivot.position])
-		var reflection=_lamp(salon,pivot.position+V(-1.122,2.651,.554),"dce9ff",3.12,1.46)
-		reflection.light_volumetric_fog_energy=.013
-		reflection.light_specular=.213
-		reflection.light_size=.56
+		if i%2==0:
+			var reflection=_lamp(salon,pivot.position+V(-1.122,2.651,.554),"dce9ff",4.2,1.65)
+			reflection.light_volumetric_fog_energy=.0
+			reflection.light_specular=.213
+			reflection.light_size=.56
 		for j in 2:
 			var n=_guest(pivot,i*2+j,true)
 			n.position=V(-.335 if j==0 else .335,.0,.0)
@@ -876,6 +881,7 @@ func _dressing(cubby:Node3D):
 	for facing in [-1.,1.]:
 		for side in [-1.,1.]:
 			var lace=_art(cubby,"Return",Vector3.ZERO,.0,29.)
+			lace.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 			lace.scale=V(side,1.,facing)
 			leaves.append([lace,side,facing])
 	hems[cubby]=leaves
