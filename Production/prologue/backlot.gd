@@ -330,7 +330,13 @@ func _television():
 		light(cart,Vector3(.32*side,.171,-.834),"ff9142",.6,.74)
 	other.portrait_pose=_reach
 	screen=panel(cart,Vector3(0,0,.375),Vector2(1.385,.992),preload("res://prologue/glass.gdshader"))
-	cast_light=light(cart,Vector3(0,.18,.84),CYAN,1.15,3.43,true)
+	cast_light=light(cart,Vector3(0,.18,.84),CYAN,1.65,6.4,true)
+	var lead_prev:=Vector3(.08,.018,-7.4)
+	for j in range(1,19):
+		var u:=float(j)/18.
+		var lead_pt:=Vector3(.08*cos(u*PI*2.2),.018,lerpf(-7.4,-17.85,u))
+		beam(walk,lead_prev,lead_pt,.017,"6be8ff",.78)
+		lead_prev=lead_pt
 	tap.set_meta("dry","pedal")
 	pencil=group(cart,Vector3(-.183,-.457,.452),"FallingPencil")
 	rod(pencil,Vector3.ZERO,.009,.201,"f7b641").rotation.z=PI*.5
@@ -485,12 +491,12 @@ func tick(dt):
 		latch.rotation.x=.13
 		if fog>=-dt:
 			for vapour in fluid:vapour.hide()
-	if p.z> -11.11 or p.y>2.39:return
+	if p.z> -6.4 or p.y>2.39:return
 	other.show()
-	var near:float=1.-smoothstep(1.41,6.18,p.distance_to(CRT-Vector3.UP*.85))
-	noise=lerpf(noise,clampf(1.-near*2.64,.0036,1.),1.-exp(-dt*8))
+	var near:float=1.-smoothstep(1.41,10.8,p.distance_to(CRT-Vector3.UP*.85))
+	noise=lerpf(noise,clampf(1.-near*2.64,.0036,.68),1.-exp(-dt*8))
 	screen.material_override.set_shader_parameter("snow",noise)
-	cast_light.light_energy=.561+.016*cos(t*7.)+noise*.229*sin(t*39.)
+	cast_light.light_energy=.92+.18*sin(t*3.2)+noise*.229*sin(t*39.)
 	other.gaze=g.cam.global_position
 	if near>.526 and glance(CRT,.765,4.47):
 		wait+=dt

@@ -53,6 +53,9 @@ var shots:=[]
 var stage_light:DirectionalLight3D
 var flood:SpotLight3D
 var windmills:=[]
+var wind_bars:=[]
+var hoops:Array[Node3D]=[]
+var hoop_lights:Array[OmniLight3D]=[]
 var markers:=[]
 var pilot:OmniLight3D
 const CAST="res://set/loft.case"
@@ -286,6 +289,7 @@ func _mechanism(i:int):
 	_part(n,"Springs",spring)
 	var bed:=_part(kit,"Bouncer",origin+spring)
 	entries.append(bed)
+	q.ring(bed,U*.09,.82,.026,"ffd66e",1.45)
 	for s in [-1.,1.]:
 		var leg:Vector3=spring-U*.424+X*.567*s
 		q.beam(n,leg,leg-U*1.253-Z*1.784,.071,NAVY)
@@ -301,6 +305,25 @@ func _mechanism(i:int):
 	q.beam(n,vent-U*.205,V3+X*vent.x-U*.411-Z*.742,.116,STEEL)
 	var spray:MeshInstance3D=q.panel(air,U*.801-Z*.155,Vector2(.644,1.631),GLOW,{"kind":1.,"burn":.457,"tone":Color("f3e6b2")})
 	shutters.append(spray)
+	var fan_dir:float=1. if i==0 else -1.
+	var chev_root:Node3D=q.group(kit,origin+vent+Z*.18)
+	var bars:Array[Node3D]=[]
+	for wj in 4:
+		var bar:Node3D=q.group(chev_root)
+		q.beam(bar,Vector3(-.28,-.09,0),Vector3(0.,.09,0),.028,"fff2ad",2.1)
+		q.beam(bar,Vector3(0.,.09,0),Vector3(.28,-.09,0),.028,"fff2ad",2.1)
+		bars.append(bar)
+	wind_bars.append([bars,fan_dir,origin+Vector3(RUN.CRANK[i].x,RUN.CRANK[i].y,.36)])
+	if i==1:
+		var baf:Node3D=q.group(kit,origin+Vector3(-1.05,2.30,.36))
+		q.bezel(baf,V3,Vector3(1.40,.46,.14),.032,"oak/5c2d24")
+		for sx in [-.46,.0,.46]:
+			var stripe:Node3D=q.bezel(baf,Vector3(sx,0.,.075),Vector3(.13,.42,.018),.008,"e8b45a",.65)
+			stripe.rotation.z=.38
+		for ey in [-.22,.22]:
+			q.beam(baf,Vector3(-.70,ey,.072),Vector3(.70,ey,.072),.018,WAX)
+		for bx in [-.56,.56]:
+			q.beam(baf,Vector3(bx,.0,-.05),Vector3(bx,.0,-.36),.036,STEEL)
 	if i==0:
 		duck=q.group(kit,origin+Vector3(-2.786,1.018,.412))
 		var tin=q.model("Canary",duck)
@@ -423,6 +446,20 @@ func _catch():
 			q.beam(foot,Vector3(1.313*s,-.51,-1.382),Vector3(.839*s,-.882,-.836),.071,STEEL)
 		q.truss(foot,-U*8.13,-U*1.961,X,.886,5)
 		q.rod(foot,-U*1.817,1.144,.143,WAX)
+	var hoop_specs:=[[Vector3(BRIDGE,9.95,-49.35),2.65],[Vector3(BRIDGE,14.88,-64.61),2.90]]
+	for hs in hoop_specs:
+		var hp:Node3D=q.group(kit,hs[0])
+		var hr:float=hs[1]
+		var r1:Node3D=q.ring(hp,V3,hr,.11,WAX,1.15)
+		r1.rotation.x=PI*.5
+		var r2:Node3D=q.ring(hp,V3,hr-.18,.045,"fff0b0",2.1)
+		r2.rotation.x=PI*.5
+		for bk in 12:
+			var ba:=TAU*bk/12.
+			q.ball(hp,Vector3(cos(ba)*hr,sin(ba)*hr,.09),Vector3.ONE*.115,"ffe694",2.4)
+		var hl:OmniLight3D=q.light(hp,V3,"ffd77a",2.6,7.5)
+		hoops.append(hp)
+		hoop_lights.append(hl)
 	# Open, wind-filled sails frame both flanks. The air lane stays clear.
 	for sign0 in [-1.,1.]:
 		for i in 3:

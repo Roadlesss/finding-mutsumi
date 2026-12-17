@@ -288,7 +288,7 @@ func _process(dt:float):
 func _tab():
 	if not font or not host or not indicator.visible:return
 	var key_name:String=host.controls.label("objective")
-	var label:String=key_name+" 查看目标 · H 本章玩法"
+	var label:String=key_name+" 查看目标"
 	if phase==1 and last=="#1" and recall_left>.0:
 		var msg:String=host.line("1.teach_tab")
 		if msg.is_empty():msg=host.line("1.teach_camera").get_slice("·",2).strip_edges()
@@ -341,13 +341,6 @@ func _content():
 			pen.draw_string_outline(font,at,row,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,3,Color(.019,.019,.046,.79*(1.-off)))
 		pen.draw_string(font,at,row,HORIZONTAL_ALIGNMENT_LEFT,-1,font_size,Color(tint,1.-off))
 		y+=step
-	if host.chapter>=1 and host.chapter<=8:
-		var hpx:=maxi(12,roundi(13.*scale_u))
-		var htxt:String="H 本章玩法  ·  "+str(host.controls.label("objective"))+" 收放目标"
-		var hw:=font.get_string_size(htxt,HORIZONTAL_ALIGNMENT_LEFT,-1,hpx).x
-		var hat:=Vector2(target_box.x-hw-8.*scale_u,target_box.y+15.*scale_u).round()
-		pen.draw_string_outline(font,hat,htxt,HORIZONTAL_ALIGNMENT_LEFT,-1,hpx,3,Color(.02,.02,.04,.74))
-		pen.draw_string(font,hat,htxt,HORIZONTAL_ALIGNMENT_LEFT,-1,hpx,Color(1.,.97,.9,.72))
 	if phase==9 or quiet:return
 	if finish<=1.:
 		var start:=Vector2(target_box.x*.13,target_box.y*.684)

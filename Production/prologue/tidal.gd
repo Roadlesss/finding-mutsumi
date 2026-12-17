@@ -48,6 +48,7 @@ var point_end:=Vector2.ZERO
 var easing_out:=false
 var released_at:=0.
 var chalk_known:=false
+var preview_hit:=""
 var sail_seen:=false
 var skim:=-1.
 var skim_pose:Transform3D
@@ -116,6 +117,7 @@ func begin(port):
 	g.painting=-1
 	g.points.clear()
 	setup_pool()
+	_update_tow_rope()
 	_tools()
 	_figures()
 	flywheel.setup(self)
@@ -572,6 +574,7 @@ func _start_brush(on_sail:bool,relay:=false):
 	if brush or trial>=.0 or hinge>=.0 or flight_t>=0. or reverse>=0.:return
 	if return_time>=0.:return
 	brush=true
+	preview_hit=""
 	sail_draw=on_sail
 	pan=0.
 	brush_clock=0.
@@ -649,9 +652,18 @@ func paint(delta:Vector2):
 	if strokes.link(point_end) if point_mode else strokes.add(uv):
 		pitch_step=minf(1.,pitch_step+uv.length()*1.24)
 		_ribbon(ink,strokes,sail_draw)
-		if sail_draw:
-			var high=strokes.max_y-strokes.start.y>1.244 or strokes.tangent().y>.701
-			patch.material_override.set_shader_parameter("course",(-1. if strokes.travel<.41 else (1. if high else .0)))
+		if flywheel.drawing>=0:
+			flywheel.preview(strokes)
+		else:
+			var prev_r:=preview_hit
+			var cur_r:String=strokes.compute()
+			preview_hit=cur_r
+			if sail_draw:
+				patch.material_override.set_shader_parameter("course",1. if cur_r=="gantry" else (.0 if cur_r=="sky" else -1.))
+				if cur_r in ["gantry","sky"] and prev_r!=cur_r:
+					g.sounds.play_cue("click",-8.,1.52 if cur_r=="gantry" else 1.32)
+			elif cur_r in ["bell","catch"] and prev_r!=cur_r:
+				g.sounds.play_cue("click",-8.,1.62 if cur_r=="bell" else 1.36)
 		if brush_clock>=distance_sound:
 			distance_sound=brush_clock+.169
 			g.sounds.play_cue("chalk",-1.,.864+pitch_step*.282)
@@ -673,8 +685,16 @@ func _release():
 	released_at=brush_clock
 	g.record("stroke:"+outcome)
 	brush=false
+	preview_hit=""
 	return_time=.0
 	if sail_draw:
+		if res=="stall":
+			easing_out=true
+			ink.hide()
+			g.sfx("flap")
+			patch.material_override.set_shader_parameter("wind",.52)
+			g.record("sail:stall")
+			return
 		# Set both feet on the springboard while the chalk close-up still
 		# owns the camera. Return to this mark before the rotating sail lifts.
 		var prior:Transform3D=g.cam.global_transform
@@ -895,6 +915,7 @@ func _dock(dt):
 		pegs[0].light_energy=2.341+ringing*1.57
 	if dock_timer<0.:
 		boat.position.y=.018+.071*sin(t*1.738)
+		_update_tow_rope()
 		return
 	loose.hide()
 	dock_timer+=dt
@@ -917,6 +938,7 @@ func _dock(dt):
 	if dip>.997:bucket.hide()
 	boat.position.z=lerpf(-8.946,-4.631,w)
 	boat.position.y=.124*sin(t*2.657)*(1.-w)
+	_update_tow_rope()
 	var stretch=smoothstep(1.761,2.49,dock_timer)
 	sheet.scale.y=maxf(.034,stretch)
 	patch.material_override.set_shader_parameter("wind",.0 if (brush or return_time>=0.) and sail_draw else (.349 if hinge>=0. else .119+.054*sin(t*1.742)))
@@ -1262,8 +1284,23 @@ func cancel():
 	else:
 		for row in springs:row[0].hide()
 	g.sounds.bed("wind",-45.)
+func _update_tow_rope():
+	if not is_instance_valid(tow_rope) or not is_instance_valid(boat) or not is_instance_valid(bucket):return
+	var a:Vector3=Vector3(2.61,maxf(-.42,bucket.position.y-.14),-3.25)
+	var b:Vector3=boat.position+Vector3(.0,.36,1.98)
+	var d:=b-a
+	var ln:=d.length()
+	if ln<.05:
+		tow_rope.hide()
+		return
+	tow_rope.show()
+	tow_rope.position=(a+b)*.5
+	tow_rope.scale.y=ln
+	tow_rope.quaternion=Quaternion(Vector3.UP,d/ln)
+
 func draw(_canvas,mid,dim,_clock:float)->bool:
 	if brush:
+		_draw_preview(_canvas,_clock)
 		if not g.cam.is_position_behind(tracer):
 			var uv=g.cam.unproject_position(tracer)
 			var k=clampf(strokes.travel/strokes.span,.0,1.)
@@ -1271,5 +1308,97 @@ func draw(_canvas,mid,dim,_clock:float)->bool:
 		return true
 	if busy() or game_suppressed():return true
 	return false
+
+func _dot3(_canvas,wpos:Vector3,r:float,col:Color):
+	if g.cam.is_position_behind(wpos):return
+	var p:Vector2=g.cam.unproject_position(wpos)
+	_canvas.draw_circle(p,r+1.6,Color(.04,.05,.09,col.a*.55),true,-1.,true)
+	_canvas.draw_circle(p,r,col,true,-1.,true)
+
+func _ring3(_canvas,wpos:Vector3,r:float,col:Color,w:=2.4):
+	if g.cam.is_position_behind(wpos):return
+	var p:Vector2=g.cam.unproject_position(wpos)
+	_canvas.draw_arc(p,r,0.,TAU,32,Color(.04,.05,.09,col.a*.5),w+2.,true)
+	_canvas.draw_arc(p,r,0.,TAU,32,col,w,true)
+
+func _draw_preview(_canvas,clock_s:float):
+	if strokes.travel<.22 or strokes.points.size()<2:return
+	var pulse:=.82+.18*sin(clock_s*7.5)
+	if flywheel.drawing>=0:
+		var idx:int=flywheel.drawing
+		var orig:Vector3=flywheel.ROWS[idx]
+		if idx==2:
+			var col:=Color("ffdc7a",.92) if flywheel.vault_ok else Color("ff6b57",.82)
+			var end2:Vector2=strokes.points[-1]
+			var tip2:Vector2=strokes.tangent()
+			var sp:=4.2 if flywheel.vault_ok else 2.2
+			var vx:=maxf(.5,tip2.x)*sp
+			var vy:=clampf(tip2.y,-.4,1.25)*sp+(1.6 if flywheel.vault_ok else .3)
+			for j in range(1,15):
+				var dt_p:=float(j)*.075+fposmod(clock_s*.42,.075)
+				var px:=end2.x+vx*dt_p
+				var py:=end2.y+vy*dt_p-4.6*dt_p*dt_p
+				if px>3.4 or py<-.15:break
+				var a:=clampf(1.-float(j)/16.,.2,1.)
+				_dot3(_canvas,orig+Vector3(px,py,.24),3.6 if flywheel.vault_ok else 3.0,Color(col,a))
+			if flywheel.vault_ok:
+				_ring3(_canvas,orig+Vector3(2.45,2.55,.24),18.*pulse,Color("ffdf82",.88),2.6)
+			return
+		var pp=flywheel.preview_path
+		if pp.points.size()<4:return
+		var step_i:=maxi(2,int(pp.points.size()/28))
+		var launch_i:=mini(pp.points.size()-1,int(pp.launch/flywheel.RUN.H))
+		var contact_i:=-1 if pp.contact<0. else int(pp.contact/flywheel.RUN.H)
+		var off:=int(fposmod(clock_s*24.,float(step_i)))
+		for k in range(launch_i+off,pp.points.size(),step_i):
+			var pt:Vector2=pp.points[k]
+			var after_pad:bool=contact_i>=0 and k>=contact_i
+			var c:Color=Color("ff5e4d",.88) if pp.blocked else (Color("7effd8",.94) if pp.caught and after_pad else (Color("ffd675",.92) if after_pad else Color("fff4cf",.82)))
+			var fade_k:=clampf(1.-float(k-launch_i)/maxf(1.,float(pp.points.size()-launch_i))*.42,.38,1.)
+			_dot3(_canvas,orig+Vector3(pt.x,pt.y,.46),3.6 if after_pad else 3.1,Color(c,fade_k))
+		if pp.contact>=0.:
+			_ring3(_canvas,orig+Vector3(pp.contact_pos.x,pp.contact_pos.y,.48),15.*pulse,Color("ffbe4a",.94),2.6)
+		if pp.blocked:
+			var bp:Vector3=orig+Vector3(pp.block_pos.x,pp.block_pos.y,.50)
+			if not g.cam.is_position_behind(bp):
+				var uv:Vector2=g.cam.unproject_position(bp)
+				for sg in [-1.,1.]:
+					_canvas.draw_line(uv+Vector2(-9.,-9.*sg),uv+Vector2(9.,9.*sg),Color("ff4f42",.95),3.2,true)
+		if pp.caught:
+			var tgt:Vector2=flywheel.RUN.CATCH[idx]
+			_ring3(_canvas,orig+Vector3(tgt.x,tgt.y,.30),28.*pulse,Color("ffe37a",.96),3.2)
+			_ring3(_canvas,orig+Vector3(tgt.x,tgt.y,.30),36.*pulse,Color("9efce6",.72),1.8)
+		return
+	if sail_draw:
+		var r_s:String=strokes.result
+		var col_s:=Color("7bf5ff",.94) if r_s=="gantry" else (Color("ffe078",.94) if r_s=="sky" else Color("ff6552",.82))
+		var dest_uv:Vector2=Vector2(.831,1.049) if r_s=="gantry" else (Vector2(1.033,-.446) if r_s=="sky" else Vector2(strokes.points[-1].x+.22,strokes.points[-1].y-.55))
+		var p0:Vector2=strokes.points[-1]
+		for j in range(1,11):
+			var u:=float(j)/11.+fposmod(clock_s*.55,1./11.)
+			if u>1.:continue
+			var arc_y:=(.38 if r_s=="gantry" else (.14 if r_s=="sky" else -.22))*sin(u*PI)
+			var q2:Vector2=p0.lerp(dest_uv,u)+Vector2(0.,arc_y)
+			_dot3(_canvas,sheet.to_global(Vector3(q2.x,q2.y,.06)),3.5,Color(col_s,1.-u*.38))
+		if r_s in ["gantry","sky"]:
+			_ring3(_canvas,sheet.to_global(Vector3(dest_uv.x,dest_uv.y,.06)),24.*pulse,col_s,3.0)
+		return
+	# Board 1 (Main Pool Duck Slate): live ballistic arc from chalk tip
+	var r1:String=strokes.result
+	var dur:float=strokes.duration
+	if dur<=.03:return
+	var col1:=Color("ffe56e",.96) if r1=="bell" else (Color("ffd082",.92) if r1=="catch" else (Color("ff634f",.88) if r1=="reverse" else Color("a8e4ff",.72)))
+	var n_dots:=18
+	for j in range(1,n_dots+1):
+		var u:=clampf((float(j)-.5+fposmod(clock_s*2.2,1.))/float(n_dots),0.,1.)
+		var pt2:Vector2=strokes.curve(u*dur)
+		_dot3(_canvas,Vector3(pt2.x,pt2.y,-3.22),3.7 if r1 in ["bell","catch"] else 3.0,Color(col1,1.-u*.32))
+	if r1=="bell":
+		_ring3(_canvas,Vector3(2.746,2.62,-3.22),28.*pulse,Color("ffea75",.96),3.2)
+		_ring3(_canvas,Vector3(2.746,2.62,-3.22),37.*pulse,Color("fff8c4",.72),1.8)
+	elif r1=="catch":
+		_ring3(_canvas,Vector3(2.61,.32,-3.22),26.*pulse,Color("ffd87a",.92),2.8)
+	elif r1=="splash":
+		_ring3(_canvas,Vector3(strokes.stop.x,WATERLINE+.05,-3.22),14.,Color("9adfff",.62),2.0)
 func game_suppressed()->bool:
 	return pending or skim>=.0 or lift>.0 and not cam_owned

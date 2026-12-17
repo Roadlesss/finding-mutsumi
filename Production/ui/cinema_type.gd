@@ -7,7 +7,6 @@ const A=["", "ffcd78","ffb9d1","ff3951","fbdfab","f8d395","85f1ff","ff463c","ffe
 const BASE=["", "2a1716","371929","170819","301a0a","290f1d","041e36","20070a","162031","041215"]
 const SPACE=[0,8,6,1,5,9,4,12,13,4]
 const TITLES=[0,45,42,54,41,47,43,45,42,40]
-const OPEN_DUR:=7.5
 const HEAD=["", "STZhongsong","DengXian","Microsoft YaHei UI","KaiTi","SimSun","Microsoft YaHei UI","SimSun","FangSong","DengXian"]
 static var _fonts:={}
 static var _feather:GradientTexture2D
@@ -128,7 +127,7 @@ static func signet(c:Control,look:int,p:Vector2,r:float,k:float,t:float,a:float)
 # A title starts on the optical centre and settles into the corner. The lower
 # dialogue and the action teach-in never occupy its path. Controls remain live.
 static func entrance(c:Control,look:int,caption:String,sec:float,reduced:bool,compact:bool):
-	var t:=OPEN_DUR-sec
+	var t:=3.5-sec
 	var op:=smoothstep(.0,.21,t)*smoothstep(.0,.46,sec)
 	if op<=.001:return
 	var rise:=1. if reduced else smoothstep(.05,.48,t)
@@ -182,99 +181,3 @@ static func entrance(c:Control,look:int,caption:String,sec:float,reduced:bool,co
 		feed=chinese.get_string_size(caption.left(i+1),HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x
 	c.draw_set_transform(Vector2.ZERO)
 	signet(c,look,p+Vector2(-15.,11. if look!=3 else 26.)*z,8.5*z,show,spun,op)
-
-static func _wrap(f:Font,body:String,width:float,fs:int)->PackedStringArray:
-	var lines:=PackedStringArray()
-	if body.is_empty():return lines
-	var row:=""
-	for ch in body:
-		if ch=="\n":
-			lines.append(row)
-			row=""
-			continue
-		var run:=row+ch
-		if f.get_string_size(run,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>width and not row.is_empty() and not "。！…？」、，】）｜".contains(ch):
-			lines.append(row)
-			row=ch
-		else:
-			row=run
-	if not row.is_empty():lines.append(row)
-	return lines
-
-static func briefing(c:Control,look:int,caption:String,kind:String,why:String,keys:String,side:String,op:float,top_y:float,show_head:=false):
-	if op<=.002 or kind.is_empty():return
-	var idx:=clampi(look,1,8)
-	var u:=clampf(minf(c.size.x/1600.,c.size.y/900.),.74,1.5)
-	var f:Font=c.font
-	var mono_f:Font=c.small
-	var card_x:=maxf(48.,c.size.x*.042)
-	var card_w:=clampf(c.size.x*.37,430.*u,600.*u)
-	var pad_x:=18.*u
-	var pad_y:=14.*u
-	var inner_w:=card_w-pad_x*2.-6.*u
-	var fs_head:=maxi(12,roundi(13.5*u))
-	var fs_kind:=maxi(15,roundi(18.5*u))
-	var fs_why:=maxi(13,roundi(15.5*u))
-	var fs_keys:=maxi(12,roundi(13.8*u))
-	var fs_side:=maxi(12,roundi(13.5*u))
-	var fs_foot:=maxi(11,roundi(12.*u))
-	var lh_why:=roundf(fs_why*1.46)
-	var lh_keys:=roundf(fs_keys*1.42)
-	var lh_side:=roundf(fs_side*1.42)
-	var why_lines:=_wrap(f,why,inner_w,fs_why)
-	var key_lines:=_wrap(f,"按键："+keys,inner_w-16.*u,fs_keys)
-	var side_lines:=_wrap(f,side,inner_w,fs_side)
-	var h:=pad_y*2.
-	if show_head:h+=fs_head+8.*u
-	h+=fs_kind+10.*u
-	if not why_lines.is_empty():h+=why_lines.size()*lh_why+8.*u
-	var key_box_h:float=(key_lines.size()*lh_keys+12.*u) if not key_lines.is_empty() else 0.
-	if key_box_h>0.:h+=key_box_h+8.*u
-	if not side_lines.is_empty():h+=side_lines.size()*lh_side+8.*u
-	h+=fs_foot+4.*u
-	var accent:=Color(A[idx],op)
-	var bg_col:=Color(BASE[idx]).lerp(Color("080c15"),.54)
-	bg_col.a=.87*op
-	var box:=StyleBoxFlat.new()
-	box.bg_color=bg_col
-	box.border_color=Color(A[idx],.36*op)
-	box.set_border_width_all(1)
-	box.set_corner_radius_all(maxi(4,roundi(6.*u)))
-	box.shadow_color=Color(.0,.0,.0,.42*op)
-	box.shadow_size=roundi(10.*u)
-	box.shadow_offset=Vector2(0.,4.*u)
-	var rect:=Rect2(Vector2(card_x,top_y).round(),Vector2(card_w,ceilf(h)))
-	c.draw_style_box(box,rect)
-	c.draw_rect(Rect2(rect.position,Vector2(maxf(3.,4.*u),rect.size.y)),Color(A[idx],.94*op))
-	var tx:=rect.position.x+pad_x+4.*u
-	var ty:=rect.position.y+pad_y
-	if show_head:
-		var head_txt:="ROLL %02d  ·  %s  ·  本章玩法指引"%[idx,caption]
-		c.draw_string(f,Vector2(tx,ty+f.get_ascent(fs_head)),head_txt,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_head,Color(A[idx],.86*op))
-		ty+=fs_head+8.*u
-	c.draw_string_outline(f,Vector2(tx,ty+f.get_ascent(fs_kind)),"【玩法】"+kind,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_kind,2,Color(.02,.02,.04,.65*op))
-	c.draw_string(f,Vector2(tx,ty+f.get_ascent(fs_kind)),"【玩法】"+kind,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_kind,accent)
-	ty+=fs_kind+10.*u
-	for row in why_lines:
-		c.draw_string_outline(f,Vector2(tx,ty+f.get_ascent(fs_why)),row,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_why,2,Color(.01,.01,.03,.55*op))
-		c.draw_string(f,Vector2(tx,ty+f.get_ascent(fs_why)),row,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_why,Color(.97,.96,.93,.96*op))
-		ty+=lh_why
-	if not why_lines.is_empty():ty+=8.*u
-	if key_box_h>0.:
-		var kb:=StyleBoxFlat.new()
-		kb.bg_color=Color(A[idx],.13*op)
-		kb.border_color=Color(A[idx],.38*op)
-		kb.set_border_width_all(1)
-		kb.set_corner_radius_all(maxi(3,roundi(4.*u)))
-		c.draw_style_box(kb,Rect2(Vector2(tx,ty),Vector2(inner_w,key_box_h)))
-		var ky:=ty+6.*u
-		for row in key_lines:
-			c.draw_string(f,Vector2(tx+8.*u,ky+f.get_ascent(fs_keys)),row,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_keys,Color(A[idx]).lerp(Color.WHITE,.62)*Color(1,1,1,op))
-			ky+=lh_keys
-		ty+=key_box_h+8.*u
-	for row in side_lines:
-		c.draw_string(f,Vector2(tx,ty+f.get_ascent(fs_side)),row,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_side,Color(.86,.9,.94,.88*op))
-		ty+=lh_side
-	if not side_lines.is_empty():ty+=8.*u
-	var foot:="H 收放本章玩法  ·  Tab 收放目标  ·  Esc 暂停可重看"
-	c.draw_string(f,Vector2(tx,ty+f.get_ascent(fs_foot)),foot,HORIZONTAL_ALIGNMENT_LEFT,-1,fs_foot,Color(A[idx],.72*op))

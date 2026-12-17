@@ -34,6 +34,7 @@ var shoal:=[]
 var sheet
 var gangway
 var boat
+var tow_rope:MeshInstance3D
 var bucket
 var raft
 var cradle
@@ -576,6 +577,7 @@ func _crank():
 	rod(bucket,Vector3(0,-1.014,0),.144,1.14,TEAL)
 	for side in [-1,1]:
 		beam(dry,Vector3(2.61,-.565,-3.25),Vector3(3.445,-.203,-8.1),.024,"bc8a4c")
+	tow_rope=rod(self,Vector3(3.08,.05,-6.0),.026,1.,"f2c56b",.45)
 func ghost_chalk(n,a,b):
 	beam(n,a,b,.032,"f3eee4",.732)
 	beam(n,a+Vector3(.01,.031,.028),b+Vector3(0,.032,.028),.009,"fffff9",1.317)

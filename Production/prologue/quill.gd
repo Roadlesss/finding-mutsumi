@@ -97,7 +97,13 @@ func compute()->String:
 	left=tip.x<-.106 or endpoint.x<start.x-.124
 	if sail:
 		var upward:float=max_y-start.y
-		result="gantry" if upward>1.244 or tip.y>.701 else "sky"
+		var reach:float=endpoint.x-start.x
+		if reach<.85 or tip.x<-.05 or endpoint.y<-1.08 or travel<.75:
+			result="stall"
+		elif upward>1.15 or (tip.y>.62 and endpoint.y>.22):
+			result="gantry"
+		else:
+			result="sky"
 		return result
 	var speed=PACE*clampf(.977-.0078*(travel-absf(endpoint.x-start.x)),.891,1.)
 	var vy=clampf(tip.y/maxf(.43,absf(tip.x)),-1.113,1.194)*speed

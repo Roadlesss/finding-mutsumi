@@ -13,6 +13,12 @@ var soar:=-1.
 var rung:=0
 var drawing:=-1
 var path:=RUN.new()
+var preview_path:=RUN.new()
+var preview_caught:=false
+var vault_ok:=false
+var vault_lift:=.0
+var vault_rebound:=.0
+var hoop_cleared:=[false,false]
 var stage_time:=.0
 var taste:=0
 var mark:=Vector3.ZERO
@@ -91,6 +97,7 @@ func settle(progress:int):
 	hoisting=-1.
 	pan_home=-1.
 	soar=-1.
+	hoop_cleared=[false,false]
 	fly=1. if step>0 else .0
 	kit.visible=step!=0
 	screen.position.y=2.14+fly*7.181
@@ -157,6 +164,22 @@ func world(dt:float)->bool:
 		tags[i].set_shader_parameter("burn",(.969+.32*cos(age*3.863)) if lit else .086)
 		if hoisting<.0:holds[i].light_energy=1.931+.214*cos(age*4.741) if lit else .64
 		windmills[i].rotation.y+=dt*6.312
+		if i<wind_bars.size():
+			var wb:Array=wind_bars[i]
+			var bars:Array=wb[0]
+			var fdir:float=wb[1]
+			for bj in bars.size():
+				var cyc:=fposmod(age*1.15+float(bj)*.25,1.)
+				var bx:=fdir*(.36*cyc)
+				var by:=.18+cyc*1.95
+				bars[bj].position=Vector3(bx,by,0.)
+				bars[bj].rotation.z=-fdir*.26
+				bars[bj].scale=Vector3.ONE*(.75+.35*sin(cyc*PI))
+	for hi in hoops.size():
+		hoops[hi].rotation.z=age*(.32 if hi==0 else -.26)
+		if hi<hoop_lights.size():
+			var base_e:=4.8 if hoop_cleared[hi] else (2.4+.65*sin(age*3.5+hi*1.5))
+			hoop_lights[hi].light_energy=move_toward(hoop_lights[hi].light_energy,base_e,dt*8.5)
 	if p.y<-.64 and p.z< -23.342 and not g.rewinding:
 		q._splash(1,p)
 		g.fail("water")
@@ -169,6 +192,12 @@ func interact()->bool:
 	q._start_brush(false,true)
 	if not q.brush:return false
 	drawing=i
+	preview_caught=false
+	vault_ok=false
+	preview_path.points.clear()
+	preview_path.caught=false
+	preview_path.blocked=false
+	preview_path.contact=-1.
 	from_eye=q.old_eye
 	leave_fov=q.old_fov
 	age=.0
@@ -185,6 +214,33 @@ func surface(p:Vector2)->Vector3:
 func cam_position(aspect:float)->Vector3:
 	var zoom:=maxf(.0,1.741/aspect-1.)
 	return ROWS[mini(drawing,2)]+Vector3(0.,LENS_HEIGHT,5.287+zoom*4.689)
+func eval_vault(strokes)->void:
+	if strokes.travel<.26 or strokes.points.size()<2:
+		vault_ok=false
+		vault_lift=.0
+		vault_rebound=.0
+		return
+	var tip:Vector2=strokes.tangent()
+	var reach:float=strokes.points[-1].x-strokes.start.x
+	var upward:float=strokes.max_y-strokes.start.y
+	vault_ok=strokes.travel>=1.45 and reach>=1.55 and tip.x>=.10 and upward>=.42
+	vault_lift=clampf(.524*upward+.817*tip.y,.35,1.526)
+	vault_rebound=clampf((reach-2.65)*.55+.25*tip.y,-1.05,1.25)
+
+func preview(strokes)->void:
+	if drawing<0:return
+	if drawing==2:
+		var was_ok:=vault_ok
+		eval_vault(strokes)
+		if vault_ok and not was_ok:
+			g.sounds.play_cue("click",-8.,1.48)
+		return
+	var was_caught:=preview_caught
+	preview_path.build(strokes,drawing,bool(g.easy))
+	preview_caught=preview_path.caught
+	if preview_caught and not was_caught:
+		g.sounds.play_cue("click",-8.,1.56)
+
 func release():
 	if q.strokes.travel<.26:
 		q.point_mode=true
@@ -199,10 +255,16 @@ func release():
 	q.return_time=-1.
 	age=.0
 	if taste==2:
+		eval_vault(q.strokes)
 		pan_home=.0
-		var tip:Vector2=q.strokes.tangent()
-		lift=clampf(.524*(q.strokes.max_y-q.strokes.start.y)+.817*tip.y,.0,1.526)
-		rebound=clampf((q.strokes.travel-2.12)*.483+tip.y,-1.07,1.4)
+		if not vault_ok:
+			taste=-3
+			g.sfx("flap")
+			g.record("vault:stall")
+			return
+		lift=vault_lift
+		rebound=vault_rebound
+		hoop_cleared=[false,false]
 		g.record("vault:prepare")
 		g.sfx("flap")
 	else:
@@ -251,6 +313,11 @@ func take(dt:float)->bool:
 				g.record("spring:"+str(taste))
 			var v:=clampf((moving-hit)*4.813,.0,1.)
 			entries[taste].position.y=DY+RUN.PAD_Y[taste]-.137*sin(v*PI)
+		if path.blocked and prev<path.block_time and moving>=path.block_time:
+			g.sounds.point(duck,"knock",-1.5,.92)
+			g.sounds.point(duck,"duck",-3.5,.78)
+			g.kick=.25
+			g.record("relay:baffle")
 		if moving>=path.end:
 			if path.caught:
 				g.sounds.point(discs[taste],"bell",-.9,1.137+.129*taste)
@@ -294,7 +361,10 @@ func take(dt:float)->bool:
 		pan_home+=dt
 		if taste==-2 and pan_home<.342:return true
 		_back((pan_home-(.342 if taste==-2 else .0))/.479)
-		if taste==2:
+		if taste==-3:
+			q.ink.hide()
+			valance.rotation.x=sin(clampf(pan_home/.38,.0,1.)*PI)*.14
+		elif taste==2:
 			q.ink.hide()
 			valance.rotation.x=smoothstep(.0,.486,pan_home)*PI*.489
 			valance.position.y=DY+2.021-smoothstep(.0,.478,pan_home)*2.006
@@ -302,6 +372,7 @@ func take(dt:float)->bool:
 			if taste==2:
 				_liftoff()
 			else:
+				if taste==-3:valance.rotation.x=.0
 				if taste==-2:_rack(step-1)
 				_settle_eye()
 		return true
@@ -336,6 +407,13 @@ func _air(dt:float)->bool:
 	point.x=BRIDGE+flare
 	g.player.position=point
 	g.player.velocity=V3
+	for hi in hoops.size():
+		if not hoop_cleared[hi] and point.distance_to(hoops[hi].position)<3.65:
+			hoop_cleared[hi]=true
+			if hi<hoop_lights.size():hoop_lights[hi].light_energy=12.5
+			g.sounds.play_cue("bell",-2.5,1.18 if hi==0 else 1.44)
+			g.kick=.32
+			g.record("vault:hoop:"+str(hi))
 	g.player.rotation.y=lerp_angle(g.player.rotation.y,-wind.x*.021,1.-exp(-dt*8.1))
 	var tilt:=.141-.521*progress
 	if rung==0:
