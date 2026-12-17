@@ -45,19 +45,7 @@ func objective_cue()->String:
 		BOOK.ready()
 		if BOOK._bank.has("6.west_goal"):return "6.west_goal"
 	if section==2 and ((active_pad==FLY_DECK and fly_ring<FLY_SCORE.size()) or (on_lenses and links[1]<3 and pos.x>LENS_ORIGIN.x-1.54)):return "6.platform_goal"
-	if section==1:
-		if not held_board:return "6.s1_blade"
-		if wings.inside:
-			if not wings.has(wings.SPRING):return "6.s1_west"
-			if not wings.has(wings.SILK):return "6.s1_east"
-			return "6.s1_back"
-		if clasp_open:return "6.s1_portal"
-		if roll==0 and not wings.has(3):return "6.s1_tower"
-		if roll==2 and (seam>=5 or absf(pos.x)<16.):return "6.s1_bridge"
-		return "6.s1_advance"
-	if section==2:
-		if summit:return "6.s2_raana" if pos.x>4.2 else "6.s2_dive"
-		return "6.s2_climb"
+	if section==1 or section==2:return "6.flight"
 	if section==3:
 		if action_name=="finish" or (phase==3 and action_name=="down"):return "6.core_goal"
 		if phase==0:return "6.cover_goal"

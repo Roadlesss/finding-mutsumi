@@ -13,8 +13,6 @@ var soar:=-1.
 var rung:=0
 var drawing:=-1
 var path:=RUN.new()
-var preview_path:=RUN.new()
-var preview_caught:=false
 var vault_ok:=false
 var vault_lift:=.0
 var vault_rebound:=.0
@@ -192,12 +190,7 @@ func interact()->bool:
 	q._start_brush(false,true)
 	if not q.brush:return false
 	drawing=i
-	preview_caught=false
 	vault_ok=false
-	preview_path.points.clear()
-	preview_path.caught=false
-	preview_path.blocked=false
-	preview_path.contact=-1.
 	from_eye=q.old_eye
 	leave_fov=q.old_fov
 	age=.0
@@ -226,20 +219,6 @@ func eval_vault(strokes)->void:
 	vault_ok=strokes.travel>=1.45 and reach>=1.55 and tip.x>=.10 and upward>=.42
 	vault_lift=clampf(.524*upward+.817*tip.y,.35,1.526)
 	vault_rebound=clampf((reach-2.65)*.55+.25*tip.y,-1.05,1.25)
-
-func preview(strokes)->void:
-	if drawing<0:return
-	if drawing==2:
-		var was_ok:=vault_ok
-		eval_vault(strokes)
-		if vault_ok and not was_ok:
-			g.sounds.play_cue("click",-8.,1.48)
-		return
-	var was_caught:=preview_caught
-	preview_path.build(strokes,drawing,bool(g.easy))
-	preview_caught=preview_path.caught
-	if preview_caught and not was_caught:
-		g.sounds.play_cue("click",-8.,1.56)
 
 func release():
 	if q.strokes.travel<.26:

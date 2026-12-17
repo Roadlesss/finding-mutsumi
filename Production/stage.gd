@@ -48,6 +48,7 @@ var points := []
 var started := 0
 var speed := 0.0
 var sliding := 0.0
+var sprint_grace := 0.0
 var coyote := 0.0
 var buffer := 0.0
 var duck_buffer := 0.0
@@ -179,6 +180,7 @@ func restore():
 	coyote=0.0
 	buffer=0.0
 	sliding=0.0
+	sprint_grace=0.0
 	if chapter==2:school.reset_after_fail()
 	elif port:port.retry()
 	kick=.22
@@ -537,10 +539,19 @@ func _physics_process(dt):
 	var desired:=player.basis*Vector3(axis.x,0,axis.y)
 	var vel:=player.velocity
 	var ground_speed:=Vector2(vel.x,vel.z).length()
+	var sprinting:bool=sim_run if automated else Input.is_action_pressed("sprint")
+	var walk_cap:float=5.4*(port.pace() if chapter==1 and port else 1.0)
+	if chapter==2 and school_lights and school_lights.blackout and not school.trapped:
+		walk_cap=4.523 if school.asked else 3.988
+	if sprinting and was_grounded and not low and ground_speed>walk_cap*1.04:
+		sprint_grace=.14
+	else:
+		sprint_grace=maxf(.0,sprint_grace-dt)
 	var crouch:=sim_duck if automated else Input.is_action_pressed("crouch")
-	if duck_buffer>0 and was_grounded and ground_speed>3.8:
+	if duck_buffer>0 and was_grounded and not low and sprint_grace>.0 and ground_speed>walk_cap*.85:
 		sliding=.56
 		duck_buffer=0
+		sprint_grace=.0
 		sfx("paper")
 	duck_buffer-=dt
 	sliding=maxf(sliding-dt,0.0)
@@ -565,6 +576,7 @@ func _physics_process(dt):
 		rising_from_crouch=crouch
 		sliding=.0
 		duck_buffer=.0
+		sprint_grace=.0
 		vel.y=8.3
 		coyote=0
 		buffer=0

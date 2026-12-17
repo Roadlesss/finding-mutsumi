@@ -331,12 +331,6 @@ func _television():
 	other.portrait_pose=_reach
 	screen=panel(cart,Vector3(0,0,.375),Vector2(1.385,.992),preload("res://prologue/glass.gdshader"))
 	cast_light=light(cart,Vector3(0,.18,.84),CYAN,1.65,6.4,true)
-	var lead_prev:=Vector3(.08,.018,-7.4)
-	for j in range(1,19):
-		var u:=float(j)/18.
-		var lead_pt:=Vector3(.08*cos(u*PI*2.2),.018,lerpf(-7.4,-17.85,u))
-		beam(walk,lead_prev,lead_pt,.017,"6be8ff",.78)
-		lead_prev=lead_pt
 	tap.set_meta("dry","pedal")
 	pencil=group(cart,Vector3(-.183,-.457,.452),"FallingPencil")
 	rod(pencil,Vector3.ZERO,.009,.201,"f7b641").rotation.z=PI*.5
