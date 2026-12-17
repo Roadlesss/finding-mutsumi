@@ -575,13 +575,23 @@ func _input(event:InputEvent):
 	elif event.is_action_pressed("pause"):set_paused(true)
 	elif event.is_action_pressed("objective"):
 		if signs.has_method("toggle_objective"):signs.toggle_objective()
-	elif is_instance_valid(_amp_node) and listening() and not lens and (event.is_action_pressed("extra") or event.is_action_pressed("action")):
+	elif is_instance_valid(_amp_node) and listening() and not _live_lens() and event.is_action_pressed("extra"):
 		if is_instance_valid(foley):
 			foley.toggle_guitar(_amp_node,chapter)
 			foley.play_cue("click")
 			if is_instance_valid(_amp_hud):_amp_hud.queue_redraw()
 	else:return
 	get_viewport().set_input_as_handled()
+
+func _live_lens()->bool:
+	if lens or Input.is_action_pressed("lens"):return true
+	if is_instance_valid(live):
+		if bool(live.get("lens")):return true
+		if live.has_meta("viewfinder"):
+			var vf=live.get_meta("viewfinder")
+			if is_instance_valid(vf) and (bool(vf.get("active")) or bool(vf.get("selfie_live"))):return true
+		if chapter==1 and "port" in live and live.port and live.port.sea and live.port.sea.brush:return true
+	return false
 
 var _amp_hud:Control
 var _amp_node:Node3D=null
@@ -649,8 +659,10 @@ func _physics_process(dt:float):
 		return
 	var found:=false
 	var focus_amp:Node3D=null
-	var best_dot:=.885
+	var best_dot:=.945
 	var forward:=-c.global_basis.z
+	var aiming_cam:=_live_lens()
+	var on_ch6_jam:bool=(chapter==6 and is_instance_valid(live) and live.get("section")==2 and bool(live.get("summit")) and live.get("pos").x>6.2)
 	for item in cat_positions:
 		if item[1]!=chapter or not is_instance_valid(item[0]):continue
 		var n:Node3D=item[0]
@@ -658,10 +670,10 @@ func _physics_process(dt:float):
 		item[2]=maxf(0.,item[2]-dt)
 		var amp_pos:=_amp_world_pos(n)
 		var amp_d:=c.global_position.distance_to(amp_pos)
-		if amp_d<=4.2 and not lens:
+		if amp_d<=4.2 and not aiming_cam and not on_ch6_jam:
 			var aim_dot:=forward.dot((amp_pos-c.global_position).normalized())
 			if aim_dot>best_dot:
-				# On Ch1 gantry, don't steal click if player is aiming directly at a water bowl.
+				# On Ch1 gantry, don't steal interact if player is aiming directly at a water bowl.
 				var on_bowl:bool=(chapter==1 and is_instance_valid(live) and "port" in live and live.port and live.port.sea and live.port.sea._bowl_at()>=0)
 				if not on_bowl:
 					best_dot=aim_dot
@@ -703,9 +715,9 @@ func _physics_process(dt:float):
 	var next_prompt:=""
 	if is_instance_valid(focus_amp):
 		var st:String=foley.guitar_state(focus_amp,chapter)
-		if st=="playing":next_prompt="[E / 左键] 暂停音箱（单次播放，不循环）"
-		elif st=="paused":next_prompt="[E / 左键] 继续播放音箱"
-		else:next_prompt="[E / 左键] 播放 / 重播音箱摇滚曲"
+		if st=="playing":next_prompt="[E] 暂停音箱（单次播放，不循环）"
+		elif st=="paused":next_prompt="[E] 继续播放音箱"
+		else:next_prompt="[E] 播放 / 重播音箱摇滚曲"
 	if focus_amp!=_amp_node or next_prompt!=_amp_prompt:
 		_amp_node=focus_amp
 		_amp_prompt=next_prompt

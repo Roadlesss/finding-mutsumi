@@ -258,6 +258,7 @@ func _meet():
 	if g.player.position.y<8. or not upper:return
 	if secret_seen:return
 	secret_seen=true
+	if is_instance_valid(kat):kat.set_meta("spent",true)
 	g.flag("raana:01")
 	show_phrase=true
 
@@ -511,6 +512,10 @@ func interact()->bool:
 		_pick()
 		return true
 	if busy():return true
+	if g.lens:
+		if g.target>=0 and g.targets[g.target][0]==kat and not secret_seen:_meet()
+		g.release_shutter()
+		return true
 	if flywheel.interact():return true
 	var bowl=_bowl_at()
 	if bowl>=0:
@@ -522,7 +527,6 @@ func interact()->bool:
 	if _at_board() and (glance(Vector3(0,1.05,-3.25),.455,9.29) or glance(chalk_tray.global_position,.746,3.64) or glance(halo.global_position,.741,8.46)):
 		read_ink()
 		return true
-	if g.lens and g.target<0:g.release_shutter();return true
 	return false
 func read_ink():
 	if not cam_owned or not film:return
