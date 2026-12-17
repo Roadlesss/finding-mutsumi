@@ -434,7 +434,8 @@ func teach_cue()->String:
 
 func objective_cue()->String:
 	if flywheel.step and g.player.position.z< -17.32:return flywheel.objective()
-	if not cam_owned or pending or upper or flight_t>=.0 or g.player.position.y>4.:return ""
+	if not cam_owned or pending or flight_t>=.0:return ""
+	if upper or g.player.position.y>4.:return "1.upper_bowls"
 	return "1.sail" if ducks_done else "1.tide"
 
 func first_cue()->String:

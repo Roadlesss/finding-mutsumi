@@ -612,11 +612,40 @@ var last_agent:=Vector3.ZERO
 var freeze:=.0
 var exposures:=0
 var posed:=false
+func _evade_monster(loc:Vector3,mon:Vector3,p:Vector3)->Vector3:
+	if not nav or not nav.synced():return Vector3.INF
+	var away:=Vector3(loc.x-mon.x,.0,loc.z-mon.z)
+	if away.length_squared()<.0004:away=Vector3(p.x-mon.x,.0,p.z-mon.z)
+	if away.length_squared()<.0004:away=Vector3.RIGHT
+	away=away.normalized()
+	var left:=Vector3(-away.z,.0,away.x)
+	var right:=-left
+	var best:=Vector3.INF
+	var best_score:=-999.
+	# Test perpendicular sidesteps first (ducks naturally aside in corridors), then diagonal retreats & pure retreat.
+	for dir:Vector3 in [left,right,(away+left).normalized(),(away+right).normalized(),away]:
+		for step_len:float in [2.1,1.45,2.8]:
+			var raw:Vector3=loc+dir*step_len
+			var snapped:Vector3=NavigationServer3D.map_get_closest_point(nav.graphRID,raw)
+			if snapped.distance_to(loc)<.35 or absf(snapped.y-loc.y)>.65:continue
+			if q.vigil.obstructed(loc,snapped,false):continue
+			if not nav.unobstructed(loc+Vector3.UP*.55,snapped+Vector3.UP*.55):continue
+			var d_mon:=Vector2(snapped.x-mon.x,snapped.z-mon.z).length()
+			if d_mon<1.55:continue
+			var d_ply:=Vector2(snapped.x-p.x,snapped.z-p.z).length()
+			var score:=minf(d_mon,4.2)*2.2-minf(d_ply,10.)*.28
+			if score>best_score:
+				best_score=score
+				best=snapped
+	return best
+
 func _escort(dt:float,p:Vector3):
 	if q.intro.accompany(dt):return
 	var loc:Vector3=actor.root.global_position
 	var gap:=Vector2(loc.x,loc.z).distance_to(Vector2(p.x,p.z))
-	var near:float=loc.distance_to(s.shadow.global_position)
+	var mon_pos:Vector3=s.shadow.global_position
+	var mon_live:bool=s.shadow.visible and not s.trapped and not s.asked and absf(mon_pos.y-loc.y)<1.4
+	var near:float=Vector2(loc.x-mon_pos.x,loc.z-mon_pos.z).length() if mon_live else 99.
 	var stress:=1.-smoothstep(2.32,9.75,near)
 	var have_cover:bool=hidden and g.low
 	if q.vigil.safe_id>0:stress*=.173
@@ -694,11 +723,36 @@ func _escort(dt:float,p:Vector3):
 		target=aside
 		move_after=.0
 		dash_path=PackedVector3Array([aside])
+	# Active Monster Avoidance (prevents Tomori from walking into or clipping through the patrol monster):
+	var evading:=false
+	if mon_live and near<2.65:
+		var dodge:=_evade_monster(loc,mon_pos,p)
+		if dodge.is_finite():
+			evading=true
+			following_now=true
+			rest=.12
+			target=dodge
+			dash_path=PackedVector3Array([dodge])
+			actor.turn_to_sound(mon_pos+Vector3.UP*1.5,true)
 	while not dash_path.is_empty() and loc.distance_to(dash_path[0])<.037:dash_path.remove_at(0)
-	waiting_behind=not dash_path.is_empty() and q.vigil.obstructed(loc,dash_path[0],false)
-	moving=following_now and not waiting_behind and not dash_path.is_empty() and (loc.distance_to(target)>rest or not clear_view)
+	var blocked_by_mon:=false
+	if mon_live and not evading and not dash_path.is_empty() and near<3.75:
+		var to_next:=Vector2(dash_path[0].x-loc.x,dash_path[0].z-loc.z)
+		var to_mon:=Vector2(mon_pos.x-loc.x,mon_pos.z-loc.z)
+		if to_next.length()>.05 and to_mon.length()>.05 and to_next.normalized().dot(to_mon.normalized())>.28:
+			# Path heads straight into the monster: steer laterally around or wait out of its path.
+			var detour:=_evade_monster(loc,mon_pos,p)
+			if detour.is_finite() and Vector2(detour.x-mon_pos.x,detour.z-mon_pos.z).length()>near+.35:
+				evading=true
+				target=detour
+				dash_path=PackedVector3Array([detour])
+			else:
+				blocked_by_mon=true
+	waiting_behind=blocked_by_mon or (not dash_path.is_empty() and q.vigil.obstructed(loc,dash_path[0],false))
+	moving=(evading or following_now) and not waiting_behind and not dash_path.is_empty() and (evading or loc.distance_to(target)>rest or not clear_view)
 	if not moving:
 		var facing:float=atan2(p.x-loc.x,p.z-loc.z)
+		if mon_live and near<4.5:facing=atan2(mon_pos.x-loc.x,mon_pos.z-loc.z)
 		if gap<4.62 and gap>.505 and not q.locker_active:
 			actor.root.rotation.y=lerp_angle(actor.root.rotation.y,facing,1.-exp(-dt*4.89))
 		companion_speed=.0
@@ -710,10 +764,22 @@ func _escort(dt:float,p:Vector3):
 	var ad=absf(angle_difference(actor.root.rotation.y,angle))
 	actor.root.rotation.y=lerp_angle(actor.root.rotation.y,angle,minf(1.-exp(-dt*13.),dt*7.24/maxf(.01,ad)))
 	var throttle=1.-smoothstep(.52,1.817,ad)
+	if evading:throttle=maxf(throttle,.68)
 	var speed0:=clampf((loc.distance_to(target)-rest)*3.788,1.27,6.746)
-	if not clear_view:speed0=maxf(speed0,5.39)
+	if evading:speed0=maxf(speed0,4.6)
+	elif not clear_view:speed0=maxf(speed0,5.39)
 	companion_speed=move_toward(companion_speed,speed0*throttle,dt*23.6)
 	var pos=loc.move_toward(turn_to,dt*companion_speed*throttle)
+	# Hard anti-clip separation guard: guarantee Tomori never overlaps monster mesh.
+	if mon_live:
+		var sep:=Vector2(pos.x-mon_pos.x,pos.z-mon_pos.z)
+		var sd:=sep.length()
+		if sd<1.42:
+			var push_dir:=(sep.normalized() if sd>.01 else Vector2(1.,0.))
+			var pushed:=Vector3(mon_pos.x+push_dir.x*1.45,pos.y,mon_pos.z+push_dir.y*1.45)
+			var snapped:Vector3=NavigationServer3D.map_get_closest_point(nav.graphRID,pushed)
+			if absf(snapped.y-loc.y)<.65 and nav.unobstructed(loc+Vector3.UP*.55,snapped+Vector3.UP*.55):
+				pos=loc.move_toward(snapped,dt*5.8)
 	if pos.distance_to(turn_to)<.037:
 		pos=turn_to
 		dash_path.remove_at(0)

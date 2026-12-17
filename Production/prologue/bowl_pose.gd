@@ -84,7 +84,7 @@ func hit(index:int):
 
 func _ready(i:int,t:float)->Vector3:
 	var sign_x:=1. if i==0 else -1.
-	return Vector3(sign_x*(.134+.009*cos(t*1.94+i)),.962+.009*sin(t*2.56+2*i),.335+.012*cos(t*1.5+3*i))
+	return Vector3(sign_x*(.142+.008*cos(t*1.94+i)),.924+.008*sin(t*2.56+2*i),.305+.010*cos(t*1.5+3*i))
 
 func strike_point(index:int)->Vector3:
 	var bowl:Node3D=bowls[index]
@@ -158,9 +158,9 @@ func _stand(who,t:float,pull:float):
 		sk.set_bone_pose_rotation(lower,(high.transposed()*low).get_rotation_quaternion())
 		sk.set_bone_pose_rotation(shoe,(low.transposed()*Basis(Vector3.UP,-s*.068)).get_rotation_quaternion())
 		who.rest_joint("Toe"+side,Vector3.ZERO)
-		who.rest_joint("Clavicle"+side,Vector3(.038,-s*(.078-.11*step[i]),-s*.042))
-	who.rest_joint("Spine",Vector3(.062+.006*breath,-.065*pull,-.022-.095*pull))
-	who.rest_joint("Chest",Vector3(.024+.016*maxf(step[0],step[1]),-.105*pull,-.044*pull))
+		who.rest_joint("Clavicle"+side,Vector3(.018,-s*(.032-.07*step[i]),-s*.024))
+	who.rest_joint("Spine",Vector3(.024+.005*breath,-.055*pull,-.014-.075*pull))
+	who.rest_joint("Chest",Vector3(.010+.012*maxf(step[0],step[1]),-.085*pull,-.032*pull))
 
 func _place(who,i:int,head:Vector3):
 	var sk:Skeleton3D=who.sk
@@ -178,7 +178,7 @@ func _place(who,i:int,head:Vector3):
 	var turn:=Vector3(bend,sign_x*open,sign_x*pronate)
 	var base:=Basis(Vector3.BACK*sign_x,Vector3.RIGHT*sign_x,Vector3.UP)
 	var palm:=Basis(turn.normalized(),turn.length())*base
-	var pole:=Vector3(sign_x*1.12,-.86-.14/(.055+spread),.14-.55*spread-.35*lift)
+	var pole:=Vector3(sign_x*.92,-.98-.12/(.06+spread),-.04-.32*spread-.22*lift)
 	# The shaft's centre in both articulated fists stays fixed.
 	# Solve back from the tip, never twist to chase a note.
 	var clasp:=Vector3(.04027,0.,-.01415) if i==0 else Vector3(-.04015,0.,-.01385)

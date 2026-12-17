@@ -82,13 +82,7 @@ static func goal(ref:String,host)->String:
 	if ref.begins_with("#") or not host:return ""
 	var purpose:String=host.line(ref)
 	if purpose.is_empty() or (purpose.length()<=4 and ref!="2.enter"):return ""
-	# Never reconstruct a control caption here, even for stale save states.
-	for code in ["objective","action","lens","alt_action","jump","crouch","photo","extra","sprint"]:
-		var key:String=KEYS.SHORT.get(KEYS.DEFAULTS.get(code,0),"")
-		if key.length()>=2 and purpose.contains(key):return ""
-	for token in ["Tab","Alt","WASD","Ctrl","Shift","[","]","|"]:
-		if purpose.contains(token):return ""
-	return purpose
+	return bind_names(purpose,host.controls)
 
 func _need()->String:
 	if g.paused or g.ended or g.rewinding:return ""

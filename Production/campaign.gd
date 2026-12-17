@@ -152,6 +152,11 @@ func _ready():
 	menu=DECK.new()
 	shelf.add_child(menu)
 	menu.setup(self)
+	_amp_hud=Control.new()
+	_amp_hud.mouse_filter=Control.MOUSE_FILTER_IGNORE
+	_amp_hud.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_amp_hud.draw.connect(_draw_amp_hud)
+	shelf.add_child(_amp_hud)
 	foley=FX.new()
 	foley.process_mode=Node.PROCESS_MODE_PAUSABLE
 	add_child(foley)
@@ -547,7 +552,6 @@ func set_paused(on:bool):
 	if not is_instance_valid(live) or changing:return
 	if on:
 		stills.freeze(self)
-		foley.stop_guitar()
 		if live.has_method("cancel_paint"):live.cancel_paint()
 		get_tree().paused=true
 		menu.open(true)
@@ -571,8 +575,47 @@ func _input(event:InputEvent):
 	elif event.is_action_pressed("pause"):set_paused(true)
 	elif event.is_action_pressed("objective"):
 		if signs.has_method("toggle_objective"):signs.toggle_objective()
+	elif is_instance_valid(_amp_node) and listening() and not lens and (event.is_action_pressed("extra") or event.is_action_pressed("action")):
+		if is_instance_valid(foley):
+			foley.toggle_guitar(_amp_node,chapter)
+			foley.play_cue("click")
+			if is_instance_valid(_amp_hud):_amp_hud.queue_redraw()
 	else:return
 	get_viewport().set_input_as_handled()
+
+var _amp_hud:Control
+var _amp_node:Node3D=null
+var _amp_prompt:=""
+
+func _amp_world_pos(n:Node3D)->Vector3:
+	if n.has_meta("tour_collectible") and "cabinet" in n and is_instance_valid(n.cabinet):
+		return n.cabinet.global_position+Vector3.UP*.34
+	if chapter==1 and is_instance_valid(live) and "port" in live and live.port and live.port.sea and live.port.sea.duet and is_instance_valid(live.port.sea.duet.solo.cabinet):
+		return live.port.sea.duet.solo.cabinet.global_position+Vector3.UP*.34
+	return n.global_position+Vector3.UP*.42
+
+var _amp_font:Font
+func _draw_amp_hud():
+	if _amp_prompt.is_empty() or not is_instance_valid(_amp_hud):return
+	if _amp_font==null:_amp_font=preload("res://ui/cinema_type.gd").face(1,"goal")
+	var f:Font=_amp_font
+	var sz:Vector2=_amp_hud.size
+	var u:=clampf(minf(sz.x/1440.,sz.y/850.),.75,2.2)
+	var px:=clampi(roundi(19.*u),15,40)
+	var tw:=f.get_string_size(_amp_prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,px).x
+	var pad_x:=18.*u
+	var h:=float(px)*1.95
+	var w:=tw+pad_x*2.
+	var pos:=Vector2((sz.x-w)*.5,sz.y-108.*u).round()
+	var box:=StyleBoxFlat.new()
+	box.set_corner_radius_all(roundi(8.*u))
+	box.set_border_width_all(1)
+	box.bg_color=Color(.06,.05,.08,.82)
+	box.border_color=Color(.96,.82,.48,.88)
+	_amp_hud.draw_style_box(box,Rect2(pos,Vector2(w,h)))
+	var tp:=Vector2(pos.x+pad_x,pos.y+(h+f.get_ascent(px)-f.get_descent(px))*.5).round()
+	_amp_hud.draw_string_outline(f,tp,_amp_prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,px,3,Color(.02,.01,.02,.85))
+	_amp_hud.draw_string(f,tp,_amp_prompt,HORIZONTAL_ALIGNMENT_LEFT,-1,px,Color(1.,.96,.84,.98))
 
 func listening()->bool:
 	if not is_instance_valid(live) or changing or get_tree().paused or not captured:return false
@@ -587,20 +630,46 @@ func listening()->bool:
 func _physics_process(dt:float):
 	if cinema.active:return
 	if not is_instance_valid(foley):return
+	if get_tree().paused:
+		if not _amp_prompt.is_empty():
+			_amp_node=null
+			_amp_prompt=""
+			if is_instance_valid(_amp_hud):_amp_hud.queue_redraw()
+		return
 	if not listening() or cat_positions.is_empty():
-		if foley.guitar_chapter>0:foley.stop_guitar()
+		if not _amp_prompt.is_empty():
+			_amp_node=null
+			_amp_prompt=""
+			if is_instance_valid(_amp_hud):_amp_hud.queue_redraw()
+		if foley.guitar_chapter>0 and not foley.guitar_user_paused:foley.stop_guitar()
 		return
 	var c:=get_viewport().get_camera_3d()
 	if not c:
 		foley.stop_guitar()
 		return
 	var found:=false
+	var focus_amp:Node3D=null
+	var best_dot:=.885
+	var forward:=-c.global_basis.z
 	for item in cat_positions:
 		if item[1]!=chapter or not is_instance_valid(item[0]):continue
 		var n:Node3D=item[0]
 		if not n.is_inside_tree() or not n.is_visible_in_tree():continue
 		item[2]=maxf(0.,item[2]-dt)
+		var amp_pos:=_amp_world_pos(n)
+		var amp_d:=c.global_position.distance_to(amp_pos)
+		if amp_d<=4.2 and not lens:
+			var aim_dot:=forward.dot((amp_pos-c.global_position).normalized())
+			if aim_dot>best_dot:
+				# On Ch1 gantry, don't steal click if player is aiming directly at a water bowl.
+				var on_bowl:bool=(chapter==1 and is_instance_valid(live) and "port" in live and live.port and live.port.sea and live.port.sea._bowl_at()>=0)
+				if not on_bowl:
+					best_dot=aim_dot
+					focus_amp=n
 		var same:bool=is_instance_valid(foley.guitar) and foley.guitar.get_parent()==n
+		if same and foley.guitar_user_paused and amp_d<16.:
+			found=true
+			continue
 		if item[3] and not same:continue
 		var target:=n.global_position+Vector3.UP*minf(1.,n.global_basis.y.length()*.89)
 		if n.has_meta("tour_collectible") and n.face:target=n.face.global_position
@@ -631,3 +700,13 @@ func _physics_process(dt:float):
 			found=true
 			break
 	if not found and foley.guitar_chapter>0:foley.stop_guitar()
+	var next_prompt:=""
+	if is_instance_valid(focus_amp):
+		var st:String=foley.guitar_state(focus_amp,chapter)
+		if st=="playing":next_prompt="[E / 左键] 暂停音箱（单次播放，不循环）"
+		elif st=="paused":next_prompt="[E / 左键] 继续播放音箱"
+		else:next_prompt="[E / 左键] 播放 / 重播音箱摇滚曲"
+	if focus_amp!=_amp_node or next_prompt!=_amp_prompt:
+		_amp_node=focus_amp
+		_amp_prompt=next_prompt
+		if is_instance_valid(_amp_hud):_amp_hud.queue_redraw()

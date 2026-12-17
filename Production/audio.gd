@@ -359,6 +359,7 @@ var guitar_age:=0.
 var guitar_chapter:=0
 var guitar_clear:=false
 var guitar_distance:=0.
+var guitar_user_paused:=false
 var solo_target:=0.
 var score_gain:=1.
 var _score_target:=1.
@@ -452,6 +453,7 @@ func stop_guitar():
 	guitar_age=0.
 	guitar_chapter=0
 	guitar_clear=false
+	guitar_user_paused=false
 	solo_target=0.
 	_score_target=1.
 	if _solo_bus!=&"":
@@ -501,6 +503,23 @@ func phrase(at:Node3D,ch:int,clear:bool)->bool:
 
 func _phrase_ended(serial:int):
 	if serial==_serial and guitar_chapter>0:stop_guitar()
+
+func guitar_state(at:Node3D,ch:int)->String:
+	if is_instance_valid(guitar) and guitar_chapter==ch and (at==null or guitar.get_parent()==at):
+		return "paused" if guitar_user_paused else "playing"
+	return "idle"
+
+func toggle_guitar(at:Node3D,ch:int)->String:
+	if not is_instance_valid(at):return "idle"
+	if is_instance_valid(guitar) and guitar_chapter==ch:
+		guitar_user_paused=not guitar_user_paused
+		guitar.stream_paused=guitar_user_paused
+		_score_target=1. if guitar_user_paused else .0
+		return "paused" if guitar_user_paused else "playing"
+	stop_guitar()
+	guitar_user_paused=false
+	if phrase(at,ch,true):return "playing"
+	return "idle"
 
 func within_earshot(distance:float,clear:bool,behind:bool):
 	if not is_instance_valid(guitar):
@@ -810,6 +829,7 @@ func _solo_mix(dt:float):
 	var curve:=smoothstep(0.,1.,_rise)
 	if absf(score_gain-curve)>.000001:_set_score_gain(curve)
 	if not is_instance_valid(guitar):return
+	if guitar_user_paused or guitar.stream_paused:return
 	if _delay>0.:
 		_delay=maxf(0.,_delay-dt)
 		if _delay>0. or score_gain>.0001:

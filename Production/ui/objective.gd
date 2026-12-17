@@ -21,7 +21,8 @@ var fly:=0.
 var finish:=2.
 var time:=0.
 var age:=0.
-var folded:=true
+var folded:=false
+var user_folded:=false
 var recall_taught:=false
 var recall_left:=0.
 var pinned:=false
@@ -71,8 +72,9 @@ func reset():
 	age=0.
 	attention=0.
 	finish=2.
-	folded=true
-	pinned=false
+	folded=false
+	user_folded=false
+	pinned=true
 	attached=false
 	text=""
 	last=""
@@ -100,6 +102,7 @@ func toggle():
 		return
 	if text.is_empty():return
 	pinned=folded
+	user_folded=not pinned
 	_animate(pinned)
 
 func _read()->String:
@@ -192,10 +195,11 @@ func _assign(id:String,look:int,manual:=false):
 	ink=Color("fff7ee") if phase!=6 else Color("e4ffff")
 	stock.set_shader_parameter("leaf",phase)
 	_measure()
-	pinned=manual
-	var eligible:=manual or time-float(last_seen.get(id,-100.))>18.
-	if eligible and not text.is_empty():last_seen[id]=time
-	_animate(eligible and not text.is_empty())
+	pinned=not user_folded or manual
+	if manual:user_folded=false
+	var eligible:=(not user_folded or manual) and not text.is_empty()
+	if eligible:last_seen[id]=time
+	_animate(eligible)
 
 func _process(dt:float):
 	indicator.hide()
@@ -236,9 +240,7 @@ func _process(dt:float):
 	age+=dt
 	var reduced:bool=host.controls.prefs.reduced
 	var duration:=.14 if reduced else .26
-	if not folded and age>=DURATION-duration:
-		pinned=false
-		_animate(false)
+	# Keep current objective persistently visible unless player explicitly toggles Tab to fold it.
 	if finish<1.:
 		finish=minf(1.,finish+dt/.173)
 	else:
@@ -285,7 +287,8 @@ func _process(dt:float):
 
 func _tab():
 	if not font or not host or not indicator.visible:return
-	var label:String=host.controls.label("objective")
+	var key_name:String=host.controls.label("objective")
+	var label:String=key_name+" 查看目标"
 	if phase==1 and last=="#1" and recall_left>.0:
 		var msg:String=host.line("1.teach_tab")
 		if msg.is_empty():msg=host.line("1.teach_camera").get_slice("·",2).strip_edges()

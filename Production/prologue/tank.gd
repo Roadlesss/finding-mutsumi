@@ -214,20 +214,45 @@ func _dropcloth():
 			var w=puff.to_global(Vector3(j*.686,.45,0))
 			beam(loft,w,Vector3(w.x,14.21,w.z),.01,TEAL)
 		kites.append(puff)
-	for k in 9:
-		var b=group(self,Vector3(-7.56+.695*k,5.66+.232*k+sin(k*.65)*1.53,-10.3+.7*k))
-		b.rotation.y=-.276
-		ball(b,Vector3.ZERO,Vector3(.37,.089,.078),SALT,.34)
-		ball(b,Vector3(.271,.095,.0),Vector3(.138,.113,.11),IVORY,.29)
-		ball(b,Vector3(.3,.106,.087),Vector3.ONE*.027,ROYAL)
-		ball(b,Vector3(.42,.09,.008),Vector3(.12,.034,.052),GOLD)
-		for side in [-1.,1.]:
-			var wing=group(b,Vector3(0,0,side*.051))
-			wing.rotation.y=side*1.38
-			for j in 3:
-				ball(wing,Vector3(.213+j*.14,.23+.131*j,.024),Vector3(.274,.082-.011*j,.076),SALT if j<2 else BLUE,.27).rotation.z=.641-j*.214
-			seagulls.append([wing,k,side])
-		beam(loft,b.position,Vector3(b.position.x,14.21,b.position.z),.007,ROYAL)
+	var gull_src:=preload("res://set/reel_stock.gd").model("res://episodes/wheat/headland.cast")
+	var gull_body:Mesh=null
+	var gull_wing:Mesh=null
+	if gull_src:
+		for m in gull_src.find_children("*","MeshInstance3D",true,false):
+			var nm:=String(m.name).trim_prefix("Art_").trim_suffix("_surface").get_slice("__",0)
+			if nm=="Gull":gull_body=m.mesh
+			elif nm=="Wing":gull_wing=m.mesh
+		gull_src.free()
+	var flock_specs:=[
+		[Vector3(-8.8,8.6,-13.4), .98, -.42, .08],
+		[Vector3(-5.9,9.5,-14.8), .86, -.28, -.06],
+		[Vector3(-2.6,8.1,-12.6), 1.06, -.52, .11],
+		[Vector3( 1.2,9.8,-14.2), .90, -.18, -.09],
+		[Vector3( 4.6,8.4,-11.9), 1.02, -.64, .07],
+		[Vector3( 7.4,9.2,-13.6), .82, -.35, -.05],
+		[Vector3(-4.1,7.5, -8.8), .78, -.48, .09],
+	]
+	for k in flock_specs.size():
+		var sp:Array=flock_specs[k]
+		var b=group(self,sp[0])
+		b.scale=Vector3.ONE*float(sp[1])
+		b.rotation=Vector3(.05*sin(float(k)*1.3),float(sp[2]),float(sp[3]))
+		if gull_body and gull_wing:
+			var bm:=MeshInstance3D.new()
+			bm.mesh=gull_body
+			bm.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+			b.add_child(bm)
+			for side in [-1.,1.]:
+				var wing=group(b,Vector3.ZERO)
+				var wm:=MeshInstance3D.new()
+				wm.mesh=gull_wing
+				wm.scale=Vector3(side,1.,1.)
+				wm.cast_shadow=GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				wing.add_child(wm)
+				seagulls.append([wing,k,side])
+		else:
+			ball(b,Vector3.ZERO,Vector3(.32,.075,.07),SALT,.34)
+		beam(loft,b.position+Vector3.UP*.06,Vector3(b.position.x,14.21,b.position.z),.0026,"b8d7e8")
 func wave_band(origin,front,high,amplitude,phase,period,move):
 	var n=group(self,origin)
 	var st:=SurfaceTool.new()
@@ -767,7 +792,8 @@ func pulse(dt,t,active):
 		j[0].position=j[1]+move*(WAVE_TRAVEL.x*sin(t*1.672+j[3])*j[2]*light_power)+Vector3.UP*light_power*j[2]*sin(t*2.135+j[3])*WAVE_TRAVEL.y
 	for k in seagulls:
 		var flap=k[0]
-		flap.rotation.z=(.217+.49*sin(t*2.52+.52*k[1]))*light_power
+		var side:float=float(k[2])
+		flap.rotation.z=side*(.06+.22*sin(t*2.15+.85*float(k[1])))*light_power
 	for i in kites.size():
 		var u=kites[i]
 		u.rotation.z=.047*cos(t*.77+.62*i)

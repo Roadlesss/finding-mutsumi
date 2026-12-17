@@ -54,7 +54,7 @@ func tick(dt:float,sounds):
 		beat=-1
 		elapsed=.0
 	pulse=maxf(.0,pulse-dt*3.36)
-	if is_instance_valid(current) and current.playing:
+	if is_instance_valid(current) and current.playing and not current.stream_paused:
 		elapsed=sounds.guitar_age
 		var mark:=floori(elapsed*BPM/60.)
 		if beat!=mark:

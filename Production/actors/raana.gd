@@ -170,7 +170,7 @@ func _process(dt:float):
 		if host.has_mark("raana:%02d"%site):
 			known=true
 			play("nod",.95)
-	if host and "foley" in host and is_instance_valid(host.foley) and is_instance_valid(host.foley.guitar) and host.foley.guitar.get_parent()==self:
+	if host and "foley" in host and is_instance_valid(host.foley) and is_instance_valid(host.foley.guitar) and host.foley.guitar.get_parent()==self and not host.foley.guitar.stream_paused:
 		var seconds:float=host.foley.guitar.get_playback_position()
 		var beat:=floori(seconds*[182.,126.,138.,109.,74.,82.,171.,129.][clampi(site-1,0,7)]/60.)
 		if beat!=downbeat:

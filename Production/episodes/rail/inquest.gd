@@ -130,10 +130,11 @@ func _build():
 	g.EXPRESS.dress(g,snack,"Bistro",[Transform3D.IDENTITY],0)
 	g.EXPRESS.dress(g,snack,"Porcelain",[Transform3D.IDENTITY],0)
 	g.EXPRESS.dress(g,snack,"Silverpot",[Transform3D(Basis.IDENTITY.scaled(Vector3.ONE*.82),Vector3(.057,.872,.187))],0)
-	# The order on the stand need not agree with the itinerary.
-	_prop(0,0,Vector3(1.472,1.114,1.767),.474)
-	_prop(1,2,Vector3(1.409,1.126,.564),.486)
-	_prop(2,1,Vector3(1.44,1.24,-1.65),.46)
+	# Car 0 dining table (slip), Car 2 salon tea table (coffee),
+	# Car 1 waist-high single luggage trunk at z=2.227 top=0.649m (pick, zero clipping!).
+	_prop(0,0,Vector3(1.472,1.18,1.767),.44)
+	_prop(1,2,Vector3(1.409,1.19,.564),.44)
+	_prop(2,1,Vector3(1.58,1.08,2.15),.38)
 	for j in 3:
 		g.spot(ITEMS[j],slip[j],.316,2.866,word("key.3.take"))
 func _prop(j:int,car:int,at:Vector3,extent:float):
@@ -287,15 +288,24 @@ func _caption(u,p:Vector2,line:String,size:int,tint:=PAPER,width:=340.):
 
 func _star(u,p:Vector2,w:float,c:Color):
 	u.draw_colored_polygon([p-Vector2(0,w*1.814),p+Vector2(w*.181,-w*.267),p+Vector2(w,.0),p+Vector2(w*.181,w*.19),p+Vector2(0,w*1.813),p+Vector2(-w*.18,w*.192),p-Vector2(w,0),p-Vector2(w*.18,w*.19)],c)
+
+# Authentic Ace Attorney (逆转裁判) 3-round cross-examination:
+# - Every statement is a complete, grammatical sentence (no chopped header fragments).
+# - Stage 0 (Bar / Coffee): direct lie on stmt 2 OR Press stmt 1/2 to unlock stmt 3 (smoking gun).
+# - Stage 1 (Pressure / Pick): classic Ace Attorney Press-to-Expose! Stmts 0..2 are airtight;
+#   Press stmt 1 or 2 to force witness slip-up -> appends stmt 3 ("制动阀完全没有人工维修痕迹"), then present Pick!
+# - Stage 2 (Shift Log / Slip): witness shifts excuses from Rounds 1&2; direct lie on stmt 2 OR Press 1/2 -> stmt 3.
 const BENCH=preload("stands.gd")
 const SHELF=[2,0,1]
-# Numbered excerpts are sliced from the signed wording, including punctuation.
-const LINES=[[6,13],[6,17],[13,20]]
-const QUERIES=[[5,17],[6,16],[9,20]]
-const ANSWER=[2,1,0]
-const DETAILS=[2,2,1]
-const VALID_TOP=[[1,2],[1,2],[0,1,2]]
-const VALID_SUB=[[2],[1,2],[1,2]]
+# Indexed by stage (0=bar/coffee, 1=valve/pick, 2=log/slip)
+const STAGE_ANS=[1,2,0]
+const VALID_STMTS=[[2,3],[3],[2,3]]
+const PRESS_UNLOCK=[[1,2],[1,2],[1,2]]
+const KEYWORDS=[
+	["夜间巡航","没有录到","根本没在车厢守夜","连杯热饮都没人碰过"],
+	["压力表读数","自行回稳","普通传感器误报","完全没有人工维修痕迹"],
+	["不能算正式在岗","亲笔签收记录","连一页值班交接单都没有签过","签字栏全员空白"]
+]
 var bench=BENCH.new()
 var pending_broadcast:=""
 var pending_delay:=-1.
@@ -314,6 +324,7 @@ var disclosed:=[false,false,false]
 var clue_pos:=-1
 var hint:=.0
 var wrong:=.0
+var wrong_msg:=""
 var transition:=.0
 var entry_time:=.0
 var brush:SystemFont
@@ -322,6 +333,13 @@ var fold:=.0
 var preface:=false
 var preface_time:=.0
 var preface_end:=.0
+var extra_unlocked:=false
+var pressed_mask:=0
+var press_sys:=""
+var press_hint:=""
+var press_is_new:=false
+var rebuttal_active:=false
+var rebuttal_t:=.0
 const PROLOGUE:="3.umiri_trial"
 func intro_ratio()->float:
 	if not preface:return 0.
@@ -363,6 +381,14 @@ func loading_hand():
 	selected=SHELF[0]
 	clue_pos=0
 	asked=-1
+	extra_unlocked=false
+	pressed_mask=0
+	press_sys=""
+	press_hint=""
+	press_is_new=false
+	rebuttal_active=false
+	rebuttal_t=.0
+	wrong_msg=""
 	pending_broadcast=""
 	pending_delay=-1.
 	shot_row=0
@@ -381,9 +407,18 @@ func loading_hand():
 	tremor=.0
 	fold=.0
 	shot=-1.
-	_broadcast("3.wrong_evidence" if exhausted else "3.lie"+str(statement()+1))
+	if exhausted:
+		_broadcast("3.wrong_evidence")
+	elif stage==0:
+		_broadcast("3.lie2")
+	elif stage==2:
+		_broadcast("3.lie1")
+	else:
+		# Stage 1 (Press-to-Expose): do not play contradictory 3.lie3.ogg before pressing!
+		g.sfx("bell")
 func close():
 	preface=false
+	rebuttal_active=false
 	_end_broadcast()
 	active=false
 	bench.end()
@@ -413,20 +448,21 @@ func restart():
 	g.save("walk")
 func statement()->int:
 	return ORDER[mini(stage,2)]
-func excerpt(level:int,i:int)->String:
-	var id:=statement()
-	var whole:=word(("3.lie" if level==0 else "3.press_")+str(id+1))
-	var knots:Array=LINES[id] if level==0 else QUERIES[id]
-	var from:int=knots[i-1] if i else 0
-	var to:int=knots[i] if i<2 else whole.length()
-	return whole.substr(from,to-from)
-func line_rect(which:int,i:int)->Rect2:
-	return Rect2(470.,108.+66.*i+215.*which,674.,66.)
+func _stmt_count()->int:
+	return 4 if extra_unlocked else 3
+func _stmt_text(idx:int)->String:
+	var st:=mini(stage,2)
+	var k:="3.court.s%d_%d"%[st,clampi(idx,0,3)]
+	var txt:=word(k)
+	if txt!="":return txt
+	return word(("3.lie" if idx<3 else "3.press_")+str(statement()+1))
+func line_rect(i:int)->Rect2:
+	return Rect2(416.,132.+62.*i,788.,56.)
 func card(i:int)->Rect2:
-	return Rect2(403.+267.*i,565.-(12. if i==clue_pos else 0.),256.,156.)
+	return Rect2(394.+276.*i,534.-(11. if i==clue_pos else 0.),264.,142.)
 func target()->Rect2:
-	if shot>=.0:return line_rect(shot_row,maxi(0,shot_idx)).grow(12.)
-	return line_rect(row,maxi(0,claims[row])).grow(12.)
+	if shot>=.0:return line_rect(clampi(shot_idx,0,3)).grow(10.)
+	return line_rect(clampi(claims[0],0,_stmt_count()-1)).grow(10.)
 func button(i:int)->Rect2:
 	match i:
 		0:return Rect2(65.,772.,317.,108.)
@@ -435,33 +471,49 @@ func button(i:int)->Rect2:
 		3:return Rect2(1283.,24.,275.,91.)
 		_:return Rect2(617.,513.,366.,118.)
 
-func select_line(t:int,i:int):
-	if t==1 and asked<0:return
-	row=t
-	claims[t]=i
+func select_line(i:int):
+	var idx:=clampi(i,0,_stmt_count()-1)
+	row=0
+	claims[0]=idx
 	hint=.0
+	wrong=.0
 	g.sfx("hover")
 func _step_cursor(delta:int):
-	var count:=6 if asked>=0 else 3
-	var cur:=(row*3+maxi(0,claims[row])) if claims[row]>=0 else 0
-	var nxt:=posmod(cur+delta,count)
-	select_line(int(nxt>=3),nxt%3)
+	var count:=_stmt_count()
+	var cur:=clampi(claims[0],0,count-1)
+	select_line(posmod(cur+delta,count))
 func ask():
-	if claims[0]==-1:claims[0]=0
-	asked=claims[0]
-	row=1
-	if claims[1]<0:claims[1]=0
+	if rebuttal_active:
+		_finish_rebuttal()
+		return
+	var st:=mini(stage,2)
+	var idx:=clampi(claims[0],0,_stmt_count()-1)
+	claims[0]=idx
+	asked=idx
+	pressed_mask|=1<<idx
 	turns+=1
-	tremor=.371
+	tremor=.35
 	focus_t=1.
-	transition=.852
 	hint=.0
-	g.sfx("bell")
-	pending_broadcast="3.press_"+str(statement()+1)
+	wrong=.0
+	wrong_msg=""
+	press_sys=word("3.court.p%d_%d"%[st,idx])
+	press_hint=word("3.court.h%d_%d"%[st,idx])
+	var unlocked_now:bool=(not extra_unlocked) and (idx in PRESS_UNLOCK[st])
+	press_is_new=unlocked_now
+	if unlocked_now:
+		extra_unlocked=true
+		transition=.852
+		claims[0]=3
+		g.sfx("chime")
+		pending_broadcast="3.press_"+str(statement()+1)
+	else:
+		g.sfx("bell")
+		pending_broadcast=""
 	if FileAccess.file_exists("res://voice/3.press_call.ogg"):
 		_broadcast("3.press_call")
-		pending_delay=maxf(.52,(float(broadcast_row[2])-.28) if not broadcast_row.is_empty() else .62)
-	else:
+		pending_delay=maxf(.52,(float(broadcast_row[2])-.22) if not broadcast_row.is_empty() else .60) if pending_broadcast!="" else -1.
+	elif pending_broadcast!="":
 		pending_delay=-1.
 		_broadcast(pending_broadcast)
 		pending_broadcast=""
@@ -474,16 +526,30 @@ func select_bullet(i:int):
 func clickable(p:Vector2)->int:
 	if button(3).has_point(p):return 3
 	if exhausted:return 4 if button(4).has_point(p) else -1
+	if rebuttal_active:return 5 if Rect2(376.,388.,868.,134.).has_point(p) else -1
 	for i in 3:
 		if button(i).has_point(p):return i
 		if card(i).has_point(p):return 10+i
-		for kind in (2 if asked>=0 else 1):
-			if line_rect(kind,i).has_point(p):return 20+kind*3+i
+	for i in _stmt_count():
+		if line_rect(i).has_point(p):return 20+i
 	return -1
 func _remapped(e:InputEvent)->bool:
 	for tag in ["left","right","forward","back","jump","extra","alt_action","action","lens","retry"]:
 		if e.is_action(tag):return true
 	return false
+func _finish_rebuttal():
+	if not rebuttal_active:return
+	rebuttal_active=false
+	rebuttal_t=.0
+	stage+=1
+	if stage>=3:
+		solved=true
+		g.host.mark("umiri:proof")
+		close()
+		return
+	loading_hand()
+	g.sfx("slide")
+	g.save("walk")
 func command(e:InputEvent):
 	if final_playing:return
 	if preface:
@@ -497,6 +563,10 @@ func command(e:InputEvent):
 	if e.is_action_pressed("lens") or (e.is_action_pressed("retry") and not exhausted) or (e.is_action_pressed("action") and cursor==3):
 		if shot>=.0:_settle()
 		if active:close()
+		return
+	if rebuttal_active:
+		if rebuttal_t>.28 and (e.is_action_pressed("action") or e.is_action_pressed("jump") or e.is_action_pressed("extra")):
+			_finish_rebuttal()
 		return
 	if exhausted:
 		if e.is_action_pressed("retry") or e.is_action_pressed("jump") or e.is_action_pressed("extra") or (e.is_action_pressed("action") and cursor==4):restart()
@@ -535,49 +605,69 @@ func command(e:InputEvent):
 				carry=clue_pos
 				pick_at=pointer
 				moved=false
-			20,21,22,23,24,25:select_line(int(cursor>=23),(cursor-20)%3)
+			20,21,22,23:select_line(cursor-20)
 	elif e.is_action_released("action") and carry>=0:
-		if moved and cursor in [20,21,22,23,24,25]:
-			select_line(int(cursor>=23),(cursor-20)%3)
+		if moved and cursor in [20,21,22,23]:
+			select_line(cursor-20)
 			fire()
 		carry=-1
 		moved=false
 func fire():
-	if shot>=.0 or exhausted:return
+	if shot>=.0 or exhausted or rebuttal_active:return
 	moved=false
 	carry=-1
 	if selected<0:
 		clue_pos=0
 		selected=SHELF[0]
-	var use_row:=1 if (asked>=0 and row==1 and claims[1]>=0) else 0
-	if claims[use_row]<0:claims[use_row]=0
+	var idx:=clampi(claims[0],0,_stmt_count()-1)
+	claims[0]=idx
 	pending_broadcast=""
 	pending_delay=-1.
 	_end_broadcast(false)
 	wrong=.0
+	wrong_msg=""
 	shot=.0
 	hint=.0
 	turns+=1
-	shot_row=use_row
-	shot_idx=claims[use_row]
+	shot_row=0
+	shot_idx=idx
 	flick=card(clue_pos).get_center()
-	var id:=statement()
-	var valid_rows:Array=VALID_SUB[id] if use_row==1 else VALID_TOP[id]
-	success=selected==id and (shot_idx in valid_rows)
+	var st:=mini(stage,2)
+	var valid_stmts:Array=VALID_STMTS[st]
+	var right_item:bool=(selected==STAGE_ANS[st])
+	var right_stmt:bool=(idx in valid_stmts)
+	success=right_item and right_stmt
+	if not success:
+		if st==1 and not extra_unlocked:
+			wrong_msg=word("3.court.err_need_press")
+		elif right_item and not right_stmt:
+			wrong_msg=word("3.court.err_wrong_line")
+		elif right_stmt and not right_item:
+			wrong_msg=word("3.court.err_wrong_item")
+		else:
+			wrong_msg=word("3.court.err_both")
+		if wrong_msg=="":wrong_msg=word("3.wrong_evidence")
 	g.sfx("snap")
 func _settle():
 	shot=-1.
 	if success:
-		stage+=1
-		if stage>=3:
+		if stage>=2:
+			stage=3
 			solved=true
 			g.host.mark("umiri:proof")
 			close()
 			return
-		loading_hand()
+		# Show authentic Ace Attorney logical rebuttal before shifting to next testimony!
+		rebuttal_active=true
+		rebuttal_t=.0
+		press_sys=""
+		press_hint=""
+		wrong=.0
+		wrong_msg=""
+		g.sfx("paper")
 	else:
 		trust=maxi(0,trust-1)
-		wrong=3.164
+		wrong=4.5
 		_broadcast("3.wrong_evidence")
 		exhausted=trust==0
 		if not exhausted and clue_pos<0:
@@ -591,6 +681,13 @@ func tick(dt:float):
 	if preface:
 		preface_time+=dt
 		if preface_time>=preface_end:_finish_preface()
+		return
+	if rebuttal_active:
+		trial_time+=dt
+		rebuttal_t+=dt
+		tremor=maxf(.0,tremor-dt*1.843)
+		flash=maxf(.0,flash-dt*1.713)
+		if rebuttal_t>=5.8:_finish_rebuttal()
 		return
 	if pending_delay>=.0 and shot<.0:
 		pending_delay-=dt
@@ -624,28 +721,28 @@ func tick(dt:float):
 	if shot>(2.38 if success else .743):_settle()
 
 
-# Slice a noun or qualification inside each signed line for the gold foil.
-# Every row carries its own candidate. The ink never reveals the answer.
-const TERMS=[
-	[[3,3],[2,4],[3,5]],[[0,4],[2,9],[8,4]],
-	[[3,3],[6,4],[4,4]],[[0,4],[5,4],[2,2]],
-	[[5,3],[2,5],[0,4]],[[2,4],[4,6],[0,2]]]
-func _foiled(u,level:int,i:int,r:Rect2,strong:bool):
-	var text:=excerpt(level,i)
-	var mark:Array=TERMS[statement()*2+level][i]
-	var a:=text.substr(0,mark[0])
-	var b:=text.substr(mark[0],mark[1])
-	var c:=text.substr(mark[0]+mark[1])
+func _foiled(u,i:int,r:Rect2,strong:bool):
+	var text:=_stmt_text(i)
+	var st:=mini(stage,2)
+	var kw:String=KEYWORDS[st][clampi(i,0,3)]
+	var pos:=text.find(kw)
+	var a:=text.substr(0,pos) if pos>=0 else text
+	var b:=kw if pos>=0 else ""
+	var c:=text.substr(pos+kw.length()) if pos>=0 else ""
 	var font:Font=u.font
-	var fs:=29 if strong else 26
+	var base_fs:=24 if strong else 22
+	var max_w:=r.size.x-152.
+	var raw_w:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1.,base_fs).x
+	var fs:=maxi(15,mini(base_fs,floori(base_fs*max_w/maxf(1.,raw_w))))
 	var width:=font.get_string_size(text,HORIZONTAL_ALIGNMENT_LEFT,-1.,fs).x
-	var p:=Vector2(r.get_center().x-width*.5,r.get_center().y+9.5)
+	var start_x:=maxf(r.position.x+86.,r.get_center().x-width*.5)
+	var p:=Vector2(start_x,r.get_center().y+fs*.34)
 	for j in 3:
 		var v:String=[a,b,c][j]
 		if v.is_empty():continue
 		var n:=font.get_string_size(v,HORIZONTAL_ALIGNMENT_LEFT,-1.,fs).x
 		if j==1:
-			var foil:=Color("ffcc59").lerp(Color("fff7b0"),.61 if strong else .152)
+			var foil:=Color("ffcc59").lerp(Color("fff7b0"),.61 if strong else .18)
 			u.draw_line(p+Vector2(0.,4.),p+Vector2(n,4.),Color(foil,.88),2.,true)
 			u.draw_string_outline(font,p,v,HORIZONTAL_ALIGNMENT_LEFT,-1.,fs,4,Color("4d1d18") if strong else INK)
 			u.draw_string(font,p,v,HORIZONTAL_ALIGNMENT_LEFT,-1.,fs,foil)
@@ -654,87 +751,113 @@ func _foiled(u,level:int,i:int,r:Rect2,strong:bool):
 			u.draw_string(font,p,v,HORIZONTAL_ALIGNMENT_LEFT,-1.,fs,PAPER)
 		p.x+=n
 func _crosshair(u,c:Vector2,a:float):
-	var r:=21.+4.*sin(a*8.)
+	var r:=18.+3.5*sin(a*8.)
 	for i in 4:
 		var angle:=i*PI*.5
 		var k:=Vector2.from_angle(angle)
-		u.draw_line(c+k*(r-5.),c+k*(r+6.),GOLD,2.83,true)
-		u.draw_arc(c,r,angle+.11,angle+PI*.5-.11,12,PAPER,2.31,true)
-		u.draw_arc(c,r+5.,angle+.17,angle+.41,6,SCARLET,2.,true)
-	_star(u,c,4.7,GOLD)
+		u.draw_line(c+k*(r-4.),c+k*(r+5.),GOLD,2.6,true)
+		u.draw_arc(c,r,angle+.11,angle+PI*.5-.11,12,PAPER,2.1,true)
+		u.draw_arc(c,r+4.,angle+.17,angle+.41,6,SCARLET,1.8,true)
+	_star(u,c,4.2,GOLD)
 func _burst(u,origin:Vector2,t:float):
 	if t<0. or t>.402 or g.reduced:return
-	var line:=excerpt(shot_row,maxi(0,shot_idx))
+	var line:=_stmt_text(clampi(shot_idx,0,3))
 	var z:=clampf(t/.402,.0,1.)
 	for j in line.length():
 		var a:float=float(j)*2.39996+.46
 		var k:=fposmod(.7221*j,1.)
 		var v:=Vector2.from_angle(a)
-		var p:=origin+Vector2((j-line.length()*.5)*23.,0.)*(1.-z)+v*(37.+517.*z)*(.6+k)+Vector2(0.,z*z*112.)
+		var p:=origin+Vector2((j-line.length()*.5)*21.,0.)*(1.-z)+v*(37.+517.*z)*(.6+k)+Vector2(0.,z*z*112.)
 		u.draw_set_transform(u.origin+p*u.unit,z*(a-11.),Vector2.ONE*u.unit)
 		var tone:=Color(GOLD if j%3==1 else PAPER,1.-smoothstep(.591,.996,z))
-		var tx:=Vector2(-17.,11.)
-		u.draw_string_outline(u.font,tx,line.substr(j,1),HORIZONTAL_ALIGNMENT_LEFT,-1.,35,9,Color(INK,tone.a))
-		u.draw_string(u.font,tx,line.substr(j,1),HORIZONTAL_ALIGNMENT_LEFT,-1.,35,tone)
+		var tx:=Vector2(-15.,10.)
+		u.draw_string_outline(u.font,tx,line.substr(j,1),HORIZONTAL_ALIGNMENT_LEFT,-1.,31,8,Color(INK,tone.a))
+		u.draw_string(u.font,tx,line.substr(j,1),HORIZONTAL_ALIGNMENT_LEFT,-1.,31,tone)
 	u.draw_set_transform(u.origin,0.,Vector2.ONE*u.unit)
 
-func _row(u,level:int):
+func _testimony_list(u):
 	var glow:=.46+.48*cos(trial_time*14.)
-	for i in 3:
-		var r:=line_rect(level,i)
-		var hover:=cursor==20+level*3+i
-		var current:bool=claims[level]==i
+	var count:=_stmt_count()
+	for i in count:
+		var r:=line_rect(i)
+		var hover:=cursor==20+i
+		var current:bool=claims[0]==i
+		var is_extra:bool=(i==3)
+		var was_pressed:bool=bool(pressed_mask&(1<<i))
 		if hover:r.position.x-=7.
-		if hint>.0 and row==level and claims[level]<0:r.position.x-=glow*8.
-		if level==1 and transition>.0 and not g.reduced:
-			r.position.x+=78.*(1.-smoothstep(.0,.234,.852-transition-.062*i))
-		var tint:=Color.WHITE if current or hover or row==level else Color(.91,.867,.845)
+		if is_extra and transition>.0 and not g.reduced:
+			r.position.x+=96.*(1.-smoothstep(.0,.32,.852-transition))
+		var tint:=Color.WHITE if current or hover else Color(.92,.88,.86)
+		if is_extra and current:tint=Color(1.22,1.12,.96)
 		if hover:tint=Color(1.43,1.37,1.181)
 		FOILS.banner(u,"testimony_active" if current else "testimony_idle",r,tint)
-		_caption(u,Vector2(r.position.x+61.,r.get_center().y),"%02d"%(i+1),19,GOLD,41.)
-		_foiled(u,level,i,r,current)
-		if current or hover:
-			var mark:=Vector2(r.end.x-51.,r.get_center().y)
-			if level==row and current and selected!=-1:_crosshair(u,mark,trial_time)
-			else:_star(u,mark,7.+glow*1.7,GOLD)
-	if level==1 and claims[0]>=0:
-		var b:=line_rect(0,claims[0])
-		var c:=line_rect(1,maxi(0,claims[1]))
-		var p:=Vector2(b.end.x-3.,b.get_center().y)
-		var v:=Vector2(c.end.x-3.,c.get_center().y)
-		var line:=PackedVector2Array([p,p+Vector2(12.,0.),p+Vector2(19.,7.),v+Vector2(19.,-7.),v+Vector2(12.,.0),v])
-		u.draw_polyline(line,Color("231019cf"),5.2,true)
-		u.draw_polyline(line,Color("ffc478"),1.8,true)
-		_star(u,p,4.,GOLD)
-		_star(u,v,4.,GOLD)
+		var tag:String="★04" if is_extra else ("%02d"%(i+1))
+		_caption(u,Vector2(r.position.x+48.,r.get_center().y),tag,18,Color("ffdf80") if is_extra else GOLD,56.)
+		_foiled(u,i,r,current)
+		var mark:=Vector2(r.end.x-42.,r.get_center().y)
+		if current and selected!=-1:
+			_crosshair(u,mark,trial_time)
+		elif hover:
+			_star(u,mark,7.+glow*1.7,GOLD)
+		elif was_pressed:
+			_caption(u,mark,"✓",18,Color("8ef5b4"),26.)
+
+func _dialogue_panel(u):
+	var box:=Rect2(376.,386.,868.,124.)
+	u.draw_rect(Rect2(box.position+Vector2(3.,6.),box.size),Color("09050dd6"),true)
+	u.draw_rect(box,Color("160e1feb"),true)
+	var border_col:=GOLD if rebuttal_active or press_is_new else (SCARLET if wrong>.0 else Color("c99848c4"))
+	u.draw_rect(box,border_col,false,2.5,true)
+	if rebuttal_active:
+		var st:=mini(stage,2)
+		var ra:=word("3.court.reb%d_a"%st)
+		var rb:=word("3.court.reb%d_b"%st)
+		_caption(u,Vector2(box.get_center().x,box.position.y+30.),ra,21,Color("ffe79e"),box.size.x-44.)
+		_caption(u,Vector2(box.get_center().x,box.position.y+68.),rb,20,PAPER,box.size.x-44.)
+		_caption(u,Vector2(box.get_center().x,box.position.y+102.),word("3.court.next_prompt"),18,GOLD,420.)
+		return
+	if wrong>.0:
+		var msg:=wrong_msg if wrong_msg!="" else word("3.wrong_evidence")
+		_caption(u,Vector2(box.get_center().x,box.position.y+42.),"！质证未成立",20,Color("ff8b8b"),240.)
+		_caption(u,Vector2(box.get_center().x,box.position.y+82.),msg,22,PAPER,box.size.x-44.)
+		return
+	if press_sys!="":
+		_caption(u,Vector2(box.get_center().x,box.position.y+38.),press_sys,21,PAPER,box.size.x-44.)
+		if press_hint!="":
+			_caption(u,Vector2(box.get_center().x,box.position.y+84.),press_hint,21,Color("ffe28a"),box.size.x-44.)
+		return
+	var idle:=word("3.court.idle")
+	var sub_tip:="提示：本轮三条证言暂未露出直接破绽，先按【E 追问】逼出新证言！" if (stage==1 and not extra_unlocked) else "提示：先看清哪条证言撒了谎，或按【E 追问】获取海铃提示（不扣信用）"
+	_caption(u,Vector2(box.get_center().x,box.position.y+38.),idle,20,PAPER,box.size.x-40.)
+	_caption(u,Vector2(box.get_center().x,box.position.y+82.),sub_tip,20,Color("ffe28a"),box.size.x-40.)
 
 func _file(u,j:int):
 	var r:=card(j)
 	var i:int=SHELF[j]
 	var held:=clue_pos==j
 	var hover:=cursor==10+j
-	var pop:=0. if not held or g.reduced else 11.*sin(fold/.393*PI)
+	var pop:=0. if not held or g.reduced else 10.*sin(fold/.393*PI)
 	r.position.y-=pop+(.0 if not hover else 4.)
 	var paper:=FOILS.ink("ui_ch3_evidence_card")
 	var tint:=Color(1.563,1.272,.996) if held else Color.WHITE if hover or selected<0 else Color("d1c5bd")
 	u.draw_texture_rect(paper,Rect2(r.position+Vector2(2.,8.),r.size),false,Color("130c12d6"))
 	u.draw_texture_rect(paper,r,false,tint)
-	var size:=85. if held else 77.
-	var print_pos:=r.position+Vector2(118.,54.)
+	var size:=78. if held else 70.
+	var print_pos:=r.position+Vector2(124.,48.)
 	u.draw_texture_rect(ART.picture(i),Rect2(print_pos-Vector2.ONE*size*.5,Vector2.ONE*size),false)
 	var line:=word(HINTS[i])
 	var mid:=ceili(line.length()*.5)
 	for k in 2:
 		var fragment:=line.substr(0,mid) if k==0 else line.substr(mid)
-		u.txt(fragment,r.position.x+18.,r.position.y+109.+22.*k,172.,21,PAPER if not held else Color("ffe084"))
-	_caption(u,r.position+Vector2(214.,116.),str(j+1),24,GOLD,32.)
+		u.txt(fragment,r.position.x+16.,r.position.y+98.+20.*k,184.,19,PAPER if not held else Color("ffe084"))
+	_caption(u,r.position+Vector2(226.,108.),str(j+1),22,GOLD,32.)
 	if held:
 		for d in [-1.,1.]:
-			var p:=r.position+Vector2(118.+d*67.,50.)
-			u.draw_line(p,p+Vector2(23.*d,0.),GOLD,1.4,true)
-			_star(u,p,5.94,GOLD)
-		_star(u,r.position+Vector2(12.,12.),6.1,GOLD)
-		_star(u,r.end-Vector2(12.,12.),6.1,GOLD)
+			var p:=r.position+Vector2(124.+d*67.,46.)
+			u.draw_line(p,p+Vector2(22.*d,0.),GOLD,1.4,true)
+			_star(u,p,5.5,GOLD)
+		_star(u,r.position+Vector2(12.,12.),5.8,GOLD)
+		_star(u,r.end-Vector2(12.,12.),5.8,GOLD)
 
 func _cta(u,i:int,label:String,hot:bool):
 	var r:=button(i)
@@ -783,16 +906,12 @@ func _impact(u):
 	var full:Vector2=u.size/u.unit
 	u.draw_rect(Rect2(-u.origin/u.unit,full),Color(INK,.927*a))
 	var zoom:=1. if g.reduced else 1.002+.013*q
-	# On ultrawide displays crop below the hand, keeping the same uniform
-	# scale on both axes. Keep the 16:9 keyframes and narrow framing intact.
 	var cover:=maxf(1.,full.x/1600.)
 	var dims:=Vector2(1600.,900.)*zoom*cover
 	off*=cover
 	var left:=Vector2(800.+off,450.)-dims*.5
 	if cover>1.:
 		left.y=450.*(1.-zoom)-(.024 if second else .041)*(dims.y-900.*zoom)
-	# The two signed trial paintings include the pointing finger and the pick.
-	# Reveal along a raked leading edge, then fill all of the 16:9 master.
 	var bevel:=shift*.25
 	var begin:=bevel if second else .0
 	var finish:=1. if second else 1.-bevel
@@ -826,11 +945,9 @@ func _impact(u):
 				_star(u,center,size*.419,Color(c,a))
 			_star(u,glow,15.+8.*sin(q*17.),Color(PAPER,a*.993))
 	var hero:=Vector2((1235. if second else 355.)+off*.36,738.)
-	# At 21:9 the extended fingertips reach the lower caption baseline.
 	var accent:=q
 	if second and cover>1.:
 		hero+=Vector2(.352*full.x-435.,29.)*smoothstep(1.,1.28,cover)
-		# Let the last fingertips clear the word before its first bounce.
 		if not g.reduced:
 			a*=smoothstep(.136,.166,q)
 			accent-=.034
@@ -859,16 +976,14 @@ func _shadows(u):
 		velvet.fill=GradientTexture2D.FILL_SQUARE
 		velvet.fill_from=Vector2(.5,.5)
 		velvet.fill_to=Vector2(1.,.5)
-	# Feather both ends. Cast no opaque rectangle over the cabin lighting.
-	u.draw_texture_rect(velvet,Rect2(351.,37.,912.,71.),false)
-	u.draw_texture_rect(velvet,Rect2(2.,24.,268.,96.),false)
+	u.draw_texture_rect(velvet,Rect2(351.,28.,912.,88.),false)
+	u.draw_texture_rect(velvet,Rect2(2.,24.,284.,96.),false)
 	for j in 3:
 		var center:=Vector2(70.+66.*j,72.)
 		for i in 9:
 			u.draw_circle(center,38.-i,Color("1c091121"),true,-1.,true)
 
 func _short_circuit(u):
-	# Pin each burst to its moving horn as the witness falls forward.
 	if g.reduced or shot<1.792:return
 	for horn in bench.twin:
 		var p:Vector2=u.local_pt(g.cam.unproject_position(horn.global_position))
@@ -911,16 +1026,16 @@ func draw(u):
 		u.draw_set_transform(u.origin,0.,Vector2.ONE*u.unit)
 		return
 	_shadows(u)
-	var hotkey:String=g.key("left")+"   /   "+g.key("right")+"    "+word("key.3.check")
-	_caption(u,Vector2(588.,72.),hotkey,22,PAPER,222.)
+	var title:=word("3.court.title."+str(mini(stage,2)))
+	if title=="":title="%02d / 03"%(stage+1)
+	_caption(u,Vector2(810.,52.),title,23,Color("ffe28a"),560.)
 	for i in 3:
-		var cx:=Vector2(762.+46.*i,72.)
+		var cx:=Vector2(764.+46.*i,90.)
 		if i!=0:u.draw_line(cx-Vector2(37.,0.),cx-Vector2(9.,0.),Color("ffdf87"),1.25,true)
-		_star(u,cx,11.3 if i==stage else 7.7,INK)
-		_star(u,cx,8.7 if i==stage else 5.6,GOLD if i<stage else PAPER if i==stage else SCARLET)
-	_caption(u,Vector2(1033.,72.),"%02d   /   03"%(stage+1),25,GOLD,182.)
+		_star(u,cx,10.5 if i==stage else 7.2,INK)
+		_star(u,cx,8.0 if i==stage else 5.2,GOLD if i<stage else PAPER if i==stage else SCARLET)
 	var badge:=word("3.trust")
-	if badge!="":_caption(u,Vector2(255.,71.),badge,22,GOLD,96.)
+	if badge!="":_caption(u,Vector2(258.,71.),badge,22,GOLD,96.)
 	for i in 3:
 		var center:=Vector2(70.+66.*i,72.)
 		var seal:=FOILS.ink("ui_ch3_seal_lit" if i<trust else "ui_ch3_seal_dim")
@@ -934,31 +1049,23 @@ func draw(u):
 		var again:=word("3.retry")
 		_cta(u,4,g.key("retry")+"   "+(again if again!="" else word("3.trial_start")),true)
 		return
-	_row(u,0)
-	if asked>=0:
-		_row(u,1)
-		for i in 2:
-			var y:=206.+215.*i
-			_caption(u,Vector2(449.,y),g.key("forward" if i==0 else "back"),23,PAPER if row==i else GOLD,39.)
-	elif claims[0]>=0:
-		var cue:String=g.key("extra")+"    "+word("key.3.press")
-		_caption(u,Vector2(805.,431.),cue,31,GOLD,302.)
-		for side in [-1.,1.]:
-			var x:=101.+sin(trial_time*6.2)*4.
-			var v:=Vector2(805.+side*x,431.)
-			u.draw_line(v,v+Vector2(77.*side,.0),GOLD,1.83,true)
-			_star(u,v,5.41,GOLD)
+	_testimony_list(u)
+	_dialogue_panel(u)
 	for i in 3:_file(u,i)
-	if wrong>.0:
-		FOILS.banner(u,"testimony_active",Rect2(375.,721.,850.,56.))
-		_caption(u,Vector2(800.,749.),word("3.wrong_evidence"),24,PAPER,784.)
-	elif selected>=0 and asked>=0:
+	# Always display the selected evidence's Court Record detail bar (like Ace Attorney!)
+	if selected>=0:
 		var detail:=word("3.slip_detail"+str(selected+1))
-		if detail!="":_caption(u,Vector2(800.,749.),detail,22,PAPER,802.)
+		if detail!="":
+			var dbox:=Rect2(376.,690.,868.,56.)
+			u.draw_rect(dbox,Color("140c1cd4"),true)
+			u.draw_rect(dbox,Color("c89c5298"),false,1.6,true)
+			_caption(u,dbox.get_center(),detail,20,Color("fff1cc"),dbox.size.x-36.)
 
-	_cta(u,0,g.key("extra")+"    "+word("key.3.press"),asked<0)
+	var press_hot:bool=(not extra_unlocked) and (stage==1 or not bool(pressed_mask&(1<<clampi(claims[0],0,3))))
+	var present_hot:bool=(not rebuttal_active) and selected>=0 and claims[0]>=0 and (stage!=1 or extra_unlocked)
+	_cta(u,0,g.key("extra")+"    "+word("key.3.press"),press_hot)
 	_cta(u,1,g.key("alt_action")+"     "+word("key.3.switch_clue"),selected<0)
-	_cta(u,2,g.key("jump")+"    "+word("key.3.present"),selected>=0 and claims[row]>=0)
+	_cta(u,2,g.key("jump")+"    "+word("key.3.present"),present_hot)
 	if carry>=0 and moved:
 		u.draw_line(card(carry).get_center(),pointer,Color(GOLD,.86),4.11,true)
 		u.draw_texture_rect(ART.picture(selected),Rect2(pointer-Vector2.ONE*64.,Vector2.ONE*128.),false)
@@ -966,4 +1073,3 @@ func draw(u):
 		_impact(u)
 		if success and shot<.517:_burst(u,target().get_center(),shot-.286)
 	u.draw_set_transform(u.origin,0.,Vector2.ONE*u.unit)
-

@@ -177,11 +177,11 @@ func objective_cue()->String:
 	if stage==2 and contact.objective()!="":return contact.objective()
 	if stage==4:return "7.together" if rescued else "7.rescue"
 	if stage==1:
-		if paths.has("0"):return ""
+		if paths.has("0"):return "7.path_open"
 		return "7.place" if not last_frame.is_empty() else _title("7.table_goal","7.expose")
-	if stage==2:return "7.wall_goal" if not optics.cut_open else ""
+	if stage==2:return "7.wall_goal" if not optics.cut_open else "7.path_open"
 	if not optics.blacked:return "7.scale_goal"
-	if optics.pinned:return ""
+	if optics.pinned:return "7.path_open"
 	return _title("7.trap_goal","7.place" if optics.held_t>.0 else "7.expose")
 
 func prompt_cue()->String:
