@@ -321,6 +321,90 @@ func _input(e):
 		-2,KEY_BACKSPACE:_back()
 func _write(face:Font,txt:String,x:float,y:float,fs:int,ink:Color=INK,w:float=-1.,alignment:=HORIZONTAL_ALIGNMENT_LEFT):
 	draw_string(face,Vector2(x,y),txt,alignment,w,fs,ink)
+func _wrap_deck(face:Font,txt:String,max_w:float,fs:int)->PackedStringArray:
+	var out:=PackedStringArray()
+	if txt.is_empty():return out
+	var row:=""
+	for ch in txt:
+		if ch=="\n":
+			out.append(row)
+			row=""
+			continue
+		var run:=row+ch
+		if face.get_string_size(run,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x>max_w and not row.is_empty() and not "。！…？」、，】）｜".contains(ch):
+			out.append(row)
+			row=ch
+		else:
+			row=run
+	if not row.is_empty():out.append(row)
+	return out
+func _draw_chapter_guide():
+	var ch:=clampi(game.chapter,1,8)
+	var pfx:="guide.%d."%ch
+	var kind:String=game.line(pfx+"kind")
+	if kind.is_empty():return
+	var why:String=game.line(pfx+"why")
+	var keys:String=game.line(pfx+"keys")
+	var side:String=game.line(pfx+"side")
+	var live_goal:String=""
+	if game.signs and game.signs.objective and not game.signs.objective.text.is_empty():
+		live_goal=game.signs.objective.text
+	var card:=Rect2(744,148,744,664)
+	var box:=StyleBoxFlat.new()
+	box.bg_color=Color(PAPER,.955)
+	box.border_color=Color(INK,.26)
+	box.set_border_width_all(1)
+	box.set_corner_radius_all(4)
+	box.shadow_color=Color(.04,.07,.12,.22)
+	box.shadow_size=14
+	box.shadow_offset=Vector2(0,6)
+	draw_style_box(box,card)
+	draw_rect(Rect2(card.position,Vector2(7,card.size.y)),PINK)
+	var x:=card.position.x+36.
+	var w:=card.size.x-68.
+	var y:=card.position.y+44.
+	_write(mono,"ROLL  %02d   /   CHAPTER GUIDE"%ch,x,y,16,COOL)
+	y+=42.
+	_write(letter,kind,x,y,31,INK)
+	y+=16.
+	draw_line(Vector2(x,y),Vector2(x+w,y),Color(INK,.24),1.2)
+	y+=32.
+	_write(textface,"为什么这么玩",x,y,16,PINK)
+	y+=26.
+	for row in _wrap_deck(textface,why,w,19):
+		_write(textface,row,x,y,19,INK)
+		y+=29.
+	if not live_goal.is_empty():
+		y+=12.
+		var g_lines:=_wrap_deck(textface,live_goal,w-28.,18)
+		var g_h:=34.+g_lines.size()*27.+10.
+		draw_rect(Rect2(x,y-18.,w,g_h),Color(PINK,.085))
+		draw_rect(Rect2(x,y-18.,4.,g_h),PINK)
+		_write(textface,"当前步骤目标",x+14.,y+4.,15,PINK)
+		var gy:=y+31.
+		for row in g_lines:
+			_write(textface,row,x+14.,gy,18,INK)
+			gy+=27.
+		y+=g_h+4.
+	y+=12.
+	var k_lines:=_wrap_deck(textface,keys,w-28.,17)
+	var k_h:=32.+k_lines.size()*25.+10.
+	draw_rect(Rect2(x,y-16.,w,k_h),Color(COOL,.09))
+	draw_rect(Rect2(x,y-16.,4.,k_h),COOL)
+	_write(textface,"核心操作",x+14.,y+5.,15,COOL)
+	var ky:=y+30.
+	for row in k_lines:
+		_write(textface,row,x+14.,ky,17,INK)
+		ky+=25.
+	y+=k_h+16.
+	_write(textface,"主线与可选彩蛋",x,y,15,COOL)
+	y+=25.
+	for row in _wrap_deck(textface,side,w,17):
+		_write(textface,row,x,y,17,Color(INK,.86))
+		y+=25.
+	var foot_y:=card.end.y-22.
+	draw_line(Vector2(x,foot_y-24.),Vector2(x+w,foot_y-24.),Color(INK,.16),1.)
+	_write(textface,"游戏中按 H 随时弹出/隐藏本卡  ·  Tab 收放右上角目标  ·  Esc 返回游戏",x,foot_y,15,COOL)
 func _heading(s:String,suptitle:String,x:float,y:float):
 	draw_rect(Rect2(x,y-56,6,53),PINK)
 	_write(letter,s,x+22,y-7,48)
@@ -350,6 +434,7 @@ func _draw():
 		_write(letter,COPYBOOK.text("u4a3cd7b613"),124,261,88)
 		_write(mono,"F I N D I N G    M U T S U M I",136,311,19,COOL)
 		if pause_mode:_write(textface,COPYBOOK.text("u24b8ac9709")%( [game.chapter,game.NAMES[game.chapter]] ),138,356,21)
+		if pause_mode and game.chapter>=1 and game.chapter<=8:_draw_chapter_guide()
 		_write(mono,"35 mm    /    "+("II" if pause_mode else "24 fps"),136,827,17,COOL)
 
 	else:

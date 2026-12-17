@@ -52,7 +52,12 @@ static func _index(rows:Dictionary):
 			_people[id]=str(v.get("speaker",""))
 			_body[id]=v
 		elif v is String:
-			if not _cast_row(str(id),v):_bank[id]=v
+			if not _cast_row(str(id),v):
+				_bank[id]=v
+				if _body.has(id):
+					var copy:Dictionary=_body[id].duplicate()
+					copy["text"]=v
+					_body[id]=copy
 		elif v is Dictionary:
 			_index(v)
 

@@ -20,6 +20,9 @@ var hold:=0.
 var notice:=""
 var display:=0.
 var opening:=0.
+var brief_open:=false
+var brief_alpha:=0.
+var brief_age:=0.
 var chapter_name:=""
 var last_chapter:=0
 var font:=SystemFont.new()
@@ -153,12 +156,18 @@ func clear_scene():
 	queued.clear()
 	remaining=0.
 	opening=0.
+	brief_open=false
+	brief_alpha=0.
+	brief_age=0.
 	display=0.
 	queue_redraw()
 func open_take(ch:int):
 	chapter_name=game.NAMES[ch]
 	last_chapter=ch
-	opening=3.5 if ch>=1 and game.journal.section<=1 else 0.
+	brief_open=false
+	brief_alpha=0.
+	brief_age=0.
+	opening=PRINT.OPEN_DUR if ch>=1 and ch<=8 and game.journal.section<=1 else 0.
 var shutter_age:=-1.
 func shutter():
 	shutter_age=.0
@@ -207,6 +216,20 @@ func skip_current():
 func _input(event:InputEvent):
 	if not game or game.changing or (game.menu and game.menu.visible):return
 	if _court() or _cutin() or _ticket():return
+	if event is InputEventKey and event.pressed and not event.echo and event.physical_keycode==KEY_H and game.chapter>=1 and game.chapter<=8:
+		if opening>0.:
+			opening=0.
+			brief_open=false
+			brief_alpha=0.
+		else:
+			brief_open=not brief_open
+			if brief_open:
+				brief_age=0.
+				last_chapter=game.chapter
+				chapter_name=game.NAMES[game.chapter]
+		queue_redraw()
+		get_viewport().set_input_as_handled()
+		return
 	if current.is_empty() and queued.is_empty():return
 	if event is InputEventKey and event.pressed and not event.echo:
 		if event.keycode in [KEY_ENTER,KEY_KP_ENTER,KEY_RIGHT]:
@@ -261,7 +284,11 @@ func _process(dt):
 		performance.start(game,current)
 		remaining=current[2]
 		anchor_side=game.live.subtitle_side() if is_instance_valid(game.live) and game.live.has_method("subtitle_side") else 0
-	if maxf(maxf(hold,display),maxf(opening,remaining))<=0. and not gal.active:return
+	if brief_open:
+		brief_age+=dt
+		if brief_age>18.:brief_open=false
+	brief_alpha=move_toward(brief_alpha,1. if brief_open else 0.,dt*6.5)
+	if maxf(maxf(hold,display),maxf(maxf(opening,brief_alpha),remaining))<=0. and not gal.active:return
 	if not current.is_empty():
 		var time:=performance.advance(game,current,float(current[2])-remaining+dt,dt)
 		remaining=maxf(.0,float(current[2])-time)
@@ -347,6 +374,17 @@ func _draw():
 				var tint:=ink.lerp(Color.WHITE,.92)
 				letters(face,line,pos,fs,Color(tint,op),false)
 				letters(font,"Enter / → 快进",Vector2(panel.end.x-112,panel.end.y+16),13,Color(1.,1.,1.,.58*op),false)
-	if opening>0. and not _ticket() and not _cutin():
+	if opening>0. and last_chapter>=1 and last_chapter<=8 and not _ticket() and not _cutin():
 		var compact:bool=is_instance_valid(game.live) and game.live.has_method("in_cg") and bool(game.live.in_cg())
 		PRINT.entrance(self,last_chapter,chapter_name,opening,game.controls.prefs.reduced,compact)
+		if not compact and last_chapter>=1 and last_chapter<=8:
+			var t_open:=PRINT.OPEN_DUR-opening
+			var card_op:=(smoothstep(.0,.25,t_open) if game.controls.prefs.reduced else smoothstep(1.05,1.55,t_open))*smoothstep(.0,.55,opening)
+			if card_op>.002:
+				var pfx:="guide.%d."%last_chapter
+				PRINT.briefing(self,last_chapter,chapter_name,game.line(pfx+"kind"),game.line(pfx+"why"),game.line(pfx+"keys"),game.line(pfx+"side"),card_op,maxf(166.,size.y*.195),false)
+	elif brief_alpha>.002 and not _ticket() and not _cutin() and game.chapter>=1 and game.chapter<=8:
+		var ch_id:=clampi(game.chapter,1,8)
+		var top_y:=148. if (anchor_side==1 and remaining>0.) else maxf(66.,size.y*.082)
+		var pfx:="guide.%d."%ch_id
+		PRINT.briefing(self,ch_id,game.NAMES[ch_id],game.line(pfx+"kind"),game.line(pfx+"why"),game.line(pfx+"keys"),game.line(pfx+"side"),brief_alpha,top_y,true)
