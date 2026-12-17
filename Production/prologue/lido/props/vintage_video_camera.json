@@ -1,0 +1,17 @@
+{
+  "source": "https://polyhaven.com/a/vintage_video_camera",
+  "name": "vintage_video_camera",
+  "contributors": {
+    "James Ray Cock": "Textures",
+    "Jenelle van Heerden": "Photography & Model"
+  },
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/vintage_video_camera/vintage_video_camera_2k.gltf",
+  "sha256": "1febfa17ac2200668ce50352d2b144def636ff2819e22bf4a5fc54e3f755335e",
+  "textures": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_video_camera/vintage_video_camera_nor_gl_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_video_camera/vintage_video_camera_diff_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/vintage_video_camera/vintage_video_camera_arm_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/vintage_video_camera/vintage_video_camera.bin"
+  ],
+  "adaptation": "Embedded original binary data and 2K textures. Scale and light adaptation in Godot."
+}

@@ -1,0 +1,54 @@
+{
+  "source": "https://polyhaven.com/a/blue_metal_plate",
+  "artists": {
+    "Rob Tuytel": "All"
+  },
+  "license": "https://polyhaven.com/license",
+  "id": "blue_metal_plate",
+  "maps": {
+    "normal": {
+      "size": 948237,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+      "md5": "c460b1b25b5d418218982d8b100822b8",
+      "file": "blue_metal_plate_normal.jpg",
+      "sha256": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550",
+      "size_px": [
+        2048,
+        2048
+      ]
+    },
+    "occlusion": {
+      "size": 101861,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+      "md5": "3c496e1431121f0e4b48f94af9da332a",
+      "file": "blue_metal_plate_occlusion.jpg",
+      "sha256": "6e58210d25dadef4b6617a9b03f27a89e5a6013da71ebfc8651afba520e54183",
+      "size_px": [
+        2048,
+        2048
+      ]
+    },
+    "rough": {
+      "size": 1588770,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+      "md5": "4be6436df5c7c5ecce9febb927051d52",
+      "file": "blue_metal_plate_rough.jpg",
+      "sha256": "dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69",
+      "size_px": [
+        2048,
+        2048
+      ]
+    },
+    "tone": {
+      "size": 1518621,
+      "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+      "md5": "6189f7c443f0b7767d3e046f021b5495",
+      "file": "blue_metal_plate_tone.jpg",
+      "sha256": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59",
+      "size_px": [
+        2048,
+        2048
+      ]
+    }
+  }
+}

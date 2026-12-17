@@ -1,0 +1,120 @@
+{
+  "_meta": "猫叠 Phase 0-C 补词与拟音来源核销单（2026-12-17）。一次性回应 Codex_需补台词请求.md 02:33 末尾至 03:29 全部新增请求（Ch2 实玩补词、Ch7 四室目标明确化、Ch6 三面重力段目标与短词、6 条实录拟音来源索引）。",
+  "ch2_school_additions": {
+    "2.piano_memory": {
+      "speaker": "灯",
+      "text": "……这段旋律，以前大家一起弹过。我想起来了。"
+    },
+    "2.locker_hush": {
+      "speaker": "灯",
+      "text": "嘘——快躲进隔壁的衣柜里，别出声……"
+    },
+    "2.rew": "REW",
+    "2.rewind_breath": {
+      "speaker": "若麦",
+      "text": "呼……吓死我了，刚才那是把录像倒带回来了吗！？"
+    },
+    "key.2.piano": "单键弹奏",
+    "key.2.listen": "聆听整曲",
+    "2.lyric_first": {
+      "speaker": "灯",
+      "text": "歌词纸找回来了……接下来还要把小石子和底片也找齐。"
+    },
+    "2.strip_last": {
+      "speaker": "灯",
+      "text": "小石子也拿回来了……现在只差最后一张底片了。"
+    },
+    "selfie.tomori.seated": {
+      "speaker": "灯",
+      "text": "抱着铁盒蹲在钢琴旁边的话，心跳会稍微慢一点。"
+    }
+  },
+  "ch6_gravity_walk_and_side_branch": {
+    "6.floor_goal": {
+      "speaker": "",
+      "text": "循着地板星灯前行至廊道转角"
+    },
+    "6.wall_goal": {
+      "speaker": "",
+      "text": "切上侧壁重力面，借空隙起跳转入顶面长廊"
+    },
+    "6.ceiling_goal": {
+      "speaker": "",
+      "text": "穿过顶廊直抵登舰口（侧翼为可选飞行岔路）"
+    },
+    "key.6.fly_side": "侧翼飞行",
+    "key.6.to_deck": "返回主廊"
+  },
+  "ch7_room_goals_clarified": {
+    "_note": "7.frame_goal 作为出口室正式目标 ID（替代/兼容原 7.negative_goal）；7.run 仅在已拍下鬼影后的脱身阶段触发。",
+    "7.table_goal": {
+      "speaker": "",
+      "text": "拍下左侧墙边的长桌，将它印到显影池断口搭出通道"
+    },
+    "7.trap_goal": {
+      "speaker": "",
+      "text": "鬼影逼近时回头取景将其拍进相纸，再挂到前方冲洗夹上困住它"
+    },
+    "7.frame_goal": {
+      "speaker": "",
+      "text": "把小睦与暖色门框拍进同一张照片，送她穿过显影大门"
+    },
+    "key.7.pin_negative": "挂夹困住"
+  },
+  "foley_batch2_provenance": {
+    "field/ch6_studio_fan.ogg": {
+      "source_clip": "fan.wav (from General Household Sound Effects)",
+      "author": "bretbernhoft",
+      "collection": "OpenGameArt - General Household Sound Effects",
+      "page": "https://opengameart.org/content/general-household-sound-effects",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz stereo, -6.0 dBFS peak normalize, 0.15s fade-in/out loop trim (3.01s)"
+    },
+    "field/rail.ogg": {
+      "source_clip": "grind_metal.wav (from var.zip)",
+      "author": "laleksic",
+      "collection": "OpenGameArt - Various Sound Effects",
+      "page": "https://opengameart.org/content/various-sound-effects",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz mono, trimmed 0.00-1.20s with 0.15s tail fade, peak-normalized"
+    },
+    "field/chime.ogg": {
+      "source_clip": "clang_glass.wav (from var.zip)",
+      "author": "laleksic",
+      "collection": "OpenGameArt - Various Sound Effects",
+      "page": "https://opengameart.org/content/various-sound-effects",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz mono, peak-normalized"
+    },
+    "field/smallbell.ogg": {
+      "source_clip": "clang_glass.wav (from var.zip)",
+      "author": "laleksic",
+      "collection": "OpenGameArt - Various Sound Effects",
+      "page": "https://opengameart.org/content/various-sound-effects",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz mono, trimmed 0.00-0.65s with 0.13s tail fade, peak-normalized"
+    },
+    "field/bell.ogg": {
+      "source_clip": "piano.ogg (rendered from FreePats Upright Piano KW multi-velocity Kawai acoustic piano samples)",
+      "author": "FreePats Project (Roberto Gordo Saez)",
+      "collection": "FreePats - Upright Piano KW (Kawai Acoustic Upright Piano)",
+      "page": "https://freepats.zenvoid.org/Piano/acoustic-piano.html",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz mono, trimmed 0.00-1.60s with 0.25s tail fade, peak-normalized"
+    },
+    "field/roll.ogg": {
+      "source_clip": "Hits/Wood Hits 1.wav (from hits.7z)",
+      "author": "pauliuw",
+      "collection": "OpenGameArt - Hit sounds",
+      "page": "https://opengameart.org/content/hit-sounds",
+      "license": "CC0",
+      "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "process": "44.1kHz mono, peak-normalized"
+    }
+  }
+}

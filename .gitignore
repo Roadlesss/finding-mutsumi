@@ -1,0 +1,56 @@
+# ===== Finding Mutsumi (寻找若叶睦) Clean Public Repository .gitignore =====
+# Track ONLY the playable Godot 4.8 project (Production/) and core design Markdown docs.
+# Exclude ~30 GB of raw Blender sources, studio stems, old video captures, and compiled release zips.
+
+# Default ignore everything at root, then explicitly allow clean repo files
+/*
+
+!.gitignore
+!README.md
+!当前目标.md
+!AGENTS.md
+
+# Core design docs (Markdown only — exclude heavy concept-art PNG dumps & legacy HTML snapshots)
+!docs/
+docs/*
+!docs/*.md
+!docs/审稿/
+docs/审稿/*
+!docs/审稿/*.md
+!docs/初见重构_1215/
+docs/初见重构_1215/*
+!docs/初见重构_1215/*.md
+
+# Complete playable Godot 4.8 game project
+!Production/
+Production/.godot/
+Production/.player/
+Production/tools/
+Production/legacy_tools/
+Production/*.tmp
+Production/probe.gd
+Production/walkthrough.gd
+Production/**/verify_*.gd
+Production/**/*_verify.gd
+Production/**/*_test.gd
+Production/**/*_check.gd
+
+# Exclude ONLY the 11 bypassed redundant character backups (actors/cast.gd always loads actors/company/<name>)
+Production/actors/mutsumi.cast
+Production/actors/wardrobe/anon.cast
+Production/actors/wardrobe/mutsumi.cast
+Production/actors/wardrobe/nyamu.cast
+Production/actors/wardrobe/raana_bay.cast
+Production/actors/wardrobe/sakiko.cast
+Production/actors/wardrobe/soyo.cast
+Production/actors/wardrobe/taki.cast
+Production/actors/wardrobe/tomori.cast
+Production/actors/wardrobe/uika.cast
+Production/actors/wardrobe/umiri.cast
+
+# OS / Editor junk
+.DS_Store
+Thumbs.db
+*.tmp
+*.log
+*.bak

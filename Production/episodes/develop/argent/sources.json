@@ -1,0 +1,86 @@
+{
+  "grey_tiles": {
+    "name": "grey_tiles",
+    "source": "https://polyhaven.com/a/grey_tiles",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "files": {
+      "grey_tiles_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_tiles/grey_tiles_diff_2k.jpg",
+        "sha256": "50a2b6eab72fa33e6baa8700f49912d75040f9ec23ce201ea360d3494111fe29"
+      },
+      "grey_tiles_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_tiles/grey_tiles_nor_gl_2k.jpg",
+        "sha256": "7d93a579daa9e954546201530a8a3ce1934ed4793f5eade17161ebe195868430"
+      },
+      "grey_tiles_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/grey_tiles/grey_tiles_rough_2k.jpg",
+        "sha256": "ce6a9338a398d582adec5f66868d68162e22f761004c1a950c7d75685136403f"
+      }
+    }
+  },
+  "fabric_pattern_07": {
+    "name": "fabric_pattern_07",
+    "source": "https://polyhaven.com/a/fabric_pattern_07",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": {
+      "fabric_pattern_07_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_col_1_2k.jpg",
+        "sha256": "1f4941638b890d4535b1078067be8a831ca302d1e696ed959b4e4512de893cba"
+      },
+      "fabric_pattern_07_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_nor_gl_2k.jpg",
+        "sha256": "84f15ee5f6b63e7e224051a22426c751cc1fe15a794efd001ebfdb5f84828602"
+      },
+      "fabric_pattern_07_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fabric_pattern_07/fabric_pattern_07_rough_2k.jpg",
+        "sha256": "be3e311614ee6f31d4cb4a774ed678b7a64189d3e1a55ad71033142185da270a"
+      }
+    }
+  },
+  "rusty_metal_05": {
+    "name": "rusty_metal_05",
+    "source": "https://polyhaven.com/a/rusty_metal_05",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "files": {
+      "rusty_metal_05_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_05/rusty_metal_05_diff_2k.jpg",
+        "sha256": "7b8076e2d1c5b337aad14d3761e2dcd5fa7884762031ce3100f90a5bfc87cb22"
+      },
+      "rusty_metal_05_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_05/rusty_metal_05_nor_gl_2k.jpg",
+        "sha256": "6ac373b77b7d59b03118a590ecc8e090bf8c3b1807d81d9240a077f3cf51c683"
+      },
+      "rusty_metal_05_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_05/rusty_metal_05_rough_2k.jpg",
+        "sha256": "0d4908390f1324109be909b0ae253916952c0c969c3392875fe51f9bbfd9fc04"
+      }
+    }
+  },
+  "worn_mossy_plasterwall": {
+    "name": "worn_mossy_plasterwall",
+    "source": "https://polyhaven.com/a/worn_mossy_plasterwall",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "files": {
+      "worn_mossy_plasterwall_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_diff_2k.jpg",
+        "sha256": "b55a5ac7b045d64d7615c30cc47d8c2f630127877ddf686585722c178fab4b4c"
+      },
+      "worn_mossy_plasterwall_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_nor_gl_2k.jpg",
+        "sha256": "f7057359fa854bf8bda43d16c9d69a8da27f557f33270270b0b87043cb6e8775"
+      },
+      "worn_mossy_plasterwall_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_mossy_plasterwall/worn_mossy_plasterwall_rough_2k.jpg",
+        "sha256": "ef28f4ea25072e0e756ac43b38b16d25f009c001e72427f1f26ee444829644bb"
+      }
+    }
+  }
+}

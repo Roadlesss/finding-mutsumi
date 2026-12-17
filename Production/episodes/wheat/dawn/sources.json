@@ -1,0 +1,86 @@
+{
+  "seaworn_stone_tiles": {
+    "name": "seaworn_stone_tiles",
+    "source": "https://polyhaven.com/a/seaworn_stone_tiles",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "files": {
+      "seaworn_stone_tiles_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_stone_tiles/seaworn_stone_tiles_diff_2k.jpg",
+        "sha256": "628b7b1c5cde826f35fb88315dc7ff1dc560cce91b4f9f38c483e17532552d96"
+      },
+      "seaworn_stone_tiles_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_stone_tiles/seaworn_stone_tiles_nor_gl_2k.jpg",
+        "sha256": "0c696f41536c4e2701e154dbb949864eefd9b7e535baf8da47d9158465e206cb"
+      },
+      "seaworn_stone_tiles_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_stone_tiles/seaworn_stone_tiles_rough_2k.jpg",
+        "sha256": "88ea58667897ad4463375305b9e226cec557cd3112af6aa776057785bdc24309"
+      }
+    }
+  },
+  "seaworn_sandstone_brick": {
+    "name": "seaworn_sandstone_brick",
+    "source": "https://polyhaven.com/a/seaworn_sandstone_brick",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "files": {
+      "seaworn_sandstone_brick_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_diff_2k.jpg",
+        "sha256": "40d17218ab4fc3d3ac701318d2ce732a6131ecdf79725e0e6ef0935cdfa25826"
+      },
+      "seaworn_sandstone_brick_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_nor_gl_2k.jpg",
+        "sha256": "b1acf8a325fb72a8fe03a27fbcdf7d8174e684b037f9ca5b5b2977f1ea5a7b9e"
+      },
+      "seaworn_sandstone_brick_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaworn_sandstone_brick/seaworn_sandstone_brick_rough_2k.jpg",
+        "sha256": "ab819d14a4fb7e8ccdb5e80de9f3e126ab7257b1c1a444cc214ca9c253046f3d"
+      }
+    }
+  },
+  "rusty_painted_metal": {
+    "name": "rusty_painted_metal",
+    "source": "https://polyhaven.com/a/rusty_painted_metal",
+    "authors": {
+      "Amal Kumar": "All"
+    },
+    "files": {
+      "rusty_painted_metal_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_painted_metal/rusty_painted_metal_diff_2k.jpg",
+        "sha256": "883118fafabb56304f9e33ea2da3c183379b1c1b1c5a4702fdc335b0cf84614f"
+      },
+      "rusty_painted_metal_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_painted_metal/rusty_painted_metal_nor_gl_2k.jpg",
+        "sha256": "2289c10422d5082aea3cf37661008b281c4aec20f6d0b574df6d7887573eb70c"
+      },
+      "rusty_painted_metal_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_painted_metal/rusty_painted_metal_rough_2k.jpg",
+        "sha256": "17e6a4cab6d42576ce0bffecc53ba364d18a40b5d941471273b947e6f347a3b5"
+      }
+    }
+  },
+  "seaside_rock": {
+    "name": "seaside_rock",
+    "source": "https://polyhaven.com/a/seaside_rock",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "files": {
+      "seaside_rock_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_diff_2k.jpg",
+        "sha256": "a0e01ad03110a84046c0e7ee611cd6d20bf11a9001e96dfa6e92ac6b59989d83"
+      },
+      "seaside_rock_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_nor_gl_2k.jpg",
+        "sha256": "4e067c8f418bb9f2fd5b6fd4bb018ad00a99e70076cf302c1a5581787e2ab8df"
+      },
+      "seaside_rock_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/seaside_rock/seaside_rock_rough_2k.jpg",
+        "sha256": "21841d3cb5cc7fe7958c7b1edf099449bb10600c5fe667728b70de13d63ab62e"
+      }
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "blue_metal_plate": {
+    "name": "blue_metal_plate",
+    "source": "https://polyhaven.com/a/blue_metal_plate",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": {
+      "blue_metal_plate_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_diff_2k.jpg",
+        "sha256": "82855f6297ad07ea7ea4d1c501e6b56ed4c9c758653ca126bda9fd0ebba63c59"
+      },
+      "blue_metal_plate_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_nor_gl_2k.jpg",
+        "sha256": "4cd3069a918cf891295b369b26f47c0a0631c634d0fd1006b6b7412a8f2b3550"
+      },
+      "blue_metal_plate_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_rough_2k.jpg",
+        "sha256": "dd1726d8217fe4f6c3947cb20700d51774a0773e9abaeb4120769c8f6fce1d69"
+      },
+      "blue_metal_plate_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_metal_plate/blue_metal_plate_ao_2k.jpg",
+        "sha256": "6e58210d25dadef4b6617a9b03f27a89e5a6013da71ebfc8651afba520e54183"
+      }
+    }
+  },
+  "lacquered_cherry_wood": {
+    "name": "lacquered_cherry_wood",
+    "source": "https://polyhaven.com/a/lacquered_cherry_wood",
+    "authors": {
+      "Jenelle van Heerden": "Scanning",
+      "Rico Cilliers": "Processing"
+    },
+    "files": {
+      "lacquered_cherry_wood_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_diff_2k.jpg",
+        "sha256": "15728956eae2ae99a4d23e69f94f9690a063477e253c92d04c7109b7702332b8"
+      },
+      "lacquered_cherry_wood_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_nor_gl_2k.jpg",
+        "sha256": "82464d2d317e36ef59c1d1007c5c104868b83a869318dc0a1f0f3d21f65332a5"
+      },
+      "lacquered_cherry_wood_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_rough_2k.jpg",
+        "sha256": "e1d7ec1e5d030e764b8bcad07048a7e197fae4498e57c29facc83d726e44a290"
+      },
+      "lacquered_cherry_wood_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/lacquered_cherry_wood/lacquered_cherry_wood_ao_2k.jpg",
+        "sha256": "9e35cd73d6609b8cd0959a9de01c92854f0a91ebd6f2bf9d2ce7632562bcebde"
+      }
+    }
+  },
+  "metal_plate_02": {
+    "name": "metal_plate_02",
+    "source": "https://polyhaven.com/a/metal_plate_02",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": {
+      "metal_plate_02_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_diff_2k.jpg",
+        "sha256": "2bf77bbcf18c862bf1e1501d1953ce9d511e80df6305b46e2f38b788bd37b581"
+      },
+      "metal_plate_02_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_nor_gl_2k.jpg",
+        "sha256": "1da6ddb0f455d53636754b3b629942e6aec2f77fafaf6a53cee102ec107854c1"
+      },
+      "metal_plate_02_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_rough_2k.jpg",
+        "sha256": "7abccc92dfebe4c6fd21b57b4de659a3b8be7747434af39306fcff2059927734"
+      },
+      "metal_plate_02_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/metal_plate_02/metal_plate_02_ao_2k.jpg",
+        "sha256": "b7e47e7110c97c6d4bb31a4088321bed512686825c3fc7cc0d5753b50bc7deea"
+      }
+    }
+  }
+}

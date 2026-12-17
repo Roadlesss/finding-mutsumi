@@ -1,0 +1,16 @@
+{
+  "source": "https://polyhaven.com/a/filmstrip_projector_8mm",
+  "name": "filmstrip_projector_8mm",
+  "contributors": {
+    "PeterM": "All"
+  },
+  "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/filmstrip_projector_8mm/filmstrip_projector_8mm_2k.gltf",
+  "sha256": "d162eb916c74d0fbbad336e2976f33f572120bb551c5a044a19dd4050183e8e3",
+  "textures": [
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/filmstrip_projector_8mm/filmstrip_projector_8mm_nor_gl_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/filmstrip_projector_8mm/filmstrip_projector_8mm_diff_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/jpg/2k/filmstrip_projector_8mm/filmstrip_projector_8mm_arm_2k.jpg",
+    "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/filmstrip_projector_8mm/filmstrip_projector_8mm.bin"
+  ],
+  "adaptation": "Embedded original binary data and 2K textures. Scale and light adaptation in Godot."
+}

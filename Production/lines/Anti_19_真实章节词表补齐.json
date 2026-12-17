@@ -1,0 +1,147 @@
+{
+  "_meta": "猫叠 Phase 0-B 真实章节词表全量补齐（2026-12-17）。一次性回应 Codex_需补台词请求.md 02:11 / 02:14 / 02:33 全部缺词与旧词核改请求，供 Codex 合并进 Production/lines/ 与 wording.gd。",
+  "ch1_selfie_controls": {
+    "key.1.flip_cam": "切换前后镜头"
+  },
+  "ch3_train_five_cars_and_conductor_fixes": {
+    "3.train_first": {
+      "speaker": "",
+      "text": "餐车车厢：击退拦路的发条剪票侍者"
+    },
+    "3.train_second": {
+      "speaker": "",
+      "text": "行李与沙龙车厢：配合海铃击破搬运偶、打板偶与礼帽银罩阵列"
+    },
+    "3.train_third": {
+      "speaker": "",
+      "text": "动力车厢：突破提线主偶封锁，由检修天窗冲上车顶迎战大列车长"
+    },
+    "3.tower_goal": {
+      "speaker": "",
+      "text": "沿车厢一路向前推进，直抵动力车头"
+    },
+    "3.roof_goal": {
+      "speaker": "",
+      "text": "借海铃钩索翻上车顶，正面迎击午夜红幕大列车长"
+    },
+    "3.gate_goal": {
+      "speaker": "",
+      "text": "击败大列车长后跃入前方发光检修天窗，甩开身后追兵"
+    },
+    "3.projector": {
+      "speaker": "",
+      "text": "午夜红幕大列车长"
+    },
+    "3.projector_rule": {
+      "speaker": "",
+      "text": "半血后拉响汽笛进入狂躁阶段，每回合连续发动两次重击；打碎徽记使其【失衡】可直接打断蓄力！"
+    },
+    "award.ACH_SKILL_03.hint": {
+      "speaker": "",
+      "text": "在第三章车顶终战中击败午夜红幕大列车长，并以满生命取胜"
+    }
+  },
+  "ch3_retro_card_renames": {
+    "_note": "替换 Anti_UI与牌面人话重写表 中的旧科幻特工用词，对齐复古午夜星海列车车厢主题",
+    "全息力场伞": "铜骨防雨篷伞",
+    "液氮间谍笔": "冰雾急刹楔",
+    "特工微型电池": "发条蓄能匣"
+  },
+  "ch3_deck_and_combat_ui": {
+    "3.deck_tip": {
+      "speaker": "",
+      "text": "点击常驻卡组图标或牌库快捷键进入【构筑整备】：随时收入新牌或移出多余旧牌（卡组保持 8–15 张）"
+    },
+    "kw.umiri_link": "海铃协同：先用同徽记牌打碎发条人偶护盾使其【失衡】，紧接打出不同徽记牌即可触发海铃换色接力追击，威力翻倍！",
+    "key.3.pack": "整备卡组",
+    "3.ready_heavy": "蓄力重击！下回合来袭 %d 点伤害（击破失衡可打断）",
+    "3.can_break": "可破防",
+    "3.can_combo": "海铃协同",
+    "3.chain_count": "本回合已出 %d 张",
+    "3.deck_floor": "卡组最少保留 8 张牌，不能再移出了",
+    "3.deck_full": "卡组已达 15 张上限，先移出一张才能收入新牌"
+  },
+  "ch3_climax_story_lines": {
+    "3.loop_reveal": {
+      "speaker": "海铃",
+      "text": "……等等。车窗外的月亮和摩天轮支架，从刚才起就没动过半寸——这列火车在原地空转，我们根本没离开影城。"
+    },
+    "3.climb_call": {
+      "speaker": "海铃",
+      "text": "后面车厢的发条偶追上来了！钩索已经挂牢——若麦，跟我上车顶！"
+    },
+    "3.chase_exit": {
+      "speaker": "立希",
+      "text": "喂，别在上面磨蹭了！天窗我撑住了，快跳下来！"
+    },
+    "key.3.hatch": "翻入天窗"
+  },
+  "ch4_glass_resonance": {
+    "key.4.echo": "隔罩呼应敲击",
+    "key.4.clasp": "推开玻璃搭扣",
+    "4.listen_again": {
+      "speaker": "若麦",
+      "text": "差了半拍……听清罩子里小睦敲的节奏再跟着敲！"
+    }
+  },
+  "ch7_four_rooms_viewfinder": {
+    "7.wall_goal": {
+      "speaker": "",
+      "text": "走到布景背板侧拍画框里的实门，旋转贴到无门红墙上抠出通道"
+    },
+    "7.scale_goal": {
+      "speaker": "",
+      "text": "调整站位远近拍下道具挡板，用透视尺度遮住阻路的追光封锁"
+    },
+    "7.negative_goal": {
+      "speaker": "",
+      "text": "站在相机后把小睦拍进温暖实景相片，先送她穿过显影大门"
+    },
+    "7.listen": {
+      "speaker": "",
+      "text": "循着门后若麦敲击胶片盒的声音与手机微光，举镜对准光点按下快门"
+    },
+    "key.7.transpose": "转正相片",
+    "key.7.give": "把相机递给睦",
+    "7.scale_miss": {
+      "speaker": "若麦",
+      "text": "遮板还不够大挡不住灯束——站近点重拍一张更大的！"
+    }
+  },
+  "ch8_eight_girl_relay_and_pier": {
+    "8.relay.anon": {
+      "speaker": "爱音",
+      "text": "快快快！黄金日出光只有三分钟，别磨蹭啦——冲啊！！"
+    },
+    "8.relay.taki": {
+      "speaker": "立希",
+      "text": "爱音你别挡在路中间！……路我踹开了，快走！"
+    },
+    "8.relay.umiri": {
+      "speaker": "海铃",
+      "text": "车厢踏板已经用钩索拉平，速度别降，直接跨过去。"
+    },
+    "8.relay.soyo": {
+      "speaker": "素世",
+      "text": "辛苦啦，这边抓紧我的手——门开了，往前跑吧！"
+    },
+    "8.relay.raana": {
+      "speaker": "乐奈",
+      "text": "往有光的地方走。"
+    },
+    "8.relay.tomori": {
+      "speaker": "灯",
+      "text": "最后一张底片照亮前路了……大家就在前面海堤等你们！"
+    },
+    "8.relay.uika": {
+      "speaker": "初华",
+      "text": "天亮了呢——欢迎回到太阳底下！"
+    },
+    "8.relay.sakiko": {
+      "speaker": "祥子",
+      "text": "……这场布景该落幕了。走吧，去见真正的朝阳。"
+    },
+    "key.8.last_shot": "按下最终快门",
+    "key.8.reframe": "继续走动重选机位"
+  }
+}

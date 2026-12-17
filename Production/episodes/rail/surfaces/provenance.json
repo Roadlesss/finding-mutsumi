@@ -1,0 +1,744 @@
+{
+  "wall": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/smoked_walnut_veneer/smoked_walnut_veneer_diff_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          186.42828226089478,
+          153.6607325077057,
+          125.79844927787781
+        ],
+        "sdev": [
+          18.194469760781402,
+          15.432414591100903,
+          12.263292098771535
+        ],
+        "sha256": "9b2fa1de2705058cc82d012d74ecb483597a2e90b0287a9f0254d8e2a931c036",
+        "installed": "wall_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/smoked_walnut_veneer/smoked_walnut_veneer_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          126.49670958518982,
+          126.4477846622467,
+          254.33020305633545
+        ],
+        "sdev": [
+          1.9747683008298085,
+          2.5893530506160825,
+          0.9668528546600047
+        ],
+        "sha256": "1ef44c50ecc6fabbc8c6252cc40d0ee4ace73a947623e98682a7ca4a239f75fa",
+        "installed": "wall_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/smoked_walnut_veneer/smoked_walnut_veneer_rough_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          180.13395285606384
+        ],
+        "sdev": [
+          6.323494600515536
+        ],
+        "sha256": "e8245f6ec6dbe3064b1377c8eb443c60e964a4b62937e98019127a30303daebc",
+        "installed": "wall_rough.jpg"
+      }
+    },
+    "bytes": 5410641,
+    "url": "https://polyhaven.com/a/smoked_walnut_veneer",
+    "provider": "Poly Haven",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "dimension": [
+      1000,
+      1000
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "board": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_01/black_walnut_veneer_01_diff_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          171.64232397079468,
+          148.52002429962158,
+          126.51154899597168
+        ],
+        "sdev": [
+          9.576312737896473,
+          9.521134836822416,
+          9.309065352667227
+        ],
+        "sha256": "131a5322d045f86dcf6fa413cdf34f230f8f7f96d820221a1637647108bf2304",
+        "installed": "board_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_01/black_walnut_veneer_01_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          126.42556858062744,
+          126.23110842704773,
+          254.1680781841278
+        ],
+        "sdev": [
+          2.90580489345583,
+          2.533945065891965,
+          1.2292752491690906
+        ],
+        "sha256": "8970308650c9e8b44b3fad5f14459239869a8dc74db40d00b6a095b38e7e24e9",
+        "installed": "board_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/black_walnut_veneer_01/black_walnut_veneer_01_rough_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          146.0912230014801
+        ],
+        "sdev": [
+          15.385909168622456
+        ],
+        "sha256": "8c2ab9b1ab0681c93e777906e2bd98eedb0a4c37db5a7b3ad28a734a0de88814",
+        "installed": "board_rough.jpg"
+      }
+    },
+    "bytes": 7397804,
+    "url": "https://polyhaven.com/a/black_walnut_veneer_01",
+    "provider": "Poly Haven",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "dimension": [
+      1000,
+      1000
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "brocade": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floral_jacquard/floral_jacquard_diff_2k.jpg",
+        "size": [
+          2048,
+          3106
+        ],
+        "mean": [
+          65.02456906742998,
+          64.11208664303967,
+          68.6290018311333
+        ],
+        "sdev": [
+          17.44360156607501,
+          18.317016746097806,
+          18.494875800541394
+        ],
+        "sha256": "2c9af7d2a223df245f33cc8acd8362a0faff90aec507cc06a5c46c815016fb62",
+        "installed": "brocade_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floral_jacquard/floral_jacquard_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          3106
+        ],
+        "mean": [
+          127.51212842834434,
+          127.52429505770083,
+          246.6618251468931
+        ],
+        "sdev": [
+          15.185941702739795,
+          18.800613672340223,
+          9.024976436542769
+        ],
+        "sha256": "b228b0891aabc8c5434b775766520c002c6585d495fab8437a9f8b2c5b139b26",
+        "installed": "brocade_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floral_jacquard/floral_jacquard_rough_2k.jpg",
+        "size": [
+          2048,
+          3106
+        ],
+        "mean": [
+          182.5501516407256
+        ],
+        "sdev": [
+          20.486736367810188
+        ],
+        "sha256": "732a087c847f20c8c6372211ecfb3d0d1455a5bbd8c8d395aba3d1809e8b21f8",
+        "installed": "brocade_rough.jpg"
+      },
+      "nap.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floral_jacquard/floral_jacquard_anisotropy_strength_2k.jpg",
+        "size": [
+          2048,
+          3106
+        ],
+        "mean": [
+          134.1153632837653
+        ],
+        "sdev": [
+          29.547974034285765
+        ],
+        "sha256": "03288fbf2431cafea016eeee02f9ef04a3ff9b9d9d3f451486d575989607acf1",
+        "installed": "brocade_nap.jpg"
+      },
+      "flow.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/floral_jacquard/floral_jacquard_anisotropy_rotation_2k.jpg",
+        "size": [
+          2048,
+          3106
+        ],
+        "mean": [
+          129.26167897692974
+        ],
+        "sdev": [
+          31.887556906942198
+        ],
+        "sha256": "be154e10c0365ecc73c2956f4293c1ae708b1013616c9d860cff0a11ac226abe",
+        "installed": "brocade_flow.jpg"
+      }
+    },
+    "bytes": 32201068,
+    "url": "https://polyhaven.com/a/floral_jacquard",
+    "provider": "Poly Haven",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "dimension": [
+      252.9498182468769,
+      383.59999656677246
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "nap": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/scuba_suede/scuba_suede_diff_2k.jpg",
+        "size": [
+          2048,
+          2003
+        ],
+        "mean": [
+          18.459292019002746,
+          94.68622578827072,
+          107.85469963999313
+        ],
+        "sdev": [
+          8.428988938792015,
+          9.852016805197591,
+          10.090982362512792
+        ],
+        "sha256": "9c0b3ed2ffc4862c571940b139680ac6f612041b9454bbddff21f90dc027033c",
+        "installed": "nap_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/scuba_suede/scuba_suede_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2003
+        ],
+        "mean": [
+          127.49952658902272,
+          127.5336333878089,
+          250.28501486052173
+        ],
+        "sdev": [
+          11.650970456379698,
+          11.36286819211467,
+          5.493016657452182
+        ],
+        "sha256": "3bce1a0272cacffcd8f7414fb679a0ea27944b9b82dab5165a6dd079d6eda871",
+        "installed": "nap_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/scuba_suede/scuba_suede_rough_2k.jpg",
+        "size": [
+          2048,
+          2004
+        ],
+        "mean": [
+          182.19498161879366
+        ],
+        "sdev": [
+          23.05437290032146
+        ],
+        "sha256": "fc43e105b4cffb5246753d7cbf43bb2cda79c084bd159daf28ce8cfa82573a30",
+        "installed": "nap_rough.jpg"
+      },
+      "nap.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/scuba_suede/scuba_suede_anisotropy_strength_2k.jpg",
+        "size": [
+          2048,
+          2003
+        ],
+        "mean": [
+          153.29038668559662
+        ],
+        "sdev": [
+          30.624028486866575
+        ],
+        "sha256": "a753f1163fd386f151862c6643bdb43e27ef097484b2edf55fe62b9d09c7d30a",
+        "installed": "nap_nap.jpg"
+      },
+      "flow.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/scuba_suede/scuba_suede_anisotropy_rotation_2k.jpg",
+        "size": [
+          2048,
+          2003
+        ],
+        "mean": [
+          151.44647628167124
+        ],
+        "sdev": [
+          43.278805690709454
+        ],
+        "sha256": "30edc098c38d7def15e45fe7bc9c18be2a707be27cc2a4ba91e9be21213dcdc8",
+        "installed": "nap_flow.jpg"
+      }
+    },
+    "bytes": 21448810,
+    "url": "https://polyhaven.com/a/scuba_suede",
+    "provider": "Poly Haven",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "dimension": [
+      285.2202902890041,
+      278.89999747276306
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "velour": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_diff_2k.jpg",
+        "size": [
+          2048,
+          2075
+        ],
+        "mean": [
+          146.87510353915664,
+          3.2380334619728917,
+          31.888340079066264
+        ],
+        "sdev": [
+          4.701857178475155,
+          2.254950573945252,
+          5.581113441131608
+        ],
+        "sha256": "7ecc9e2c7f0e8640d229fefc7f97f0cb5615a73687c258d42072facc31f743cd",
+        "installed": "velour_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2075
+        ],
+        "mean": [
+          127.51259624435241,
+          127.55510448042169,
+          251.07466985128013
+        ],
+        "sdev": [
+          10.32303336339783,
+          12.643439970321943,
+          4.460889724012947
+        ],
+        "sha256": "56526e6c911b17e572a41aae99b0b09f8f67ac3be75b693435a529e2c4dddb5a",
+        "installed": "velour_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_rough_2k.jpg",
+        "size": [
+          2048,
+          2075
+        ],
+        "mean": [
+          182.68250964796687
+        ],
+        "sdev": [
+          26.342707074616772
+        ],
+        "sha256": "ba6f500f048291368eba303a78b8fcfca80236f1b0ef625cb73761ee87b6851d",
+        "installed": "velour_rough.jpg"
+      },
+      "nap.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_anisotropy_strength_2k.jpg",
+        "size": [
+          2048,
+          2075
+        ],
+        "mean": [
+          158.5410775131777
+        ],
+        "sdev": [
+          37.36160129798785
+        ],
+        "sha256": "6479a6df8e88c3433ef8e701c3379d692e3eb3c95432f0cba161788a5197f89c",
+        "installed": "velour_nap.jpg"
+      },
+      "flow.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/quatrefoil_jacquard_fabric/quatrefoil_jacquard_fabric_anisotropy_rotation_2k.jpg",
+        "size": [
+          2048,
+          2075
+        ],
+        "mean": [
+          131.41007624246987
+        ],
+        "sdev": [
+          42.674721679463104
+        ],
+        "sha256": "711dc76f3d071170596ea898cf6feeaffda2bcc38a3a873ceb332e263f8ba349",
+        "installed": "velour_flow.jpg"
+      }
+    },
+    "bytes": 20258246,
+    "url": "https://polyhaven.com/a/quatrefoil_jacquard_fabric",
+    "provider": "Poly Haven",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "dimension": [
+      280.11855714681565,
+      283.80000591278076
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "brass": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal017_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          142.03729820251465,
+          123.32844638824463,
+          106.83633232116699
+        ],
+        "sdev": [
+          18.395776959266836,
+          13.657996556499992,
+          11.015002648066854
+        ],
+        "sha256": "cb8d37e65bb624900c5f2fe5fc6cb6310f4f05facbc81b43dd40f38a570594d8",
+        "source_archive_member": "Metal017_2K-JPG_Color.jpg",
+        "installed": "brass_tone.jpg"
+      },
+      "metal.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal017_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          255.0
+        ],
+        "sdev": [
+          0.0
+        ],
+        "sha256": "b65d6b9091747bd81ee58adedcb6209d8ee21b2bde9298d7216989ada85ef622",
+        "source_archive_member": "Metal017_2K-JPG_Metalness.jpg",
+        "installed": "brass_metal.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal017_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          127.55336689949036,
+          127.4560444355011,
+          253.3106017112732
+        ],
+        "sdev": [
+          8.488726889224253,
+          8.396716873563424,
+          3.160838847177336
+        ],
+        "sha256": "d57ca5322a6936b724230796fbdb7ea49add1ab891fd1082ca217cfe7bf4cebf",
+        "source_archive_member": "Metal017_2K-JPG_NormalGL.jpg",
+        "installed": "brass_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal017_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          80.55407953262329
+        ],
+        "sdev": [
+          17.817127198014195
+        ],
+        "sha256": "80c8a8735f4d7ab835a4395c3ab4ee6b321f82ae7c2d64bf77e4eea775264c7b",
+        "source_archive_member": "Metal017_2K-JPG_Roughness.jpg",
+        "installed": "brass_rough.jpg"
+      }
+    },
+    "bytes": 14216491,
+    "url": "https://ambientcg.com/a/Metal017",
+    "provider": "ambientCG",
+    "license_page": "https://docs.ambientcg.com/license/"
+  },
+  "silver": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal049A_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          251.79975056648254,
+          250.8562717437744,
+          246.09923768043518
+        ],
+        "sdev": [
+          1.7269633314830388,
+          1.7828056407533537,
+          2.1294019210992152
+        ],
+        "sha256": "c1a10d52fdff335204c5105531e563f4cb36e48df2cdf2f2be2fa4535a31a658",
+        "source_archive_member": "Metal049A_2K-JPG_Color.jpg",
+        "installed": "silver_tone.jpg"
+      },
+      "metal.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal049A_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          254.99853324890137
+        ],
+        "sdev": [
+          0.05145051890728801
+        ],
+        "sha256": "840760dbcea6fb163553d93c1617950f0e190b18ceb0e1c7d7b005f57ffc5b66",
+        "source_archive_member": "Metal049A_2K-JPG_Metalness.jpg",
+        "installed": "silver_metal.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal049A_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          127.68751835823059,
+          127.30366230010986,
+          254.72655630111694
+        ],
+        "sdev": [
+          0.6197701268724084,
+          0.535794712128762,
+          0.5226461278046222
+        ],
+        "sha256": "8c85a1e25aeb40bf8c00d03e2ba7caee6ecc5692a4c33d3b12e80cdc3c1d8113",
+        "source_archive_member": "Metal049A_2K-JPG_NormalGL.jpg",
+        "installed": "silver_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://ambientcg.com/get?file=Metal049A_2K-JPG.zip",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          8.638898611068726
+        ],
+        "sdev": [
+          1.7597007294414977
+        ],
+        "sha256": "037db8698cbb75d85ea377e1ce75ee0b54dcf4d481fe4ca6dfc92202bb02b81c",
+        "source_archive_member": "Metal049A_2K-JPG_Roughness.jpg",
+        "installed": "silver_rough.jpg"
+      }
+    },
+    "bytes": 4588925,
+    "url": "https://ambientcg.com/a/Metal049A",
+    "provider": "ambientCG",
+    "license_page": "https://docs.ambientcg.com/license/"
+  },
+  "leather": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_red_03/leather_red_03_coll1_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          94.47284889221191,
+          34.34607410430908,
+          22.6749746799469
+        ],
+        "sdev": [
+          7.523142903453055,
+          6.6236340463166,
+          6.4998237990799534
+        ],
+        "sha256": "46d16c77ac9ba0942562122f8a4fd1dd02e55087ed6e09cc953b4ac2eabef1e1",
+        "installed": "leather_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_red_03/leather_red_03_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          125.91761541366577,
+          127.65124106407166,
+          254.15514826774597
+        ],
+        "sdev": [
+          2.4578826028890037,
+          2.6629158339923555,
+          1.2654251102228746
+        ],
+        "sha256": "abc7a2f6ac4803342a37ac881ad9c556dbc08b7a44c9bf9891d52c1b96266fa9",
+        "installed": "leather_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/leather_red_03/leather_red_03_rough_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          134.7055308818817
+        ],
+        "sdev": [
+          9.046412246985092
+        ],
+        "sha256": "88f1169e3dd388adacfba7321f0d3f16d95648a0293e872a7d047341fcdc8016",
+        "installed": "leather_rough.jpg"
+      }
+    },
+    "bytes": 7933828,
+    "url": "https://polyhaven.com/a/leather_red_03",
+    "provider": "Poly Haven",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "dimension": [
+      300.00001192092896,
+      300.00001192092896
+    ],
+    "license_page": "https://polyhaven.com/license"
+  },
+  "pastry": {
+    "license": "CC0",
+    "files": {
+      "tone.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flour/flour_diff_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          229.90970420837402,
+          219.80331778526306,
+          203.4189577102661
+        ],
+        "sdev": [
+          7.4281663182632744,
+          7.3375292949702,
+          6.9189192345285875
+        ],
+        "sha256": "f47ea2c971010d466aade5f02e48ef2c2c0a799df5a9fd6007b8b9dd8d666b93",
+        "installed": "pastry_tone.jpg"
+      },
+      "normal.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flour/flour_nor_gl_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          128.5135498046875,
+          128.71086072921753,
+          235.13966727256775
+        ],
+        "sdev": [
+          27.052502650771608,
+          36.2829719214324,
+          18.20528298178519
+        ],
+        "sha256": "228fd4b7b9c6a64a837a918efd7e08020d1670b32963ee38847173a7a89ea4cc",
+        "installed": "pastry_normal.jpg"
+      },
+      "rough.jpg": {
+        "source": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/flour/flour_rough_2k.jpg",
+        "size": [
+          2048,
+          2048
+        ],
+        "mean": [
+          214.3346118927002,
+          214.3346118927002,
+          214.3346118927002
+        ],
+        "sdev": [
+          0.9119664153618509,
+          0.9119664153618509,
+          0.9119664153618509
+        ],
+        "sha256": "92c8a318bd03441c01c5aebee356645394a221edca8bdd59fe77e95cca10de89",
+        "installed": "pastry_rough.jpg"
+      }
+    },
+    "bytes": 9537052,
+    "url": "https://polyhaven.com/a/flour",
+    "provider": "Poly Haven",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "dimension": [
+      1269.9999809265137,
+      1269.9999809265137
+    ],
+    "license_page": "https://polyhaven.com/license"
+  }
+}

@@ -1,0 +1,1445 @@
+{
+  "_meta": "Anti 亲写 #16 电影大片增补定稿（2026-12-15）：涵盖第 1 章片场与海浪冲浪、第 3 章特工列车情报箱与破盾连击、第 4 章巨人国音乐匣与 20cm 袖珍小睦冒险、第 5 章鎏金夜宴换装潜行与冰面甜品车漂移。严守邦邦原片语感，无工程话与做题腔。",
+  "1.pedal_mark": {
+    "speaker": "",
+    "text": "勿踩"
+  },
+  "1.dolly": {
+    "speaker": "",
+    "text": "推海豚道具车"
+  },
+  "1.mixer": {
+    "speaker": "",
+    "text": "拨动试光台"
+  },
+  "1.wakeboard": {
+    "speaker": "",
+    "text": "乘飞鸭冲过海浪"
+  },
+  "1.ramp": {
+    "speaker": "",
+    "text": "画跳浪坡跃过前浪"
+  },
+  "1.swell": {
+    "speaker": "",
+    "text": "跃过渔网，闯出航道"
+  },
+  "1.rail": {
+    "speaker": "",
+    "text": "抢占外侧金浪飞跃"
+  },
+  "3.ride_one": {
+    "speaker": "若麦",
+    "text": "等等……窗外全是真的星空？！这列车根本是在天上飞啊！！"
+  },
+  "5.choose": {
+    "speaker": "",
+    "text": "挑一套晚宴伪装换上，混进主厅"
+  },
+  "award.ACH_SKILL_02.after": {
+    "speaker": "",
+    "text": "难道我真的可以反应下落的雨滴"
+  },
+  "award.ACH_SKILL_03.hint": {
+    "speaker": "",
+    "text": "在第三章终战中击败双盘重甲安保机，并以满生命取胜"
+  },
+  "award.ACH_SKILL_05.hint": {
+    "speaker": "",
+    "text": "在第六章单场星舰空战首领战中，累计完成至少 3 次精准弹反或破防处决"
+  },
+  "3.target": {
+    "speaker": "",
+    "text": "点选目标切换集火对象"
+  },
+  "3.combo": {
+    "speaker": "",
+    "text": "同色击破护盾，紧接异色牌连击增伤！"
+  },
+  "3.break": {
+    "speaker": "",
+    "text": "用同徽记或失衡牌破盾，下一张不同徽记的牌威力翻倍！"
+  },
+  "3.drag": {
+    "speaker": "",
+    "text": "拖向目标出牌 · 右键留到下回合"
+  },
+  "3.switch": {
+    "speaker": "",
+    "text": "先选牌库里的牌，再点手里要换下的牌"
+  },
+  "3.dome": {
+    "speaker": "",
+    "text": "过载护罩：每回合自动恢复 4 点护盾！"
+  },
+  "3.loadout": {
+    "speaker": "",
+    "text": "特工情报箱：挑一件称手的特工装备带走（也可直接放弃）"
+  },
+  "3.drop": {
+    "speaker": "",
+    "text": "移出牌组"
+  },
+  "3.add": {
+    "speaker": "",
+    "text": "收入牌组"
+  },
+  "3.ready": {
+    "speaker": "",
+    "text": "继续出发"
+  },
+  "4.watch": {
+    "speaker": "",
+    "text": "把 20 厘米的小睦接进掌心，一起闯过巨型音乐匣！"
+  },
+  "4.spark": {
+    "speaker": "",
+    "text": "若麦和小睦双视角配合——蹦琴键、解船结、坐纸船冲过急流！"
+  },
+  "4.palm": {
+    "speaker": "",
+    "text": "接住小睦"
+  },
+  "4.view": {
+    "speaker": "",
+    "text": "切换视角"
+  },
+  "4.key": {
+    "speaker": "",
+    "text": "借琴键弹向高处"
+  },
+  "4.bow": {
+    "speaker": "",
+    "text": "解开蝴蝶结"
+  },
+  "4.boat": {
+    "speaker": "",
+    "text": "乘纸船冲过急流"
+  },
+  "4.glide": {
+    "speaker": "",
+    "text": "沿着甜点滑梯过弯，飞跃冲进大宴会！"
+  },
+  "4.arrival": {
+    "speaker": "若麦",
+    "text": "不是吧……刚才的火车怎么变成玩具了？！欸、小睦你怎么缩成小娃娃那么点了？！"
+  },
+  "4.little": {
+    "speaker": "睦",
+    "text": "……这样看东西，变大了好多。……手掌，好暖。"
+  },
+  "4.current": {
+    "speaker": "若麦",
+    "text": "小睦抓稳抓稳！这纸船怎么开得比游艇还猛啊——！"
+  },
+  "4.gala": {
+    "speaker": "若麦",
+    "text": "哇啊——抓紧点小睦！……怎么直接栽进这种大舞厅里了？！"
+  },
+  "5.waiter": {
+    "speaker": "",
+    "text": "换侍应生装"
+  },
+  "5.camera": {
+    "speaker": "",
+    "text": "换摄影师装"
+  },
+  "5.ride": {
+    "speaker": "",
+    "text": "扶上甜品车"
+  },
+  "5.drift": {
+    "speaker": "",
+    "text": "漂移"
+  },
+  "5.brake": {
+    "speaker": "",
+    "text": "急刹"
+  },
+  "5.cloth": {
+    "speaker": "",
+    "text": "躲进桌下"
+  },
+  "5.leave": {
+    "speaker": "",
+    "text": "钻出"
+  },
+  "5.light": {
+    "speaker": "",
+    "text": "混入舞会宾客，避开巡视灯火"
+  },
+  "5.exit": {
+    "speaker": "",
+    "text": "前往舞台后暗门"
+  },
+  "5.flash": {
+    "speaker": "",
+    "text": "闪光灯"
+  },
+  "5.foyer": {
+    "speaker": "素世",
+    "text": "哎呀……若麦？你怎么从那边滑进来了。这儿人多眼杂，穿这一身可太显眼了哦"
+  },
+  "5.ice": {
+    "speaker": "若麦",
+    "text": "大厅地板全结成冰场了？行啊，看我拿甜品车给你们漂个移！"
+  },
+  "5.whisper": {
+    "speaker": "睦",
+    "text": "……光，走远了。……桌布下面，很安静"
+  },
+  "5.uika": {
+    "speaker": "初华",
+    "text": ""
+  },
+  "5.cue": {
+    "speaker": "素世",
+    "text": "帷幕拉开的时候，可别回头看哦。……快走吧"
+  },
+  "award.ACH_SKILL_04.hint": {
+    "speaker": "",
+    "text": "纸船不翻进漩涡、甜点滑梯稳稳过弯冲线即可达成。"
+  },
+  "4.setdown": {
+    "speaker": "",
+    "text": "放下小睦"
+  },
+  "4.press": {
+    "speaker": "",
+    "text": "弹送小睦"
+  },
+  "4.branch": {
+    "speaker": "",
+    "text": "彩蝶飞进侧面花洞了，有兴趣可以去逛逛"
+  },
+  "5.disco": {
+    "speaker": "",
+    "text": "拨动水晶球开关"
+  },
+  "5.anon": {
+    "speaker": "爱音",
+    "text": "哎呀——按错成全自动七彩爆闪啦？！等、等一下，这样好像超酷的耶！"
+  },
+  "5.cover": {
+    "speaker": "",
+    "text": "举银餐罩掩护初华"
+  },
+  "5.hide": {
+    "speaker": "",
+    "text": "躲到幕后"
+  },
+  "5.serve": {
+    "speaker": "",
+    "text": "端稳托盘"
+  },
+  "award.unlock": {
+    "speaker": "",
+    "text": "成就解锁"
+  },
+  "bind.objective": {
+    "speaker": "",
+    "text": "显示 / 隐藏目标"
+  },
+  "album.free": {
+    "speaker": "",
+    "text": "随手拍"
+  },
+  "1.duck_release": {
+    "speaker": "",
+    "text": "放行鸭群"
+  },
+  "1.launch": {
+    "speaker": "",
+    "text": "蓄力发射"
+  },
+  "6.flight": {
+    "speaker": "",
+    "text": "跃入悬浮星舰群，抢占星空制高点"
+  },
+  "6.deflect": {
+    "speaker": "",
+    "text": "迎击激光，压制旗舰"
+  },
+  "6.duel": {
+    "speaker": "",
+    "text": "高空追击暴走星舰首领！"
+  },
+  "6.finish": {
+    "speaker": "",
+    "text": "核心过载了——送上最后一击！"
+  },
+  "7.expose": {
+    "speaker": "",
+    "text": "举起相机拍下真实景物"
+  },
+  "7.place": {
+    "speaker": "",
+    "text": "在断路处印出刚刚拍下的实景"
+  },
+  "7.shift": {
+    "speaker": "",
+    "text": "拍张新照片替换掉眼前挡路的旧景"
+  },
+  "7.run": {
+    "speaker": "",
+    "text": "别回头，甩开身后追来的暗房鬼影！"
+  },
+  "8.rush": {
+    "speaker": "",
+    "text": "冲过金色麦田，直奔海堤！"
+  },
+  "8.relay": {
+    "speaker": "",
+    "text": "借伙伴接力一跃冲上海堤"
+  },
+  "8.gather": {
+    "speaker": "",
+    "text": "就在前面——追上小睦！"
+  },
+  "8.picture": {
+    "speaker": "",
+    "text": "天快亮了，一起拍张合影吧！"
+  },
+  "6.blade": {
+    "speaker": "",
+    "text": "拔出星光刃"
+  },
+  "6.approach": {
+    "speaker": "",
+    "text": "靠近悬浮光刃"
+  },
+  "6.deflect_now": {
+    "speaker": "",
+    "text": "弹反"
+  },
+  "6.cable": {
+    "speaker": "",
+    "text": "斩断能量缆索"
+  },
+  "6.portal": {
+    "speaker": "",
+    "text": "劈开能量屏障"
+  },
+  "6.shaft": {
+    "speaker": "",
+    "text": "返回升降井"
+  },
+  "6.tower": {
+    "speaker": "",
+    "text": "突入双塔"
+  },
+  "6.map": {
+    "speaker": "",
+    "text": "展开星舰星图"
+  },
+  "6.return": {
+    "speaker": "",
+    "text": "返回停靠港"
+  },
+  "6.deck": {
+    "speaker": "",
+    "text": "回到主甲板"
+  },
+  "6.stop": {
+    "speaker": "",
+    "text": "%d 号星港"
+  },
+  "6.shuttle": {
+    "speaker": "",
+    "text": "登舱"
+  },
+  "6.east": {
+    "speaker": "",
+    "text": "东星塔"
+  },
+  "6.west": {
+    "speaker": "",
+    "text": "西星塔"
+  },
+  "6.thrust": {
+    "speaker": "",
+    "text": "解锁：连续两次空中冲刺！"
+  },
+  "6.dive": {
+    "speaker": "",
+    "text": "俯冲"
+  },
+  "6.turret": {
+    "speaker": "",
+    "text": "跃上旗舰甲板"
+  },
+  "6.hangar": {
+    "speaker": "",
+    "text": "星舰机库"
+  },
+  "6.enemy": {
+    "speaker": "",
+    "text": "星际母舰旗舰"
+  },
+  "6.core": {
+    "speaker": "",
+    "text": "摧毁能源核心！"
+  },
+  "6.close": {
+    "speaker": "",
+    "text": "逼近核心区"
+  },
+  "6.stand": {
+    "speaker": "",
+    "text": "冲上充电台"
+  },
+  "6.dodge": {
+    "speaker": "",
+    "text": "起跳"
+  },
+  "6.sling": {
+    "speaker": "",
+    "text": "脱离轨道"
+  },
+  "6.launch": {
+    "speaker": "",
+    "text": "滑翔"
+  },
+  "6.listen": {
+    "speaker": "",
+    "text": "听乐奈再弹一段"
+  },
+  "6.pursuit": {
+    "speaker": "",
+    "text": "全速追击，躲开齐射！"
+  },
+  "6.counter": {
+    "speaker": "",
+    "text": "弹反"
+  },
+  "6.bonus": {
+    "speaker": "",
+    "text": "空中弹反破甲，威力翻倍！"
+  },
+  "6.intercept": {
+    "speaker": "",
+    "text": "拦截移动光环"
+  },
+  "6.engine": {
+    "speaker": "",
+    "text": "破甲模块"
+  },
+  "6.guard": {
+    "speaker": "",
+    "text": "弹反模块"
+  },
+  "7.rescue": {
+    "speaker": "",
+    "text": "牵起相片里的小睦"
+  },
+  "7.together": {
+    "speaker": "",
+    "text": "一起离开这里"
+  },
+  "7.shutter": {
+    "speaker": "",
+    "text": "快门"
+  },
+  "7.ink": {
+    "speaker": "",
+    "text": "贴放照片"
+  },
+  "7.erase": {
+    "speaker": "",
+    "text": "重拍"
+  },
+  "7.hold": {
+    "speaker": "",
+    "text": "牵手"
+  },
+  "7.sun_mutsumi": {
+    "speaker": "睦",
+    "text": "……这张照片里，只有我自己。……拍照的若麦，不在里面。"
+  },
+  "7.sun_nyamu": {
+    "speaker": "若麦",
+    "text": "笨蛋，谁让你当时光顾着托太阳了嘛。行啦，等出去了，把那帮家伙全揪过来，咱们十个人一块儿再拍一张！"
+  },
+  "8.quay": {
+    "speaker": "若麦",
+    "text": "哇哦，海堤底下居然真停着一艘黄铜小潜艇？！真有人拿这玩意儿逛海港啊！"
+  },
+  "8.baton": {
+    "speaker": "",
+    "text": "接力"
+  },
+  "8.ridge": {
+    "speaker": "",
+    "text": "左侧滑雪"
+  },
+  "8.basin": {
+    "speaker": "",
+    "text": "右侧渡口"
+  },
+  "8.bloom": {
+    "speaker": "",
+    "text": "接麦穗"
+  },
+  "8.album": {
+    "speaker": "",
+    "text": "第 %02d 段旅程"
+  },
+  "8.close": {
+    "speaker": "",
+    "text": "终于回到海风吹拂的真实清晨了——这一次，谁都没有走丢。"
+  },
+  "8.negative": {
+    "speaker": "",
+    "text": "暗房微光"
+  },
+  "5.cross": {
+    "speaker": "",
+    "text": "驾甜品车冲过冰廊，直抵舞厅"
+  },
+  "6.platform_goal": {
+    "speaker": "",
+    "text": "跃过浮台，截下俯冲的能量环"
+  },
+  "6.cover_goal": {
+    "speaker": "",
+    "text": "稳住前线，为初华解困"
+  },
+  "6.duel_goal": {
+    "speaker": "",
+    "text": "迎击星际旗舰，击穿正面护盾"
+  },
+  "6.core_goal": {
+    "speaker": "",
+    "text": "主闸已开，直取能源核心"
+  },
+  "bind.objective.fold": {
+    "speaker": "",
+    "text": "隐藏目标"
+  },
+  "bind.objective.open": {
+    "speaker": "",
+    "text": "显示目标"
+  },
+  "6.return_chain": {
+    "speaker": "",
+    "text": "弹反连击"
+  },
+  "key.1.screen": {
+    "speaker": "",
+    "text": "靠近"
+  },
+  "key.1.hand": {
+    "speaker": "",
+    "text": "伸手"
+  },
+  "key.1.duck_release": {
+    "speaker": "",
+    "text": "放行"
+  },
+  "key.1.launch": {
+    "speaker": "",
+    "text": "发射"
+  },
+  "key.1.ramp": {
+    "speaker": "",
+    "text": "画坡"
+  },
+  "key.1.swell": {
+    "speaker": "",
+    "text": "跃浪"
+  },
+  "key.1.rail": {
+    "speaker": "",
+    "text": "切高线"
+  },
+  "key.1.wakeboard": {
+    "speaker": "",
+    "text": "转向"
+  },
+  "key.2.sky_jump": {
+    "speaker": "",
+    "text": "跳跃"
+  },
+  "key.2.sky_duck": {
+    "speaker": "",
+    "text": "下蹲"
+  },
+  "key.2.sky_bridge": {
+    "speaker": "",
+    "text": "举镜连路"
+  },
+  "key.2.cover": {
+    "speaker": "",
+    "text": "躲避"
+  },
+  "key.2.cancel": {
+    "speaker": "",
+    "text": "松手"
+  },
+  "key.2.reel": {
+    "speaker": "",
+    "text": "拾取"
+  },
+  "key.2.give": {
+    "speaker": "",
+    "text": "递给小灯"
+  },
+  "key.2.toy": {
+    "speaker": "",
+    "text": "拿起玩偶"
+  },
+  "key.2.throw": {
+    "speaker": "",
+    "text": "投掷"
+  },
+  "key.2.broadcast": {
+    "speaker": "",
+    "text": "拉闸"
+  },
+  "key.2.close": {
+    "speaker": "",
+    "text": "拉幕"
+  },
+  "key.2.paper": {
+    "speaker": "",
+    "text": "翻看"
+  },
+  "key.2.knock": {
+    "speaker": "",
+    "text": "轻敲"
+  },
+  "key.3.crane": {
+    "speaker": "",
+    "text": "下爪"
+  },
+  "key.3.scenery": {
+    "speaker": "",
+    "text": "看窗外"
+  },
+  "key.3.roof": {
+    "speaker": "",
+    "text": "上车顶"
+  },
+  "key.3.drag": {
+    "speaker": "",
+    "text": "出牌"
+  },
+  "key.3.target": {
+    "speaker": "",
+    "text": "切换目标"
+  },
+  "key.3.switch": {
+    "speaker": "",
+    "text": "换牌"
+  },
+  "key.3.loadout": {
+    "speaker": "",
+    "text": "选取"
+  },
+  "key.3.combo": {
+    "speaker": "",
+    "text": "连击"
+  },
+  "key.3.break": {
+    "speaker": "",
+    "text": "破盾"
+  },
+  "key.u2d151a09b6": {
+    "speaker": "",
+    "text": "确认"
+  },
+  "key.ubc18a4301f": {
+    "speaker": "",
+    "text": "放回"
+  },
+  "key.uc0885abcd5": {
+    "speaker": "",
+    "text": "已换过"
+  },
+  "key.uc090492503": {
+    "speaker": "",
+    "text": "重洗牌"
+  },
+  "key.5.waiter": {
+    "speaker": "",
+    "text": "换侍应装"
+  },
+  "key.5.camera": {
+    "speaker": "",
+    "text": "换摄影装"
+  },
+  "key.5.ride": {
+    "speaker": "",
+    "text": "上车"
+  },
+  "key.5.cloth": {
+    "speaker": "",
+    "text": "钻桌下"
+  },
+  "key.5.leave": {
+    "speaker": "",
+    "text": "钻出"
+  },
+  "key.5.flash": {
+    "speaker": "",
+    "text": "闪光"
+  },
+  "key.5.disco": {
+    "speaker": "",
+    "text": "拨开关"
+  },
+  "key.5.cover": {
+    "speaker": "",
+    "text": "举餐罩"
+  },
+  "key.6.core": {
+    "speaker": "",
+    "text": "破坏核心"
+  },
+  "key.6.dodge": {
+    "speaker": "",
+    "text": "起跳"
+  },
+  "key.6.launch": {
+    "speaker": "",
+    "text": "滑翔"
+  },
+  "key.6.shuttle": {
+    "speaker": "",
+    "text": "登舱"
+  },
+  "key.6.turret": {
+    "speaker": "",
+    "text": "登舰"
+  },
+  "key.6.listen": {
+    "speaker": "",
+    "text": "倾听"
+  },
+  "key.6.intercept": {
+    "speaker": "",
+    "text": "拦截"
+  },
+  "key.6.counter": {
+    "speaker": "",
+    "text": "弹反"
+  },
+  "key.6.bonus": {
+    "speaker": "",
+    "text": "空中弹反"
+  },
+  "key.u4f48da21fb": {
+    "speaker": "",
+    "text": "重试"
+  },
+  "key.ua168669467": {
+    "speaker": "",
+    "text": "走近路"
+  },
+  "key.u2872b8a746": {
+    "speaker": "",
+    "text": "放吊篮"
+  },
+  "key.u44873731b5": {
+    "speaker": "",
+    "text": "双桥已开"
+  },
+  "key.udb5daa168a": {
+    "speaker": "",
+    "text": "重击破防"
+  },
+  "key.u0b0aafc288": {
+    "speaker": "",
+    "text": "延长弹反"
+  },
+  "key.7.ink": {
+    "speaker": "",
+    "text": "贴照片"
+  },
+  "key.7.erase": {
+    "speaker": "",
+    "text": "重拍"
+  },
+  "key.8.bloom": {
+    "speaker": "",
+    "text": "接麦穗"
+  },
+  "key.8.baton": {
+    "speaker": "",
+    "text": "接力"
+  },
+  "key.u9759de3ff1": {
+    "speaker": "",
+    "text": "合镜头盖"
+  },
+  "key.2.lead": {
+    "speaker": "",
+    "text": "牵起小灯"
+  },
+  "key.2.escape": {
+    "speaker": "",
+    "text": "冲向出口"
+  },
+  "key.1.booth": {
+    "speaker": "",
+    "text": "进操作间"
+  },
+  "key.1.dolly": {
+    "speaker": "",
+    "text": "推滑轨"
+  },
+  "key.1.mixer": {
+    "speaker": "",
+    "text": "拨试光台"
+  },
+  "key.1.shutter": {
+    "speaker": "",
+    "text": "快门"
+  },
+  "5.board": {
+    "speaker": "",
+    "text": "换装完毕，乘甜品车冲过冰廊"
+  },
+  "1.stow": {
+    "speaker": "",
+    "text": "拍完定妆照了，在化妆间里逛逛吧"
+  },
+  "2.tomori_lost": {
+    "speaker": "灯",
+    "text": "刚才停电乱跑的时候……铁盒扣子松开了。创可贴、歌词纸，还有大家的合照底片……好像全都散在外面黑漆漆的走廊和教室里了……"
+  },
+  "2.tomori_hint": {
+    "speaker": "灯",
+    "text": "那边……好像有一点光。……我想去看看"
+  },
+  "2.reel_found_1": {
+    "speaker": "灯",
+    "text": "创可贴，还有小石子……太好了，还在这里……另外两样，应该还在前面……"
+  },
+  "2.reel_found_2": {
+    "speaker": "灯",
+    "text": "这张揉皱的歌词纸……当时写的是“不想再和大家走散”……只剩最后那卷底片了"
+  },
+  "2.reel_found": {
+    "speaker": "若麦",
+    "text": "找到啦！最后这卷底片也在这儿——给，快收回盒子里吧"
+  },
+  "2.tomori_thanks": {
+    "speaker": "灯",
+    "text": "……太好了，全都在这里了。……谢谢你，若麦同学。我也要……继续往前走了"
+  },
+  "2.reel_side_goal": {
+    "speaker": "",
+    "text": "陪小灯寻回散落的三件铁盒珍藏"
+  },
+  "2.chase_flash": {
+    "speaker": "若麦",
+    "text": "有用！闪光灯把它晃懵了——快走！"
+  },
+  "2.chase_shortcut": {
+    "speaker": "灯",
+    "text": "这边……！器材室的门好像开着……！"
+  },
+  "2.chase_sprint_1": {
+    "speaker": "若麦",
+    "text": "来了来了来了——别回头，往前冲！！"
+  },
+  "2.chase_sprint_2": {
+    "speaker": "灯",
+    "text": "前面！讲台的幕布绳——拉下来！"
+  },
+  "key.2.stun": {
+    "speaker": "",
+    "text": "闪光致盲"
+  },
+  "key.2.vault": {
+    "speaker": "",
+    "text": "翻越"
+  },
+  "key.2.slide": {
+    "speaker": "",
+    "text": "滑铲"
+  },
+  "1.anon_quest": {
+    "speaker": "爱音",
+    "text": "反正一时半会儿也出不去，事已至此干脆趁这气派灯光拍几张发动态算了！可我之前怎么试拍出来都黑成剪影……先帮我调一下外头那个试光台嘛！"
+  },
+  "1.anon_step2": {
+    "speaker": "爱音",
+    "text": "灯光绝了！接下来推滑轨相机过来，数三二一——"
+  },
+  "1.anon_thanks": {
+    "speaker": "爱音",
+    "text": "哇啊抓拍到我傻样了啦！快删掉快删掉——……欸，仔细看这构图其实还挺元气的嘛，算了，留着当纪念照吧！"
+  },
+  "3.umiri_quest": {
+    "speaker": "海铃",
+    "text": "有点棘手。列车系统以“兼职过多、信用存疑”锁了我的乘务权限……明明昨晚值班的痕迹都还留在车厢里"
+  },
+  "3.umiri_trial": {
+    "speaker": "若麦",
+    "text": "证据凑齐啦！海铃昨晚明明通宵都在值班，少拿假记录冤枉人——开庭！"
+  },
+  "3.umiri_thanks": {
+    "speaker": "海铃",
+    "text": "……谢谢。很少有人会这么认真地替我证明“可以信任”。……放心，接下来不管前头是什么，只要你开口，我绝不爽约"
+  },
+  "3.raana_quest": {
+    "speaker": "乐奈",
+    "text": "车顶。……有抹茶味。"
+  },
+  "4.raana_quest": {
+    "speaker": "乐奈",
+    "text": "蝴蝶，飞进去了。……锁着。……有声音，会开"
+  },
+  "4.raana_thanks": {
+    "speaker": "乐奈",
+    "text": "开了。……有趣的孩子。抹茶芭菲，分你一半。"
+  },
+  "4.mutsumi_parfait": {
+    "speaker": "睦",
+    "text": "……嗯。抹茶，好甜。……谢谢你，乐奈。"
+  },
+  "5.soyo_quest": {
+    "speaker": "素世",
+    "text": "……这台旧八音盒卡住了呢，少了两枚小齿轮，偏偏停在最熟悉的那一小节。……若麦如果路过楼上回廊，方便帮我留意一下吗？"
+  },
+  "5.soyo_thanks": {
+    "speaker": "素世",
+    "text": "……又响起来了呢。明明早就决定不再回头看过去了……真拿你没办法，若麦。……谢了"
+  },
+  "6.raana_jam": {
+    "speaker": "乐奈",
+    "text": "太安静了。……弹吉他。一起。"
+  },
+  "6.raana_jam_done": {
+    "speaker": "乐奈",
+    "text": "……嗯，好听。……很有趣。"
+  },
+  "6.uika_side": {
+    "speaker": "初华",
+    "text": "等等若麦……西塔上面那台旧中继器一直在响，里面好像夹着小祥的声音……杂音太重听不清，我好想再听一遍……"
+  },
+  "6.uika_side_done": {
+    "speaker": "初华",
+    "text": "……原来小祥当时说了“谢谢你一直在”。呼……听到这句话，我觉得自己又能重新站上舞台了。走吧，我们去把大家带回来！"
+  },
+  "7.taki_quest": {
+    "speaker": "立希",
+    "text": "喂，别乱碰显影盆！……底片就压在里头，谁都没敢洗。真想看的话，自己把这间屋子的光凑齐、卡准时间冲出来，洗废了我可不管"
+  },
+  "7.taki_thanks": {
+    "speaker": "立希",
+    "text": "……啧，谁让你真给洗出来的。……不过颜色出来以后，大家笑得确实挺傻的。行了，收好吧，别在这儿磨蹭了，赶紧往里走"
+  },
+  "8.saki_side": {
+    "speaker": "祥子",
+    "text": "你看栈桥那边……这一路上大家留下的痕迹，好像全都回到这里了。……稍微吹会儿海风吧。这一路，真的多亏有你"
+  },
+  "6.saki_radio_1": {
+    "speaker": "祥子",
+    "text": "……初华，要是信号断了……别一个人硬撑着……"
+  },
+  "6.saki_radio_2": {
+    "speaker": "祥子",
+    "text": "……无论舞台塌成什么样，我都会把大家……把睦带回来……"
+  },
+  "6.saki_radio_3": {
+    "speaker": "祥子",
+    "text": "……谢谢你，初华。谢谢你一直都在我身边。"
+  },
+  "8.echo": {
+    "speaker": "",
+    "text": "去栈桥"
+  },
+  "8.recall": {
+    "speaker": "",
+    "text": "看纪念物"
+  },
+  "8.rejoin": {
+    "speaker": "",
+    "text": "回到大家身边"
+  },
+  "8.memories": {
+    "speaker": "",
+    "text": "去海堤栈桥吹吹晨风，看看一路留下的纪念"
+  },
+  "key.1.script": {
+    "speaker": "",
+    "text": "接住台本"
+  },
+  "1.pose_light": {
+    "speaker": "",
+    "text": "帮爱音调好试光台灯光"
+  },
+  "1.pose_dolly": {
+    "speaker": "",
+    "text": "推动调音台旁的小滑轨相机，对准爱音抓拍"
+  },
+  "1.pose_script": {
+    "speaker": "",
+    "text": "帮爱音接住被鼓风机吹飞的台本"
+  },
+  "key.1.coin": {
+    "speaker": "",
+    "text": "投币"
+  },
+  "key.1.steer": {
+    "speaker": "",
+    "text": "移动"
+  },
+  "key.1.fire": {
+    "speaker": "",
+    "text": "射击"
+  },
+  "key.1.leave": {
+    "speaker": "",
+    "text": "离开"
+  },
+  "1.cabinet": {
+    "speaker": "",
+    "text": "星环战机"
+  },
+  "1.cabinet_near": {
+    "speaker": "若麦",
+    "text": "咦，角落里居然还亮着台老街机？"
+  },
+  "1.cabinet_win": {
+    "speaker": "",
+    "text": "通关达成！"
+  },
+  "1.cabinet_retry": {
+    "speaker": "",
+    "text": "再来一局"
+  },
+  "1.score": {
+    "speaker": "",
+    "text": "得分"
+  },
+  "1.best": {
+    "speaker": "",
+    "text": "最高分"
+  },
+  "key.2.project": {
+    "speaker": "",
+    "text": "开投影灯"
+  },
+  "key.2.exit_box": {
+    "speaker": "",
+    "text": "推门出柜"
+  },
+  "3.lie1": {
+    "speaker": "播报系统",
+    "text": "警告：嫌疑人昨晚全程缺勤，连一页值班交接单都没有签过！"
+  },
+  "3.lie2": {
+    "speaker": "播报系统",
+    "text": "警告：嫌疑人半夜偷偷溜离吧台岗位，根本没在车厢守夜！"
+  },
+  "3.lie3": {
+    "speaker": "播报系统",
+    "text": "警告：列车制动阀无人检修，此人从未靠近过行李车厢！"
+  },
+  "3.slip1": {
+    "speaker": "",
+    "text": "海铃亲笔签收的深夜值班交接单"
+  },
+  "3.slip2": {
+    "speaker": "",
+    "text": "吧台角落凉透的半杯黑咖啡"
+  },
+  "3.slip3": {
+    "speaker": "",
+    "text": "卡在制动阀旁的贝斯拨片"
+  },
+  "3.contradiction": {
+    "speaker": "",
+    "text": "破绽！"
+  },
+  "3.objection": {
+    "speaker": "",
+    "text": "异议！"
+  },
+  "3.trial_start": {
+    "speaker": "",
+    "text": "开启指证"
+  },
+  "key.3.press": {
+    "speaker": "",
+    "text": "追问"
+  },
+  "key.3.present": {
+    "speaker": "",
+    "text": "出示证物"
+  },
+  "key.3.switch_clue": {
+    "speaker": "",
+    "text": "切换言弹"
+  },
+  "3.press_1": {
+    "speaker": "播报系统",
+    "text": "核查记录：昨晚二十三时至次日三时，纸质值班簿签字栏全员空白"
+  },
+  "3.press_2": {
+    "speaker": "播报系统",
+    "text": "执勤记录显示吧台一整夜空无一人，连杯热饮都没人碰过！"
+  },
+  "3.press_3": {
+    "speaker": "播报系统",
+    "text": "三号行李车厢制动阀完全没有人工维修痕迹，海铃绝不可能去过！"
+  },
+  "3.wrong_evidence": {
+    "speaker": "播报系统",
+    "text": "逻辑驳回：所出示证物与当前证言无有效冲突"
+  },
+  "key.3.take": {
+    "speaker": "",
+    "text": "取证"
+  },
+  "key.3.check": {
+    "speaker": "",
+    "text": "查看"
+  },
+  "key.3.prove": {
+    "speaker": "",
+    "text": "指证"
+  },
+  "key.3.cake": {
+    "speaker": "",
+    "text": "摇铃"
+  },
+  "3.proof_goal": {
+    "speaker": "",
+    "text": "在各节车厢找齐海铃昨晚值班的三件实证"
+  },
+  "3.prove_goal": {
+    "speaker": "",
+    "text": "回到餐车，替海铃当场指证播报系统的破绽"
+  },
+  "3.roof_goal": {
+    "speaker": "",
+    "text": "冲上车顶，迎击双盘重甲安保机"
+  },
+  "3.depart_goal": {
+    "speaker": "",
+    "text": "甩开追兵，离开夜车奔向下一站"
+  },
+  "4.cave": {
+    "speaker": "",
+    "text": "随彩蝶潜入蘑菇花洞，帮乐奈解开茶杯锁"
+  },
+  "4.into": {
+    "speaker": "",
+    "text": "进花洞"
+  },
+  "4.push": {
+    "speaker": "",
+    "text": "推晶块"
+  },
+  "4.lid": {
+    "speaker": "",
+    "text": "开茶杯"
+  },
+  "4.sugar": {
+    "speaker": "",
+    "text": "搭糖桥"
+  },
+  "4.back": {
+    "speaker": "",
+    "text": "回琴台"
+  },
+  "4.room": {
+    "speaker": "",
+    "text": "走进巨大音乐匣"
+  },
+  "4.piano": {
+    "speaker": "",
+    "text": "借黑白琴键跃上高处"
+  },
+  "4.river": {
+    "speaker": "",
+    "text": "乘纸船顺急流渡河"
+  },
+  "4.feast": {
+    "speaker": "",
+    "text": "沿甜点滑道冲向大宴会"
+  },
+  "key.5.repair": {
+    "speaker": "",
+    "text": "修八音盒"
+  },
+  "key.5.gear": {
+    "speaker": "",
+    "text": "取铜齿"
+  },
+  "key.5.music": {
+    "speaker": "",
+    "text": "听残曲"
+  },
+  "5.music_goal": {
+    "speaker": "",
+    "text": "避开提灯侍者，在东西二层回廊找齐两枚铜齿"
+  },
+  "5.music_return": {
+    "speaker": "",
+    "text": "回到玫瑰窗旁，帮素世修好旧八音盒"
+  },
+  "key.6.jam": {
+    "speaker": "",
+    "text": "合奏"
+  },
+  "key.6.beat": {
+    "speaker": "",
+    "text": "踩拍"
+  },
+  "key.6.retry": {
+    "speaker": "",
+    "text": "重来"
+  },
+  "key.6.exit": {
+    "speaker": "",
+    "text": "离开"
+  },
+  "6.jam_perfect": {
+    "speaker": "",
+    "text": "完美"
+  },
+  "6.jam_good": {
+    "speaker": "",
+    "text": "合拍"
+  },
+  "6.jam_miss": {
+    "speaker": "",
+    "text": "漏拍"
+  },
+  "6.jam_combo": {
+    "speaker": "",
+    "text": "连击"
+  },
+  "6.jam_complete": {
+    "speaker": "",
+    "text": "全谷星铃已唤醒！"
+  },
+  "6.jam_retry": {
+    "speaker": "",
+    "text": "再来一遍"
+  },
+  "6.signal1": {
+    "speaker": "祥子",
+    "text": "……初华，要是信号断了……别一个人硬撑着……"
+  },
+  "6.signal2": {
+    "speaker": "祥子",
+    "text": "……无论舞台塌成什么样，我都会把大家……把睦带回来……"
+  },
+  "6.signal3": {
+    "speaker": "祥子",
+    "text": "……谢谢你，初华。谢谢你一直都在我身边。"
+  },
+  "key.6.wall": {
+    "speaker": "",
+    "text": "蹬墙"
+  },
+  "key.6.tune": {
+    "speaker": "",
+    "text": "调频"
+  },
+  "key.6.confirm": {
+    "speaker": "",
+    "text": "锁定"
+  },
+  "key.6.leave": {
+    "speaker": "",
+    "text": "离开"
+  },
+  "6.west_goal": {
+    "speaker": "",
+    "text": "攀上西塔高处，替初华调清旧中继器的三段频标"
+  },
+  "6.turret_goal": {
+    "speaker": "",
+    "text": "借侧翼防空炮台清扫拦截机，压制母舰外甲"
+  },
+  "6.turret_done": {
+    "speaker": "",
+    "text": "外层护甲已击穿！"
+  },
+  "6.turret_retry": {
+    "speaker": "",
+    "text": "重装火力"
+  },
+  "key.6.enter": {
+    "speaker": "",
+    "text": "入座"
+  },
+  "key.6.fire": {
+    "speaker": "",
+    "text": "开火"
+  },
+  "6.flank_goal": {
+    "speaker": "",
+    "text": "借两侧高台蓄能，瓦解星舰防线"
+  },
+  "6.flank": {
+    "speaker": "",
+    "text": "高台蓄能"
+  },
+  "6.dive_hit": {
+    "speaker": "",
+    "text": "跃击"
+  },
+  "key.7.expose": {
+    "speaker": "",
+    "text": "控光显影"
+  },
+  "key.7.band": {
+    "speaker": "",
+    "text": "查看底片"
+  },
+  "7.band_goal": {
+    "speaker": "",
+    "text": "跨室拍下光影并贴墙，拼出通往暗房夹层的路"
+  },
+  "7.bath_goal": {
+    "speaker": "",
+    "text": "在红光安全灯下卡准曝光，洗出那张乐队合照"
+  },
+  "8.harbour": {
+    "speaker": "",
+    "text": "潜入微光海港寻宝"
+  },
+  "8.snow": {
+    "speaker": "",
+    "text": "沿雪坡滑降山脚"
+  },
+  "8.flight": {
+    "speaker": "",
+    "text": "借海风飞越断桥"
+  },
+  "album.anon_memento": {
+    "speaker": "",
+    "text": "片场元气抓拍"
+  },
+  "album.tea_04": {
+    "speaker": "",
+    "text": "蘑菇林的野猫茶会"
+  },
+  "album.taki_portrait": {
+    "speaker": "",
+    "text": "显影后的乐队合照"
+  },
+  "key.cinema.skip": "长按跳过",
+  "key.album.export": "冲印保存",
+  "album.exported": "已冲印保存到本地相册文件夹！",
+  "deck.section": "小节直跳",
+  "snap.react.anon": "爱音：哇等等等——拍之前喊一二三啦，我这角度可是绝美！",
+  "snap.react.taki": "立希：喂！！离这么近开什么快门啊，快删了！",
+  "snap.react.soyo": "素世：呵呵……拍得好看的话，记得发我一份哦。",
+  "snap.react.umiri": "海铃：……需要我再站正一点吗？",
+  "snap.react.sakiko": "祥子：真是的……现在是拍这种东西的时候吗。",
+  "snap.react.tomori": "灯：啊……拍到我了吗？……希望没有眨眼……",
+  "snap.react.uika": "初华：欸，突然抓拍吗？嘿嘿，那我也笑一个！",
+  "snap.react.raana": "乐奈：……有趣的女人。",
+  "snap.react.mutsumi": "睦：……拍好了吗？",
+  "key.3.badges": "查看工牌叠",
+  "3.umiri_badges_nyamu": "若麦：等等，你这挂绳上怎么串着厚厚一沓工牌啊……你到底打了多少份工啊？！",
+  "3.umiri_badges_reply": "海铃：您指今天，还是全部？",
+  "key.1.cucumber": "查看小纸袋",
+  "1.cucumber_note": "若麦：纸袋里塞着两根带露水的小黄瓜，便签写着“收工了。分大家吃。”……感觉会被退货。",
+  "2.chime_easter": "若麦：这地方谁在弹吉他？",
+  "key.8.greet": "打个招呼",
+  "8.greet.anon_taki": "爱音：喵梦喵梦，我这一路又是管灯又是撑门的，算不算头号大功臣呀！立希：……明明差点把灯架烧了。",
+  "8.greet.tomori_soyo": "灯：大家……全都好好地在这里呢。素世：嗯，早饭也给大家订好啦，拍完照就一起去吃吧。",
+  "8.greet.uika_sakiko": "祥子：昨晚……谢谢你们没放弃。初华：嘿嘿，小祥，天亮以后要多笑一笑才对嘛。",
+  "8.greet.umiri_raana": "海铃：全员到齐，今日份委托圆满结案。乐奈：……抹茶，好吃。",
+  "snap.react.nyamu": "若麦：哼哼，果然喵梦怎么拍都是封面级颜值！",
+  "album.export_failed": "冲印失败，请检查磁盘空间或文件夹写入权限。",
+  "album.folder": "导出相册",
+  "key.8.tripod": "回三脚架",
+  "opening_board_tease": {
+    "speaker": "若麦",
+    "text": "小睦，一只手一直举着反光板不累吗……另一只手伸出去干嘛呢？"
+  },
+  "opening_sun_aha": {
+    "speaker": "若麦",
+    "text": "哦——！原来是在托太阳啊！这构图绝了，别动别动！"
+  },
+  "sakiko_reply_nyamu_nocap": {
+    "speaker": "若麦",
+    "text": "刚还在这儿玩反光板呢，一眨眼人就不见了！"
+  },
+  "sakiko_cap_confirm_nocap": {
+    "speaker": "祥子",
+    "text": "……我去找找"
+  },
+  "anon_cold_joke_pout": {
+    "speaker": "爱音",
+    "text": "什么意思啦！"
+  },
+  "monitor_nyamu_reply": {
+    "speaker": "若麦",
+    "text": "小睦？！你……你怎么在监视器里面啊？！"
+  },
+  "monitor_nyamu_hand": {
+    "speaker": "若麦",
+    "text": "噫——！！这手怎么从屏幕里伸出来了？！"
+  },
+  "1.near_mixer": {
+    "speaker": "若麦",
+    "text": "哦，这就是爱音说的试光台了吧？"
+  },
+  "1.near_slider": {
+    "speaker": "若麦",
+    "text": "调音台边上还架着台小滑轨相机？……能推动吗"
+  },
+  "1.near_camera": {
+    "speaker": "若麦",
+    "text": "呀，相机摔在前面了，赶紧捡回来！"
+  },
+  "1.near_chalk": {
+    "speaker": "若麦",
+    "text": "咦，这儿怎么摆着根白粉笔？……板上还有道印子？"
+  },
+  "1.near_sail": {
+    "speaker": "若麦",
+    "text": "前面没路了……这些符号是什么意思？"
+  },
+  "1.near_bowls": {
+    "speaker": "若麦",
+    "text": "这几只装水的瓷碗……听起来还真能敲出音阶啊"
+  },
+  "1.teach_camera": "右键 举起相机取景 · 左键 拍照",
+  "1.teach_pickup_cam": "走近掉落的相机，按 左键 / E 拾起",
+  "1.teach_chalk": "左键按住拖拽 或 单击两点画线，落笔后自动放行",
+  "1.arcade_mode_timed": "30秒计时赛",
+  "1.arcade_mode_endless": "无尽模式",
+  "key.1.bowl": "敲瓷碗",
+  "key.1.chalk_point": "点选画线",
+  "1.anon_photo_saved": "已收录进相册「片场元气抓拍」，并贴回化妆镜角",
+  "award.ACH_GAG_01.hint": "在第一章踩下干冰踏板或推跑海豚道具车，并在第三章拽断装饰用的紧急制动阀",
+  "1.script_1": "一辈子一起组乐队",
+  "1.script_2": "为什么要演奏春日影",
+  "1.script_3": "满脑子都只想着自己",
+  "1.script_4": "伦敦时尚特辑",
+  "key.1.mode": "切换模式",
+  "1.anon_wind": {
+    "speaker": "爱音",
+    "text": "等等，这鼓风机怎么突然乱吹把台本吹飞啦？！"
+  },
+  "2.mutsumi_echo": {
+    "speaker": "若麦",
+    "text": "小睦！欸，这是……幻影吗？"
+  },
+  "2.lens_road": {
+    "speaker": "若麦",
+    "text": "等等……举起相机怎么凭空多出一条路啊？我在2077年了吗？！"
+  },
+  "1.teach_tab": "按 Tab 可随时查看当前目标",
+  "1.arcade_confirm": "确认开始",
+  "menu.checkpoint": "回到上一个存档点",
+  "menu.previous": "回退上一节点",
+  "key.1.enter_next": "进入下一章",
+  "award.ACH_GAG_03.title": "打飞机之王",
+  "award.ACH_GAG_03.hint": "在第一章的街机小游戏中荣登榜首",
+  "award.ACH_GAG_03.after": "你喵姐手法牛逼不"
+}

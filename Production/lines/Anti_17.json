@@ -1,0 +1,101 @@
+{
+  "1.anon_quest": {
+    "speaker": "爱音",
+    "text": "反正一时半会儿也出不去，事已至此干脆趁这气派灯光拍几张发动态算了！可我之前怎么试拍出来都黑成剪影……先帮我调一下外头那个试光台嘛！"
+  },
+  "1.anon_step2": {
+    "speaker": "爱音",
+    "text": "灯光绝了！接下来推滑轨相机过来，数三二一——"
+  },
+  "1.anon_wind": {
+    "speaker": "爱音",
+    "text": "等等，这鼓风机怎么突然乱吹把台本吹飞啦？！"
+  },
+  "1.near_bowls": {
+    "speaker": "若麦",
+    "text": "这几只装水的瓷碗……听起来还真能敲出音阶啊"
+  },
+  "1.near_sail": {
+    "speaker": "若麦",
+    "text": "前面没路了……这些符号是什么意思？"
+  },
+  "1.teach_tab": "按 Tab 可随时查看当前目标",
+  "1.teach_camera": "右键 举起相机取景 · 左键 拍照",
+  "sakiko_cap_confirm": {
+    "speaker": "祥子",
+    "text": "……是她的。我去找找"
+  },
+  "sakiko_cap_confirm_nocap": {
+    "speaker": "祥子",
+    "text": "……我去找找"
+  },
+  "menu.checkpoint": "重开本节存档点",
+  "menu.previous": "退回上一节",
+  "1.arcade_confirm": "确认开始",
+  "2.mutsumi_echo": {
+    "speaker": "若麦",
+    "text": "小睦！欸，这是……幻影吗？"
+  },
+  "2.lens_road": {
+    "speaker": "若麦",
+    "text": "等等……举起相机怎么凭空多出一条路啊？我在2077年了吗？！"
+  },
+  "key.1.enter_next": "进入下一章",
+  "award.ACH_GAG_03.title": "打飞机之王",
+  "award.ACH_GAG_03.hint": "在第一章的街机小游戏中荣登榜首",
+  "award.ACH_GAG_03.after": "你喵姐手法牛逼不",
+  "award.ACH_GAG_05.title": "我们要复出啊",
+  "award.ACH_GAG_05.hint": "在游戏里遇见所有CRYCHIC的五人",
+  "award.ACH_GAG_05.after": "研发了一个胜兵必骄、骄兵必败、败兵必哀、哀兵必胜的世界观",
+  "menu.slots": "存档栏位",
+  "slot.new": "开始新游戏",
+  "slot.load": "载入存档",
+  "slot.save": "写入此栏",
+  "slot.delete": "删除存档",
+  "slot.empty": "空栏位",
+  "slot.current": "当前存档",
+  "slot.confirm_new": "覆盖此栏并开始新游戏？原进度与本栏相册会一并替换",
+  "slot.confirm_save": "用当前进度和本档相册覆盖这一栏存档？",
+  "slot.confirm_delete": "确定删除此栏的进度与相册照片？",
+  "slot.confirm_load": "载入该栏进度并离开当前场景？",
+  "slot.policy": "每栏独立保存进度与相册，已解锁成就跨周目保留",
+  "slot.error": "存档读写失败，请检查磁盘空间与权限",
+  "slot.resume": "暂无地图缩略图",
+  "slot.saved": "已保存到当前栏位",
+  "4.dance": "跟着鼓点一起旋转蹦迪！",
+  "key.4.dance": "踩点",
+  "key.4.encore": "再跳一遍",
+  "key.4.curtain": "上场",
+  "slot.scene.1.1": "港边化妆间",
+  "slot.scene.1.2": "三号摄影棚",
+  "slot.scene.1.3": "假海特摄池",
+  "slot.scene.1.4": "白帆与高空钢架",
+  "slot.scene.2.1": "樱花空中走廊",
+  "slot.scene.2.2": "月之森音乐角",
+  "slot.scene.2.3": "停电黑夜长廊",
+  "slot.scene.2.4": "广播室与讲台逃生",
+  "slot.scene.3.1": "星空夜车餐车",
+  "slot.scene.3.2": "豪华包厢与吧台",
+  "slot.scene.3.3": "先头车厢驾驶室",
+  "slot.scene.3.4": "午夜特快车顶",
+  "slot.scene.4.1": "巨型发条音乐匣",
+  "slot.scene.4.2": "黑白琴键高台",
+  "slot.scene.4.3": "蘑菇花洞与茶壶溪",
+  "slot.scene.4.4": "甜点滑梯冲刺",
+  "slot.scene.5.1": "哥特宅邸门厅",
+  "slot.scene.5.2": "冰封甜品长廊",
+  "slot.scene.5.3": "玫瑰窗与舞会主厅",
+  "slot.scene.5.4": "追光舞台与暗门",
+  "slot.scene.6.1": "星门停靠港",
+  "slot.scene.6.2": "东西星塔与月背",
+  "slot.scene.6.3": "防空炮台与接驳桥",
+  "slot.scene.6.4": "母舰能源核心",
+  "slot.scene.7.1": "猩红暗房外间",
+  "slot.scene.7.2": "光影贴墙夹层",
+  "slot.scene.7.3": "红灯显影池",
+  "slot.scene.7.4": "放大室与旧照重逢",
+  "slot.scene.8.1": "金色麦浪公路",
+  "slot.scene.8.2": "伙伴接力与雪坡",
+  "slot.scene.8.3": "微光海港与潜艇",
+  "slot.scene.8.4": "晨光海堤大重逢"
+}

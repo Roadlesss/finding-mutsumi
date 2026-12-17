@@ -1,0 +1,1497 @@
+{
+  "schema_version": 1,
+  "revision": "07",
+  "sources": {
+    "docs/分场与分支.md": {
+      "sha256": "491bffb75cdc3ba01e64ff5cfa123e6460dba846545ac3647dce3666a127878d",
+      "lines": 362
+    },
+    "docs/十人行动与关系.md": {
+      "sha256": "80e49b45fb45c28923f9789c96fbda4e236f868dec5e3b7d9abb1f447a625325",
+      "lines": 152
+    },
+    "docs/制作计划.md": {
+      "sha256": "731b56c8bbd33bbe3b497461049817b0e740f7855bdbd0eed0cd2823643e237e",
+      "lines": 45
+    },
+    "docs/制作_美术与交互.md": {
+      "sha256": "691cc9662f4a7eefa8bfe566c39b9b8adfc16b6049b1760752a44d2245d8399f",
+      "lines": 19
+    }
+  },
+  "match_policy": {
+    "source": "docs/分场与分支.md",
+    "mode": "first_name_or_alias_per_scene",
+    "lighting_terms_filtered": true,
+    "appearance_confirmed": false
+  },
+  "requirements": {
+    "costume": {
+      "source": "docs/制作计划.md",
+      "line": 19,
+      "text": "M4（全面美术与表现精修期）分前后两段推进：前半段集中完成全部场景、光照、可互动道具、特效、界面以及含乐奈八章动机在内的正式音频制作与许可落地，确保无人物状态下的片场质感已达成品水准；后半段再统一投入十位角色的高精度建模、贴图、动作与细腻表情制作，并结合海上老影城片场语境设计有区分度的原创服装（绝不照搬原版造型），绝不提前端出低质量人物半成品。人物全数并入后，必须在进入M5封版验收前完成一轮全章玩法、表演站位、镜头穿帮与性能的完整回归测试。"
+    },
+    "visual_style": {
+      "source": "docs/制作_美术与交互.md",
+      "line": 3,
+      "text": "整体美术严格遵循《Neon White》式模块化三维几何、清晰明快的阴影色块、高可读平面纹理与利落空间轮廓，避免脏乱写实贴图干扰跑酷与解谜判断。十名角色均采用真实二次元卡通三维建模，配备丰富的面部表情混合变形（惊讶、嘴硬挑眉、发抖紧张、微笑破冰等）与流畅肢体动画。除极少数关键回忆或特殊定格CG（若未来获批使用）外，凡能以三维实机建模与渲染完成的场景、道具与演出一律采用实机制作，不依赖AI生图或AI视频敷衍；关键转折点可适度结合漫画分镜与动态立绘增强喜剧或悬疑冲击力。"
+    }
+  },
+  "chapters": [
+    {
+      "id": "01",
+      "title": "黄瓜",
+      "source": "docs/分场与分支.md",
+      "line": 1,
+      "end_line": 39,
+      "scene_ids": [
+        "01-1",
+        "01-2",
+        "01-3",
+        "01-4"
+      ]
+    },
+    {
+      "id": "02",
+      "title": "爬山虎",
+      "source": "docs/分场与分支.md",
+      "line": 41,
+      "end_line": 79,
+      "scene_ids": [
+        "02-1",
+        "02-2",
+        "02-3",
+        "02-4"
+      ]
+    },
+    {
+      "id": "03",
+      "title": "车前草",
+      "source": "docs/分场与分支.md",
+      "line": 81,
+      "end_line": 131,
+      "scene_ids": [
+        "03-1",
+        "03-2",
+        "03-3",
+        "03-4"
+      ]
+    },
+    {
+      "id": "04",
+      "title": "苔藓",
+      "source": "docs/分场与分支.md",
+      "line": 133,
+      "end_line": 190,
+      "scene_ids": [
+        "04-1",
+        "04-2",
+        "04-3",
+        "04-4"
+      ]
+    },
+    {
+      "id": "05",
+      "title": "迷迭香",
+      "source": "docs/分场与分支.md",
+      "line": 192,
+      "end_line": 232,
+      "scene_ids": [
+        "05-1",
+        "05-2",
+        "05-3",
+        "05-4"
+      ]
+    },
+    {
+      "id": "06",
+      "title": "蒲公英",
+      "source": "docs/分场与分支.md",
+      "line": 234,
+      "end_line": 276,
+      "scene_ids": [
+        "06-1",
+        "06-2",
+        "06-3",
+        "06-4"
+      ]
+    },
+    {
+      "id": "07",
+      "title": "茄子",
+      "source": "docs/分场与分支.md",
+      "line": 278,
+      "end_line": 318,
+      "scene_ids": [
+        "07-1",
+        "07-2",
+        "07-3",
+        "07-4"
+      ]
+    },
+    {
+      "id": "08",
+      "title": "小麦",
+      "source": "docs/分场与分支.md",
+      "line": 320,
+      "end_line": 362,
+      "scene_ids": [
+        "08-1",
+        "08-2",
+        "08-3",
+        "08-4"
+      ]
+    }
+  ],
+  "scenes": [
+    {
+      "id": "01-1",
+      "chapter_id": "01",
+      "chapter_title": "黄瓜",
+      "title": "化妆间的桃红色镜头盖",
+      "source": "docs/分场与分支.md",
+      "line": 7,
+      "end_line": 15,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "01-2",
+      "chapter_id": "01",
+      "chapter_title": "黄瓜",
+      "title": "雪花屏与镜头内的红线",
+      "source": "docs/分场与分支.md",
+      "line": 17,
+      "end_line": 23,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "01-3",
+      "chapter_id": "01",
+      "chapter_title": "黄瓜",
+      "title": "预设构图面与双解断桥",
+      "source": "docs/分场与分支.md",
+      "line": 25,
+      "end_line": 33,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "01-4",
+      "chapter_id": "01",
+      "chapter_title": "黄瓜",
+      "title": "消失的棚门与无剪辑转场",
+      "source": "docs/分场与分支.md",
+      "line": 35,
+      "end_line": 39,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "02-1",
+      "chapter_id": "02",
+      "chapter_title": "爬山虎",
+      "title": "翻折走廊与折纸陷阱",
+      "source": "docs/分场与分支.md",
+      "line": 47,
+      "end_line": 51,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "02-2",
+      "chapter_id": "02",
+      "chapter_title": "爬山虎",
+      "title": "巡查剪影与窗台分镜纸",
+      "source": "docs/分场与分支.md",
+      "line": 53,
+      "end_line": 59,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "02-3",
+      "chapter_id": "02",
+      "chapter_title": "爬山虎",
+      "title": "讲台下的铁盒与无言默契",
+      "source": "docs/分场与分支.md",
+      "line": 61,
+      "end_line": 67,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "02-4",
+      "chapter_id": "02",
+      "chapter_title": "爬山虎",
+      "title": "走调广播与拉绳翻盘",
+      "source": "docs/分场与分支.md",
+      "line": 69,
+      "end_line": 79,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "03-1",
+      "chapter_id": "03",
+      "chapter_title": "车前草",
+      "title": "静止车厢与移动城市的初次反转",
+      "source": "docs/分场与分支.md",
+      "line": 87,
+      "end_line": 93,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "03-2",
+      "chapter_id": "03",
+      "chapter_title": "车前草",
+      "title": "道具柜三阶成长与两难构筑分化",
+      "source": "docs/分场与分支.md",
+      "line": 95,
+      "end_line": 109,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "03-3",
+      "chapter_id": "03",
+      "chapter_title": "车前草",
+      "title": "末节塑料暴龙机与满站姿反制",
+      "source": "docs/分场与分支.md",
+      "line": 111,
+      "end_line": 115,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "03-4",
+      "chapter_id": "03",
+      "chapter_title": "车前草",
+      "title": "三十秒撞车倒计时、移动城市跳车与立希绝境救援",
+      "source": "docs/分场与分支.md",
+      "line": 117,
+      "end_line": 131,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "04-1",
+      "chapter_id": "04",
+      "chapter_title": "苔藓",
+      "title": "密封微缩箱的真实几何与硬约束",
+      "source": "docs/分场与分支.md",
+      "line": 139,
+      "end_line": 149,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "04-2",
+      "chapter_id": "04",
+      "chapter_title": "苔藓",
+      "title": "典型错解反例与两条完整守恒解法",
+      "source": "docs/分场与分支.md",
+      "line": 151,
+      "end_line": 172,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "04-3",
+      "chapter_id": "04",
+      "chapter_title": "苔藓",
+      "title": "封舱启盖与掌心重逢",
+      "source": "docs/分场与分支.md",
+      "line": 174,
+      "end_line": 180,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "04-4",
+      "chapter_id": "04",
+      "chapter_title": "苔藓",
+      "title": "玩偶睦的首次自主破关与跨章衔接",
+      "source": "docs/分场与分支.md",
+      "line": 182,
+      "end_line": 190,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "05-1",
+      "chapter_id": "05",
+      "chapter_title": "迷迭香",
+      "title": "聚光灯下的第一课与素世的反扣门锁",
+      "source": "docs/分场与分支.md",
+      "line": 196,
+      "end_line": 204,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "05-2",
+      "chapter_id": "05",
+      "chapter_title": "迷迭香",
+      "title": "三条身份路线与初华的桌下递牌",
+      "source": "docs/分场与分支.md",
+      "line": 206,
+      "end_line": 214,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "05-3",
+      "chapter_id": "05",
+      "chapter_title": "迷迭香",
+      "title": "后厨发卡发现与玩偶睦的检修洞行动",
+      "source": "docs/分场与分支.md",
+      "line": 216,
+      "end_line": 224,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "05-4",
+      "chapter_id": "05",
+      "chapter_title": "迷迭香",
+      "title": "物理遮光撤离、乐奈藏点与跨章衔接",
+      "source": "docs/分场与分支.md",
+      "line": 226,
+      "end_line": 232,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "06-1",
+      "chapter_id": "06",
+      "chapter_title": "蒲公英",
+      "title": "星空幕布夹层：有回环的2D横版动作（10分钟以上）",
+      "source": "docs/分场与分支.md",
+      "line": 240,
+      "end_line": 246,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "06-2",
+      "chapter_id": "06",
+      "chapter_title": "蒲公英",
+      "title": "低重力舞台与月背俯瞰影城全貌",
+      "source": "docs/分场与分支.md",
+      "line": 248,
+      "end_line": 254,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "06-3",
+      "chapter_id": "06",
+      "chapter_title": "蒲公英",
+      "title": "风暴舞台机：3D魂系读招翻滚格斗Boss战",
+      "source": "docs/分场与分支.md",
+      "line": 256,
+      "end_line": 268,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "06-4",
+      "chapter_id": "06",
+      "chapter_title": "蒲公英",
+      "title": "掌心破冰与立希冲顶接应",
+      "source": "docs/分场与分支.md",
+      "line": 270,
+      "end_line": 276,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "07-1",
+      "chapter_id": "07",
+      "chapter_title": "茄子",
+      "title": "红灯潜行与白光心理预期的建立",
+      "source": "docs/分场与分支.md",
+      "line": 284,
+      "end_line": 288,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "07-2",
+      "chapter_id": "07",
+      "chapter_title": "茄子",
+      "title": "压迫升级与底片传递槽的破局线索",
+      "source": "docs/分场与分支.md",
+      "line": 290,
+      "end_line": 294,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "07-3",
+      "chapter_id": "07",
+      "chapter_title": "茄子",
+      "title": "喊“茄子”反杀与睦跳出胸袋的实操反救",
+      "source": "docs/分场与分支.md",
+      "line": 296,
+      "end_line": 306,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "07-4",
+      "chapter_id": "07",
+      "chapter_title": "茄子",
+      "title": "显影池边的无声真相与关系点透",
+      "source": "docs/分场与分支.md",
+      "line": 308,
+      "end_line": 318,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "08-1",
+      "chapter_id": "08",
+      "chapter_title": "小麦",
+      "title": "三轨时间线规则与前置视野预判",
+      "source": "docs/分场与分支.md",
+      "line": 326,
+      "end_line": 338,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "08-2",
+      "chapter_id": "08",
+      "chapter_title": "小麦",
+      "title": "前期能力组合与七位伙伴的实机接力",
+      "source": "docs/分场与分支.md",
+      "line": 340,
+      "end_line": 347,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "08-3",
+      "chapter_id": "08",
+      "chapter_title": "小麦",
+      "title": "冲破监视器另一面与清晨海堤",
+      "source": "docs/分场与分支.md",
+      "line": 349,
+      "end_line": 353,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    },
+    {
+      "id": "08-4",
+      "chapter_id": "08",
+      "chapter_title": "小麦",
+      "title": "海堤最终抉择与私人片尾相册",
+      "source": "docs/分场与分支.md",
+      "line": 355,
+      "end_line": 362,
+      "status": {
+        "art": "待制作",
+        "performance": "待制作"
+      }
+    }
+  ],
+  "characters": [
+    {
+      "name": "祐天寺若麦",
+      "alias": "若麦",
+      "source": "docs/十人行动与关系.md",
+      "line": 1,
+      "end_line": 13,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 9,
+        "text": "只有她会做的一件事：进黑棚前先抬手确认刘海没乱，被吓退半步也要嘴硬补一句别拍到刚才那帧，却在四号棚玻璃箱外屏住呼吸耐心指挥小人把睦一点点运出来。"
+      },
+      "scene_ids": [
+        "01-1",
+        "01-2",
+        "01-3",
+        "01-4",
+        "02-3",
+        "02-4",
+        "03-2",
+        "03-4",
+        "04-1",
+        "04-3",
+        "04-4",
+        "05-1",
+        "05-2",
+        "05-3",
+        "05-4",
+        "06-1",
+        "06-2",
+        "06-3",
+        "06-4",
+        "07-1",
+        "07-3",
+        "07-4",
+        "08-1",
+        "08-3",
+        "08-4"
+      ],
+      "matches": [
+        {
+          "scene_id": "01-1",
+          "line": 9,
+          "column": 52,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "01-2",
+          "line": 19,
+          "column": 68,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "01-3",
+          "line": 29,
+          "column": 103,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "01-4",
+          "line": 37,
+          "column": 16,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "02-3",
+          "line": 65,
+          "column": 36,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "02-4",
+          "line": 77,
+          "column": 56,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "03-2",
+          "line": 105,
+          "column": 49,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "03-4",
+          "line": 123,
+          "column": 27,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "04-1",
+          "line": 141,
+          "column": 161,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "04-3",
+          "line": 176,
+          "column": 64,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "04-4",
+          "line": 184,
+          "column": 38,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "05-1",
+          "line": 200,
+          "column": 30,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "05-2",
+          "line": 208,
+          "column": 110,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "05-3",
+          "line": 218,
+          "column": 1,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "05-4",
+          "line": 228,
+          "column": 79,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "06-1",
+          "line": 242,
+          "column": 43,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "06-2",
+          "line": 252,
+          "column": 135,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "06-3",
+          "line": 268,
+          "column": 22,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 272,
+          "column": 46,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "07-1",
+          "line": 288,
+          "column": 124,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "07-3",
+          "line": 300,
+          "column": 32,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "07-4",
+          "line": 310,
+          "column": 29,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "08-1",
+          "line": 328,
+          "column": 88,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "08-3",
+          "line": 351,
+          "column": 217,
+          "term": "若麦"
+        },
+        {
+          "scene_id": "08-4",
+          "line": 357,
+          "column": 1,
+          "term": "若麦"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "若叶睦",
+      "alias": "睦",
+      "source": "docs/十人行动与关系.md",
+      "line": 15,
+      "end_line": 27,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 23,
+        "text": "只有她会做的一件事：被困密封玻璃箱时没哭闹，默默推倒迷你木牌替若麦示位；只有二十厘米高时仍主动踩着碎木屑走去轻轻贴了一下祥子发抖的手背。"
+      },
+      "scene_ids": [
+        "01-1",
+        "01-2",
+        "01-3",
+        "02-4",
+        "03-4",
+        "04-1",
+        "04-2",
+        "04-3",
+        "04-4",
+        "05-1",
+        "05-2",
+        "05-3",
+        "06-1",
+        "06-2",
+        "06-4",
+        "07-3",
+        "07-4",
+        "08-1",
+        "08-3",
+        "08-4"
+      ],
+      "matches": [
+        {
+          "scene_id": "01-1",
+          "line": 11,
+          "column": 9,
+          "term": "若叶睦"
+        },
+        {
+          "scene_id": "01-2",
+          "line": 21,
+          "column": 10,
+          "term": "睦"
+        },
+        {
+          "scene_id": "01-3",
+          "line": 31,
+          "column": 99,
+          "term": "睦"
+        },
+        {
+          "scene_id": "02-4",
+          "line": 77,
+          "column": 65,
+          "term": "睦"
+        },
+        {
+          "scene_id": "03-4",
+          "line": 129,
+          "column": 55,
+          "term": "睦"
+        },
+        {
+          "scene_id": "04-1",
+          "line": 143,
+          "column": 32,
+          "term": "睦"
+        },
+        {
+          "scene_id": "04-2",
+          "line": 156,
+          "column": 57,
+          "term": "睦"
+        },
+        {
+          "scene_id": "04-3",
+          "line": 178,
+          "column": 9,
+          "term": "睦"
+        },
+        {
+          "scene_id": "04-4",
+          "line": 182,
+          "column": 12,
+          "term": "睦"
+        },
+        {
+          "scene_id": "05-1",
+          "line": 198,
+          "column": 158,
+          "term": "睦"
+        },
+        {
+          "scene_id": "05-2",
+          "line": 212,
+          "column": 13,
+          "term": "睦"
+        },
+        {
+          "scene_id": "05-3",
+          "line": 216,
+          "column": 19,
+          "term": "睦"
+        },
+        {
+          "scene_id": "06-1",
+          "line": 244,
+          "column": 145,
+          "term": "睦"
+        },
+        {
+          "scene_id": "06-2",
+          "line": 252,
+          "column": 130,
+          "term": "睦"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 272,
+          "column": 62,
+          "term": "睦"
+        },
+        {
+          "scene_id": "07-3",
+          "line": 296,
+          "column": 18,
+          "term": "睦"
+        },
+        {
+          "scene_id": "07-4",
+          "line": 310,
+          "column": 36,
+          "term": "睦"
+        },
+        {
+          "scene_id": "08-1",
+          "line": 338,
+          "column": 9,
+          "term": "睦"
+        },
+        {
+          "scene_id": "08-3",
+          "line": 351,
+          "column": 224,
+          "term": "睦"
+        },
+        {
+          "scene_id": "08-4",
+          "line": 357,
+          "column": 9,
+          "term": "睦"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "千早爱音",
+      "alias": "爱音",
+      "source": "docs/十人行动与关系.md",
+      "line": 29,
+      "end_line": 41,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 37,
+        "text": "只有她会做的一件事：第二章急着切顶灯先误开了电风扇和走调广播，第五章切主宾灯手一滑把严肃晚宴打成七彩迪斯科光球，吓得连喊完蛋却歪打正着帮了大忙。"
+      },
+      "scene_ids": [
+        "01-4",
+        "02-1",
+        "02-4",
+        "05-2",
+        "06-4",
+        "07-1",
+        "07-3",
+        "08-2",
+        "08-3"
+      ],
+      "matches": [
+        {
+          "scene_id": "01-4",
+          "line": 37,
+          "column": 49,
+          "term": "千早爱音"
+        },
+        {
+          "scene_id": "02-1",
+          "line": 49,
+          "column": 16,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "02-4",
+          "line": 73,
+          "column": 50,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "05-2",
+          "line": 208,
+          "column": 204,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 274,
+          "column": 93,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "07-1",
+          "line": 286,
+          "column": 44,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "07-3",
+          "line": 298,
+          "column": 54,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 347,
+          "column": 18,
+          "term": "爱音"
+        },
+        {
+          "scene_id": "08-3",
+          "line": 351,
+          "column": 3,
+          "term": "爱音"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "丰川祥子",
+      "alias": "祥子",
+      "source": "docs/十人行动与关系.md",
+      "line": 43,
+      "end_line": 55,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 51,
+        "text": "只有她会做的一件事：双脚刚落地还在腿软，手里仍死死护着缺了最后一页的总分镜本，低头托住巴掌大的睦才终于吐出一句轻声致歉。"
+      },
+      "scene_ids": [
+        "01-1",
+        "02-2",
+        "04-1",
+        "05-3",
+        "06-3",
+        "06-4",
+        "07-1",
+        "07-3",
+        "08-2"
+      ],
+      "matches": [
+        {
+          "scene_id": "01-1",
+          "line": 11,
+          "column": 1,
+          "term": "丰川祥子"
+        },
+        {
+          "scene_id": "02-2",
+          "line": 55,
+          "column": 57,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "04-1",
+          "line": 141,
+          "column": 187,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "05-3",
+          "line": 220,
+          "column": 47,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "06-3",
+          "line": 258,
+          "column": 37,
+          "term": "丰川祥子"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 272,
+          "column": 20,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "07-1",
+          "line": 286,
+          "column": 77,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "07-3",
+          "line": 298,
+          "column": 37,
+          "term": "祥子"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 347,
+          "column": 5,
+          "term": "祥子"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "高松灯",
+      "alias": "灯",
+      "source": "docs/十人行动与关系.md",
+      "line": 57,
+      "end_line": 69,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 65,
+        "text": "只有她会做的一件事：蹲在讲台阴影里默默把沾灰的底片一张张压平收进铁盒，见若麦冲进来先推铁盒再轻拉袖口望向屋顶放映口，一言不发却交代得清清楚楚。"
+      },
+      "scene_ids": [
+        "02-3",
+        "02-4",
+        "06-4",
+        "07-1",
+        "07-2",
+        "08-2",
+        "08-3"
+      ],
+      "matches": [
+        {
+          "scene_id": "02-3",
+          "line": 63,
+          "column": 32,
+          "term": "高松灯"
+        },
+        {
+          "scene_id": "02-4",
+          "line": 77,
+          "column": 18,
+          "term": "灯"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 274,
+          "column": 104,
+          "term": "灯"
+        },
+        {
+          "scene_id": "07-1",
+          "line": 286,
+          "column": 53,
+          "term": "高松灯"
+        },
+        {
+          "scene_id": "07-2",
+          "line": 294,
+          "column": 17,
+          "term": "高松灯"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 347,
+          "column": 16,
+          "term": "灯"
+        },
+        {
+          "scene_id": "08-3",
+          "line": 351,
+          "column": 6,
+          "term": "灯"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "八幡海铃",
+      "alias": "海铃",
+      "source": "docs/十人行动与关系.md",
+      "line": 71,
+      "end_line": 83,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 79,
+        "text": "只有她会做的一件事：看穿车厢焊死在液压台上纹丝不动后，淡定把一叠道具卡踢到脚边并顺手抛来备用保险丝，见人拽断塑料制动阀时面无表情报一句道具赔偿表又加一行。"
+      },
+      "scene_ids": [
+        "03-1",
+        "03-2",
+        "03-4",
+        "05-2",
+        "06-4",
+        "08-1",
+        "08-2"
+      ],
+      "matches": [
+        {
+          "scene_id": "03-1",
+          "line": 89,
+          "column": 65,
+          "term": "八幡海铃"
+        },
+        {
+          "scene_id": "03-2",
+          "line": 97,
+          "column": 9,
+          "term": "海铃"
+        },
+        {
+          "scene_id": "03-4",
+          "line": 123,
+          "column": 1,
+          "term": "海铃"
+        },
+        {
+          "scene_id": "05-2",
+          "line": 208,
+          "column": 15,
+          "term": "海铃"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 274,
+          "column": 31,
+          "term": "海铃"
+        },
+        {
+          "scene_id": "08-1",
+          "line": 336,
+          "column": 159,
+          "term": "海铃"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 344,
+          "column": 5,
+          "term": "海铃"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "椎名立希",
+      "alias": "立希",
+      "source": "docs/十人行动与关系.md",
+      "line": 85,
+      "end_line": 97,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 93,
+        "text": "只有她会做的一件事：在失控狂转的霓虹传送带上顶着火花斜切护栏把若麦硬拽上后座，落地咳了两声看都不看渗血的肩膀先瞪着若麦放狠话。"
+      },
+      "scene_ids": [
+        "03-4",
+        "06-4",
+        "08-2"
+      ],
+      "matches": [
+        {
+          "scene_id": "03-4",
+          "line": 117,
+          "column": 26,
+          "term": "立希"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 270,
+          "column": 15,
+          "term": "立希"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 347,
+          "column": 11,
+          "term": "立希"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "长崎素世",
+      "alias": "素世",
+      "source": "docs/十人行动与关系.md",
+      "line": 99,
+      "end_line": 111,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 107,
+        "text": "只有她会做的一件事：笑着劝人留下来等天亮，弯腰抚平桌布褶皱时发抖的指尖却悄悄扣上了门闩；想通之后又笨拙却拼命地推起厚重屏风、拉住遮光绒帘，用最朴素的物理办法替同伴挡光。"
+      },
+      "scene_ids": [
+        "05-1",
+        "05-2",
+        "05-3",
+        "05-4",
+        "08-2"
+      ],
+      "matches": [
+        {
+          "scene_id": "05-1",
+          "line": 196,
+          "column": 19,
+          "term": "素世"
+        },
+        {
+          "scene_id": "05-2",
+          "line": 212,
+          "column": 78,
+          "term": "素世"
+        },
+        {
+          "scene_id": "05-3",
+          "line": 218,
+          "column": 9,
+          "term": "素世"
+        },
+        {
+          "scene_id": "05-4",
+          "line": 228,
+          "column": 7,
+          "term": "素世"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 345,
+          "column": 5,
+          "term": "素世"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "三角初华",
+      "alias": "初华",
+      "source": "docs/十人行动与关系.md",
+      "line": 113,
+      "end_line": 125,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 121,
+        "text": "只有她会做的一件事：顶着刺眼主光灯连睫毛都不乱颤，桌布底下却精准递出主宾名牌；冲进云端歌剧棚后第一时间爬上晃动的侧面灯架，用自己最熟悉的舞台走位替若麦引开追光并压住配重绳。"
+      },
+      "scene_ids": [
+        "05-2",
+        "05-3",
+        "05-4",
+        "06-3",
+        "06-4",
+        "07-3",
+        "08-2"
+      ],
+      "matches": [
+        {
+          "scene_id": "05-2",
+          "line": 206,
+          "column": 17,
+          "term": "初华"
+        },
+        {
+          "scene_id": "05-3",
+          "line": 218,
+          "column": 43,
+          "term": "初华"
+        },
+        {
+          "scene_id": "05-4",
+          "line": 228,
+          "column": 1,
+          "term": "初华"
+        },
+        {
+          "scene_id": "06-3",
+          "line": 258,
+          "column": 126,
+          "term": "初华"
+        },
+        {
+          "scene_id": "06-4",
+          "line": 272,
+          "column": 127,
+          "term": "初华"
+        },
+        {
+          "scene_id": "07-3",
+          "line": 302,
+          "column": 40,
+          "term": "初华"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 346,
+          "column": 5,
+          "term": "初华"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    },
+    {
+      "name": "要乐奈",
+      "alias": "乐奈",
+      "source": "docs/十人行动与关系.md",
+      "line": 127,
+      "end_line": 139,
+      "signature": {
+        "source": "docs/十人行动与关系.md",
+        "line": 135,
+        "text": "只有她会做的一件事：在失控的旧校舍阳台拿断粉笔拨弄松弛铁丝网，在月背脚手架把三根粗细不一的剧场威亚当成超大号吉他弦弹泛音。"
+      },
+      "scene_ids": [
+        "01-1",
+        "02-4",
+        "03-2",
+        "04-4",
+        "05-4",
+        "06-2",
+        "07-4",
+        "08-1",
+        "08-2",
+        "08-3",
+        "08-4"
+      ],
+      "matches": [
+        {
+          "scene_id": "01-1",
+          "line": 15,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "02-4",
+          "line": 71,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "03-2",
+          "line": 109,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "04-4",
+          "line": 188,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "05-4",
+          "line": 226,
+          "column": 17,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "06-2",
+          "line": 254,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "07-4",
+          "line": 316,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "08-1",
+          "line": 328,
+          "column": 7,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "08-2",
+          "line": 342,
+          "column": 23,
+          "term": "乐奈"
+        },
+        {
+          "scene_id": "08-3",
+          "line": 353,
+          "column": 88,
+          "term": "要乐奈"
+        },
+        {
+          "scene_id": "08-4",
+          "line": 362,
+          "column": 3,
+          "term": "乐奈"
+        }
+      ],
+      "status": {
+        "art": "待制作",
+        "performance": "待制作",
+        "costume": "待制作"
+      }
+    }
+  ]
+}

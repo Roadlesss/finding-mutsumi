@@ -1,0 +1,246 @@
+{
+  "3.weak": {
+    "speaker": "",
+    "text": "同徽记击中弱点，当轮免吃追加伤害。"
+  },
+  "3.pass": {
+    "speaker": "",
+    "text": "换异色牌接手，下一招威力增幅。"
+  },
+  "3.slot": {
+    "speaker": "",
+    "text": "点选掉落部件装入带孔牌，每回合触发一次；达标出高阶件。"
+  },
+  "4.loom": {
+    "speaker": "",
+    "text": "拼满一行铺一段桥，三段通对岸；连消奖一次放电。"
+  },
+  "4.watch": {
+    "speaker": "",
+    "text": "点台座调人守岗或换位，扳道岔可把虫群引去对岸。"
+  },
+  "4.spark": {
+    "speaker": "",
+    "text": "点虫集火、电夹范围清场，扛住三波护好板车。"
+  },
+  "8.wheel": {
+    "speaker": "立希",
+    "text": "发什么呆——抓紧了！"
+  },
+  "8.lip": {
+    "speaker": "睦",
+    "text": "……等一下。"
+  },
+  "8.hook": {
+    "speaker": "若麦",
+    "text": "喂，差一点就钩上了！再来！"
+  },
+  "8.return": {
+    "speaker": "爱音",
+    "text": "快点快点！我胳膊要撑不住啦！"
+  },
+  "6.orbit": {
+    "speaker": "若麦",
+    "text": "喂，重力还能这么糊弄观众的吗！"
+  },
+  "6.focus": {
+    "speaker": "若麦",
+    "text": "嘶——差点蹭花我美甲！"
+  },
+  "3.cache": {
+    "speaker": "",
+    "text": "抢修寄存柜"
+  },
+  "3.tile": {
+    "speaker": "",
+    "text": "数字是周围八格漏电数，右键标雷，走过去就能拿配件。"
+  },
+  "3.claw": {
+    "speaker": "",
+    "text": "橙爪下回合会夹这里，按 F 震退并照亮周边。"
+  },
+  "3.bank": {
+    "speaker": "",
+    "text": "活着到终点才算带回配件，损毁或中途撤离全清零。"
+  },
+  "3.bid": {
+    "speaker": "",
+    "text": "用配件印花竞价抢牌，同价机器优先，剩印花折成车票。"
+  },
+  "4.toy": {
+    "speaker": "",
+    "text": "桌面弹珠台"
+  },
+  "4.ball": {
+    "speaker": "",
+    "text": "倾斜桌面收灯珠，球掉下来时用挡板弹回去。"
+  },
+  "4.rail": {
+    "speaker": "",
+    "text": "发条货运线"
+  },
+  "4.sort": {
+    "speaker": "",
+    "text": "扳道岔按颜色分流，限时送满一批多奖一次放电。"
+  },
+  "5.costume": {
+    "speaker": "",
+    "text": "后台衣帽间"
+  },
+  "5.invite": {
+    "speaker": "",
+    "text": "侍者席请柬"
+  },
+  "5.chess": {
+    "speaker": "",
+    "text": "冬园残局"
+  },
+  "5.hana": {
+    "speaker": "",
+    "text": "舞厅花札桌"
+  },
+  "5.prep": {
+    "speaker": "",
+    "text": "后厨出菜台"
+  },
+  "5.hana_more": {
+    "speaker": "",
+    "text": "继续追分"
+  },
+  "5.hana_bank": {
+    "speaker": "",
+    "text": "见好就收"
+  },
+  "5.hana_again": {
+    "speaker": "",
+    "text": "再来一局"
+  },
+  "5.hana_hold": {
+    "speaker": "",
+    "text": "点选同月花牌配对"
+  },
+  "2.water": {
+    "speaker": "",
+    "text": "转嘴浇水"
+  },
+  "2.shade": {
+    "speaker": "",
+    "text": "拉遮光帘"
+  },
+  "2.pick": {
+    "speaker": "",
+    "text": "摘下熟果"
+  },
+  "2.echo": {
+    "speaker": "",
+    "text": "跟着回奏"
+  },
+  "2.enter": {
+    "speaker": "",
+    "text": "躲进铁柜"
+  },
+  "2.muffle": {
+    "speaker": "",
+    "text": "捂住企鹅"
+  },
+  "2.ball": {
+    "speaker": "",
+    "text": "启动发球"
+  },
+  "7.parallax": {
+    "speaker": "若麦",
+    "text": "……站这儿才能拼齐？"
+  },
+  "7.print": {
+    "speaker": "",
+    "text": ""
+  },
+  "7.hunt": {
+    "speaker": "若麦",
+    "text": "别凑过来！"
+  },
+  "2.score": {
+    "speaker": "",
+    "text": "抽谱编拍"
+  },
+  "2.seedbook": {
+    "speaker": "",
+    "text": "翻花瓶册"
+  },
+  "2.graft": {
+    "speaker": "",
+    "text": "嫁接新苗"
+  },
+  "2.glass": {
+    "speaker": "",
+    "text": "选育种罐"
+  },
+  "4.bench": {
+    "speaker": "",
+    "text": "用有限梁材搭通车道，三角撑架最抗压。"
+  },
+  "4.trial": {
+    "speaker": "",
+    "text": "先过轻车再试货车，撑住就能开捷径。"
+  },
+  "8.quay": {
+    "speaker": "若麦",
+    "text": "连潜水艇都塞进道具库了？"
+  },
+  "8.bite": {
+    "speaker": "若麦",
+    "text": "哎？真咬钩了！"
+  },
+  "8.oxygen": {
+    "speaker": "若麦",
+    "text": "唔……氧气快见底了！……前面在冒气泡？"
+  },
+  "8.salvage": {
+    "speaker": "若麦",
+    "text": "捞到了，上浮！"
+  },
+  "8.board": {
+    "speaker": "",
+    "text": "钻进潜艇"
+  },
+  "8.rod": {
+    "speaker": "",
+    "text": "抛竿钓鱼"
+  },
+  "8.hookset": {
+    "speaker": "",
+    "text": "扬竿拉鱼"
+  },
+  "8.line": {
+    "speaker": "",
+    "text": "收放鱼线"
+  },
+  "8.rise": {
+    "speaker": "",
+    "text": "浮出水面"
+  },
+  "8.moor": {
+    "speaker": "",
+    "text": "靠岸下艇"
+  },
+  "album.01-3": {
+    "speaker": "",
+    "text": "托住太阳"
+  },
+  "album.02-1": {
+    "speaker": "",
+    "text": "多走两步"
+  },
+  "album.08-1": {
+    "speaker": "",
+    "text": "海港金鱼"
+  },
+  "album.08-2": {
+    "speaker": "",
+    "text": "沉船底片"
+  },
+  "award.ACH_SKILL_01.hint": {
+    "speaker": "",
+    "text": "上了船别急着照直走，帆布可不止一种画法。"
+  }
+}

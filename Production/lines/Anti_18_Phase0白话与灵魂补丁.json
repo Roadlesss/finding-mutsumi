@@ -1,0 +1,119 @@
+{
+  "_meta": "猫叠 Phase 0 白话词条与灵魂补丁（2026-12-17）。针对大小姐真机实玩整改清单 #122/#140/#141/#144/#148/#153/#177 及 Section 九四大灵魂补丁，供 Codex 合并进 Production/lines/ 与 wording.gd。",
+  "ch1_dock_objectives": {
+    "1.dock_goal": "在白板画出粉笔轨迹，借弹性板弹射跨过海池",
+    "1.dock_rise": "继续画好第二段弹射轨迹，飞上高空钢架",
+    "1.dock_final": "画好最后一段借风轨迹，撑起白帆飞向对岸出口",
+    "1.dock_land": "稳稳借风落向对岸高台出口"
+  },
+  "ch3_plain_chinese_combat_keywords": {
+    "kw.stagger": "失衡：本回合陷入破防，受到的伤害翻倍，且正在蓄力的大招会被直接打断",
+    "kw.low_cost": "低费牌：指消耗 0 点或 1 点能量的轻快手牌",
+    "kw.umiri_link": "海铃连携：紧接上一张不同徽记的牌打出，立刻触发海铃补枪/协同追击，额外附加伤害或护盾",
+    "kw.deck_edit": "构筑整备：战后或娃娃机抓到的新牌可【＋收入牌库】，多余累赘牌可在整备页【×移出删牌】精简卡组",
+    "3.break": {
+      "speaker": "",
+      "text": "用同徽记牌或【失衡】牌打碎敌人护盾后，紧接打出不同徽记牌即可触发【海铃连携】威力翻倍！"
+    },
+    "3.deck_tip": {
+      "speaker": "",
+      "text": "按 Tab 打开牌库整备：可随时【＋收入新牌】或【×移出删牌】，打造顺手连招"
+    },
+    "3.roof_goal": {
+      "speaker": "",
+      "text": "顺着电线与检修天窗线索爬上车顶，甩开身后追兵"
+    }
+  },
+  "ch4_glass_and_disco": {
+    "4.break_free_goal": {
+      "speaker": "",
+      "text": "隔着展示玻璃罩与小睦敲击呼应，配合音响节奏震开玻璃锁扣"
+    },
+    "4.jukebox_tip": "点击音响可随时 暂停 / 继续 播放完整摇滚乐段",
+    "4.disco_entry_nyamu": {
+      "speaker": "若麦",
+      "text": "等等，门缝里怎么透出这么重的重低音和霓虹灯……前面该不会是个老式迪斯科舞厅吧？！"
+    }
+  },
+  "ch5_cover_and_gun_handoff": {
+    "5.cover": {
+      "speaker": "",
+      "text": "端起银餐罩对准舞台追光，将光束折射到头顶镜球引发全场盲闪，掩护素世拉响后台暗门幕绳"
+    },
+    "5.soyo_beckon": {
+      "speaker": "素世",
+      "text": "若麦桑，这边！爱音挡住了西侧过道，只要你能用银餐罩反光打亮上方镜球晃住安保，我就立刻拉绳开暗门！"
+    },
+    "5.soyo_handoff_gun": {
+      "speaker": "素世",
+      "text": "接着——刚才在道具箱里翻出来的，别问我为什么剧组连真家伙都敢摆，掩护我把前面那道大门推开！"
+    },
+    "5.gunfight_goal": {
+      "speaker": "",
+      "text": "左键精准射击（R 换弹），清除逼近的安保，掩护素世冲出宴会厅"
+    }
+  },
+  "ch6_moon_back_soul": {
+    "6.moon_reveal_saki": {
+      "speaker": "祥子",
+      "text": "……别再往里拆了，若麦。现实里所有人都在盯着她、逼她演好“若叶睦”——只有在这座影城里，剧本写好了，灯打好了，她不用害怕演砸，也能待在安全的地方。"
+    },
+    "6.moon_reveal_nyamu": {
+      "speaker": "若麦",
+      "text": "安全？祥子，你把她锁进玻璃罩、藏进假月亮后面，她连喘气都要按你写的台词走！假戏演得再漂亮，散场了也只剩她一个人躲在黑影里——我没本事写什么完美剧本，但我能把这堵假墙一脚踹穿，把真正会笑会哭的睦拉回大太阳底下！"
+    },
+    "6.moon_reveal_mutsumi": {
+      "speaker": "睦",
+      "text": "……我不想再演“不会出错的木偶”了。我想和大家……一起走出去。"
+    },
+    "6.gangway_goal": {
+      "speaker": "",
+      "text": "踏上降下的登机舷梯，穿过月背幕后走廊前往暗房"
+    }
+  },
+  "ch7_room4_mutsumi_camera": {
+    "7.room4_goal_mutsumi": {
+      "speaker": "",
+      "text": "循着门后的敲击声与反光举起相机，把若麦从黑暗底片中拍回光里"
+    },
+    "7.room4_mutsumi_pick_cam": {
+      "speaker": "睦",
+      "text": "……一直都是大家在看我、在找我。这一次……换我举起相机，把若麦找回来。"
+    },
+    "7.room4_reunion_mutsumi": {
+      "speaker": "睦",
+      "text": "……找到了。这次，换我找到若麦了。"
+    },
+    "7.room4_reunion_nyamu": {
+      "speaker": "若麦",
+      "text": "哼、拍得还挺帅嘛小睦，这取景技术不愧是跟你喵姐混出来的……走吧，天快亮了！"
+    }
+  },
+  "ch8_sunrise_pier": {
+    "8.pier_free_hint": "清晨的海风停了下来——自由走动、找个喜欢的机位，按下属于这一趟旅程的最后一次快门吧",
+    "8.album_title_mine": "我拍的她们",
+    "8.album_title_theirs": "她们拍的我"
+  },
+  "global_selfie_reactions": {
+    "selfie.anon.1": { "speaker": "爱音", "text": "等等等开美颜了吗！拍我这边侧脸！" },
+    "selfie.anon.2": { "speaker": "爱音", "text": "耶——记得发我一份原图发动态哦！" },
+    "selfie.taki.1": { "speaker": "立希", "text": "喂别突然拿镜头怼人啊！" },
+    "selfie.taki.2": { "speaker": "立希", "text": "……快收起来，正事还没办完呢。" },
+    "selfie.soyo.1": { "speaker": "素世", "text": "呵呵，若麦桑突然想拍纪念照吗？" },
+    "selfie.soyo.2": { "speaker": "素世", "text": "拍好看一点哦，不然之后要删掉的♪" },
+    "selfie.raana.1": { "speaker": "乐奈", "text": "……无聊。" },
+    "selfie.raana.2": { "speaker": "乐奈", "text": "抹茶芭菲。" },
+    "selfie.tomori.1": { "speaker": "灯", "text": "啊、那个……这样站着可以吗？" },
+    "selfie.tomori.2": { "speaker": "灯", "text": "能把大家留进底片里……太好了。" },
+    "selfie.umiri.1": { "speaker": "海铃", "text": "随时可以，记得算我加班费。" },
+    "selfie.umiri.2": { "speaker": "海铃", "text": "光线不错，专业。" },
+    "selfie.uika.1": { "speaker": "初华", "text": "诶嘿，拍得像电影剧照一样呢！" },
+    "selfie.uika.2": { "speaker": "初华", "text": "一定要把小祥也一起拍进去哦♪" },
+    "selfie.sakiko.1": { "speaker": "祥子", "text": "……真是拿你没办法。仅此一次。" },
+    "selfie.sakiko.2": { "speaker": "祥子", "text": "构图别歪了，祐天寺。" },
+    "selfie.mutsumi_doll.1": { "speaker": "睦", "text": "……屏幕里的小人，在动。" },
+    "selfie.mutsumi_doll.2": { "speaker": "睦", "text": "……若麦，我是不是歪了？" },
+    "selfie.mutsumi_real.1": { "speaker": "睦", "text": "……嗯，这次不会躲开了。" },
+    "selfie.mutsumi_real.2": { "speaker": "睦", "text": "若麦，也一起进来吧。" }
+  }
+}

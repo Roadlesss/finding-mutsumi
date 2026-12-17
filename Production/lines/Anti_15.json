@@ -1,0 +1,271 @@
+{
+  "_meta": "Anti 亲写 #15 / #15-B 返工新增第 1–3 章全部操作短提示、活人角色对白与第 4 章去工地化重写（2026-12-15）。严格遵循邦邦动画原片语感，短而准，无工程话与做题腔。",
+  "1.aim": {
+    "speaker": "",
+    "text": "收起照片，抬头看看屋里"
+  },
+  "1.door": {
+    "speaker": "",
+    "text": "三号棚的门开了，去看看"
+  },
+  "1.booth": {
+    "speaker": "",
+    "text": "隔窗找爱音搭话"
+  },
+  "1.screen": {
+    "speaker": "",
+    "text": "凑近发光的监视器"
+  },
+  "1.hand": {
+    "speaker": "",
+    "text": "伸手握住屏幕里的手"
+  },
+  "1.chalk": {
+    "speaker": "",
+    "text": "拿起粉笔"
+  },
+  "1.tide": {
+    "speaker": "",
+    "text": "趁浮板升起，放鸭群飞过拦网"
+  },
+  "1.rail": {
+    "speaker": "",
+    "text": "冲向航标外侧金浪，抢占高线飞跃！"
+  },
+  "1.ramp": {
+    "speaker": "",
+    "text": "用粉笔画一道跳浪坡，借坡起飞！"
+  },
+  "1.sail": {
+    "speaker": "",
+    "text": "在帆面上画出飞向海堤的弧线"
+  },
+  "1.retake": {
+    "speaker": "",
+    "text": "擦掉重画"
+  },
+  "2.sky_jump": {
+    "speaker": "",
+    "text": "踩着花台跳过去"
+  },
+  "2.sky_duck": {
+    "speaker": "",
+    "text": "弯腰钻过课桌下"
+  },
+  "2.sky_bridge": {
+    "speaker": "",
+    "text": "举镜连起前方的路"
+  },
+  "2.sky_search": {
+    "speaker": "",
+    "text": "跟着樱花瓣去音乐角"
+  },
+  "2.greet": {
+    "speaker": "",
+    "text": "和高松灯搭话"
+  },
+  "2.observe": {
+    "speaker": "",
+    "text": "从柜缝观察走廊动静"
+  },
+  "2.wait": {
+    "speaker": "",
+    "text": "红光扫过来了，先屏息躲好"
+  },
+  "2.lead": {
+    "speaker": "",
+    "text": "趁怪走远，带小灯往前转移"
+  },
+  "2.cover": {
+    "speaker": "",
+    "text": "和小灯蹲到课桌后躲避"
+  },
+  "2.cancel": {
+    "speaker": "",
+    "text": "先放开手各自躲避"
+  },
+  "2.reel": {
+    "speaker": "",
+    "text": "捡起地上的胶片"
+  },
+  "2.give": {
+    "speaker": "",
+    "text": "把胶片递给小灯"
+  },
+  "2.toy": {
+    "speaker": "",
+    "text": "拿起发声企鹅玩偶"
+  },
+  "2.throw": {
+    "speaker": "",
+    "text": "扔出企鹅引开风纪怪"
+  },
+  "2.broadcast": {
+    "speaker": "",
+    "text": "拉下全校广播电闸"
+  },
+  "2.escape": {
+    "speaker": "",
+    "text": "趁怪物被铃声震住，冲向夜车！"
+  },
+  "2.close": {
+    "speaker": "",
+    "text": "拉上幕布遮挡视线"
+  },
+  "2.paper": {
+    "speaker": "",
+    "text": "翻看掉落的分镜纸"
+  },
+  "2.knock": {
+    "speaker": "",
+    "text": "轻敲课桌引怪转身"
+  },
+  "2.shelter": {
+    "speaker": "",
+    "text": "蹲下躲进掩体"
+  },
+  "2.hello": {
+    "speaker": "灯",
+    "text": "啊……若麦同学？……外面的走廊，突然变得好奇怪……"
+  },
+  "2.black": {
+    "speaker": "灯",
+    "text": "呀——！灯全灭了……有什么东西，从走廊那头过来了……！"
+  },
+  "2.hush": {
+    "speaker": "灯",
+    "text": "嘘……红光照过来了，快躲起来……"
+  },
+  "2.charge": {
+    "speaker": "灯",
+    "text": "要是拉响广播铃，它说不定会被引开……外头那班车好像快开了，若麦同学，小心点……我也从这边继续找大家"
+  },
+  "3.projector": {
+    "speaker": "",
+    "text": "双盘重甲安保机"
+  },
+  "3.projector_rule": {
+    "speaker": "",
+    "text": "血量过半后暴走，每回合连续攻击两次！"
+  },
+  "3.train_first": {
+    "speaker": "",
+    "text": "餐车车厢：清理拦路的失控双臂卫兵"
+  },
+  "3.train_second": {
+    "speaker": "",
+    "text": "豪华包厢：配合海铃杀出双机夹击"
+  },
+  "3.train_third": {
+    "speaker": "",
+    "text": "车头驾驶室：揭开天窗冲上车顶，硬刚列车终极机甲！"
+  },
+  "3.fight": {
+    "speaker": "",
+    "text": "开打！"
+  },
+  "3.next": {
+    "speaker": "",
+    "text": "前往下节车厢"
+  },
+  "3.talk": {
+    "speaker": "",
+    "text": "和海铃说话"
+  },
+  "3.scenery": {
+    "speaker": "",
+    "text": "望向车窗外的夜景"
+  },
+  "3.crane": {
+    "speaker": "",
+    "text": "抓奖机爪子自己会动，看准时机下爪抓小礼物"
+  },
+  "3.roof": {
+    "speaker": "",
+    "text": "推开天窗爬上车顶"
+  },
+  "3.chase_hint": {
+    "speaker": "",
+    "text": "翻窗滑铲，甩出列车钩索飞跃车厢！"
+  },
+  "3.ride_two": {
+    "speaker": "海铃",
+    "text": "热气球和摩天轮漂在半空……这班夜车，早就驶离正常轨道了"
+  },
+  "3.ride_three": {
+    "speaker": "海铃",
+    "text": "月亮前面倒挂着一整座城。别看呆了，过了这节就是车头。"
+  },
+  "3.umiri_turn1": {
+    "speaker": "海铃",
+    "text": "别让它抢先手，手边能用的都抄起来"
+  },
+  "3.umiri_shield": {
+    "speaker": "海铃",
+    "text": "要砸过来了——别硬吃，先架住"
+  },
+  "3.umiri_break": {
+    "speaker": "海铃",
+    "text": "外壳裂了。就是现在，直接打穿"
+  },
+  "3.umiri_combo": {
+    "speaker": "海铃",
+    "text": "露破绽了，我来补一记。"
+  },
+  "3.umiri_boss_p2": {
+    "speaker": "海铃",
+    "text": "机身过热发红了——当心，它节奏要变快了！"
+  },
+  "3.umiri_win": {
+    "speaker": "海铃",
+    "text": "清干净了。走吧，往下一节去。"
+  },
+  "3.exit": {
+    "speaker": "",
+    "text": "离开"
+  },
+  "3.close": {
+    "speaker": "",
+    "text": "关闭"
+  },
+  "3.back": {
+    "speaker": "",
+    "text": "返回"
+  },
+  "3.continue": {
+    "speaker": "",
+    "text": "继续"
+  },
+  "3.retry": {
+    "speaker": "",
+    "text": "再试一次"
+  },
+  "3.help": {
+    "speaker": "",
+    "text": "玩法说明"
+  },
+  "3.choose": {
+    "speaker": "",
+    "text": "选择"
+  },
+  "3.swap": {
+    "speaker": "",
+    "text": "换一张牌"
+  },
+  "3.hold": {
+    "speaker": "",
+    "text": "留到下回合"
+  },
+  "3.power": {
+    "speaker": "",
+    "text": "能量"
+  },
+  "4.watch": {
+    "speaker": "",
+    "text": "帮袖珍小睦钻过花丛和微缩拱门，找到发条机关的钥匙！"
+  },
+  "4.spark": {
+    "speaker": "",
+    "text": "和小睦搭档把巨型道具积木推成滑梯，坐纸船顺溪流冲向大屋深处！"
+  }
+}

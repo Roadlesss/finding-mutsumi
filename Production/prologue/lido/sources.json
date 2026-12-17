@@ -1,0 +1,104 @@
+{
+  "blue_painted_planks": {
+    "name": "blue_painted_planks",
+    "source": "https://polyhaven.com/a/blue_painted_planks",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "files": {
+      "blue_painted_planks_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_painted_planks/blue_painted_planks_diff_2k.jpg",
+        "sha256": "9119f96962f9ebf7fc0b3b8bbdb95aef8422fcb92434331fb17bb56cf1847785"
+      },
+      "blue_painted_planks_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_painted_planks/blue_painted_planks_nor_gl_2k.jpg",
+        "sha256": "89d6e8524189e29e9323bb5a8f25a2acf431e809f52e5559bdc4ddf4a88aea73"
+      },
+      "blue_painted_planks_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_painted_planks/blue_painted_planks_rough_2k.jpg",
+        "sha256": "fd0a9eb9c7d94723ba8890b23d0b527ef2a5fdc171b5fd980c93ea25e10a2f12"
+      },
+      "blue_painted_planks_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/blue_painted_planks/blue_painted_planks_ao_2k.jpg",
+        "sha256": "728c4a524eb00953c2832f618fbd529931d3e03a521f7ea9e9b64718509edd52"
+      }
+    }
+  },
+  "hangar_concrete_floor": {
+    "name": "hangar_concrete_floor",
+    "source": "https://polyhaven.com/a/hangar_concrete_floor",
+    "authors": {
+      "Dimitrios Savva": "All"
+    },
+    "files": {
+      "hangar_concrete_floor_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_diff_2k.jpg",
+        "sha256": "8662d6f8f1c40277a507fa259cd79392346e598de68add790b4102170092e34d"
+      },
+      "hangar_concrete_floor_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_nor_gl_2k.jpg",
+        "sha256": "7fef61132d948d0e6476824289a21f8aa76a7930e2647ece0a0279d6972550f3"
+      },
+      "hangar_concrete_floor_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_rough_2k.jpg",
+        "sha256": "c0cfc35bf55275e0787ccabde0329ffd5c3fb4d594e162b94cc1554206f4fee0"
+      },
+      "hangar_concrete_floor_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/hangar_concrete_floor/hangar_concrete_floor_ao_2k.jpg",
+        "sha256": "101513b4276100b77a548149894a6a41c3d1e86ff3bb67758fd4c84e287b6351"
+      }
+    }
+  },
+  "concrete_wall_006": {
+    "name": "concrete_wall_006",
+    "source": "https://polyhaven.com/a/concrete_wall_006",
+    "authors": {
+      "Dario Barresi": "Processing",
+      "Charlotte Baglioni": "Photography"
+    },
+    "files": {
+      "concrete_wall_006_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_diff_2k.jpg",
+        "sha256": "daee26f5b5dae37e3fb2947c64f4045fd4e6d3b89884eb0d878ba6414746e8e8"
+      },
+      "concrete_wall_006_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_nor_gl_2k.jpg",
+        "sha256": "22bd9c17a6dfe3441f671cba1b40e2329767c79b6472004d1633aeac368d5210"
+      },
+      "concrete_wall_006_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_rough_2k.jpg",
+        "sha256": "4c463e871c50def9252c38a81e06624ff2fcd8c9ffcdd54534524efacba286ed"
+      },
+      "concrete_wall_006_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_006/concrete_wall_006_ao_2k.jpg",
+        "sha256": "cb4313e90c5f6a59b6d49d26b4355693774d96d53e70825f73d7907703f0dc7a"
+      }
+    }
+  },
+  "denim_fabric_05": {
+    "name": "denim_fabric_05",
+    "source": "https://polyhaven.com/a/denim_fabric_05",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "files": {
+      "denim_fabric_05_base.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/denim_fabric_05/denim_fabric_05_diff_2k.jpg",
+        "sha256": "cc35e9f17127c0ecea382adcf0d568d78cb8ac1ae26f2ea0b58736ba6c5559f0"
+      },
+      "denim_fabric_05_normal.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/denim_fabric_05/denim_fabric_05_nor_gl_2k.jpg",
+        "sha256": "bfb9a930a055354f89497212009635f954bc426b57f8995025896695eb3dbae5"
+      },
+      "denim_fabric_05_rough.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/denim_fabric_05/denim_fabric_05_rough_2k.jpg",
+        "sha256": "ee18a2cf8484fddf8aaf4a6011aec138b7b18cd1439dd5ff88fdaf7f643fe01f"
+      },
+      "denim_fabric_05_ao.jpg": {
+        "url": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/denim_fabric_05/denim_fabric_05_ao_2k.jpg",
+        "sha256": "c82b6275b53db73316b28363fa464f3303fb3261d2d118bc17a18672d3a291c6"
+      }
+    }
+  }
+}

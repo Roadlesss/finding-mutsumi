@@ -1,0 +1,177 @@
+[
+  {
+    "id": "ACH_MAIN_01",
+    "title": "突破到另一边",
+    "hint": "完成第一章",
+    "after": "冲刺！冲刺！冲！",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_MAIN_02",
+    "title": "放学了",
+    "hint": "完成第二章",
+    "after": "小鸟说，早早早，你为什么背着炸药包",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_MAIN_03",
+    "title": "疯狂列车",
+    "hint": "完成第三章",
+    "after": "信念正在接受考验",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_MAIN_04",
+    "title": "我想挣脱束缚",
+    "hint": "完成第四章",
+    "after": "我渴望自由",
+    "emphasis": true
+  },
+  {
+    "id": "ACH_MAIN_05",
+    "title": "加州旅馆",
+    "hint": "完成第五章",
+    "after": "有些舞是为了记住，而有些舞是为了忘却",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_MAIN_06",
+    "title": "天堂阶梯",
+    "hint": "完成第六章",
+    "after": "168亿梦见了神明",
+    "emphasis": true
+  },
+  {
+    "id": "ACH_MAIN_07",
+    "title": "强光致盲",
+    "hint": "完成第七章",
+    "after": "我本可以忍受黑暗",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_MAIN_08",
+    "title": "太阳出来了",
+    "hint": "完成第八章",
+    "after": "一切都会好的，亲爱的",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_01",
+    "title": "邪道玩法",
+    "hint": "上了船别急着照直走，帆布可不止一种画法。",
+    "after": "我占领了高地",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_02",
+    "title": "片叶不沾身",
+    "hint": "通过第二章的翻折走廊，没有触碰过一次折纸夹板",
+    "after": "难道我真的可以反应下落的雨滴",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_03",
+    "title": "防御龙",
+    "hint": "在第三章终战中击败双盘重甲安保机，并以满生命取胜",
+    "after": "你要不来报名GPT青训试试？",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_04",
+    "title": "难翻",
+    "hint": "纸船不翻进漩涡、甜点滑梯稳稳过弯冲线即可达成。",
+    "after": "这波换那个谁来就翻了",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_05",
+    "title": "拼尽全力战胜",
+    "hint": "在第六章单场星舰空战首领战中，累计完成至少 3 次精准弹反或破防处决",
+    "after": "唉，又是类魂",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_SKILL_06",
+    "title": "停止吧，时间！",
+    "hint": "通关第八章，且全程零触发“掉帧踉跄”",
+    "after": "主播疑似太依赖斯安威斯坦了",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_01",
+    "title": "大猫抓小猫",
+    "hint": "在所有章节中发现隐藏的人物",
+    "after": "至少这次没有演奏春日影",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_02",
+    "title": "朝花夕拾",
+    "hint": "在第二章中捡起额外遗落的记忆并亲手递给高松灯",
+    "after": "好想成为人类也是严肃的成人作品",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_03",
+    "title": "极乐迪斯科",
+    "hint": "在第五章中让爱音触发七彩迪斯科光球",
+    "after": "诗超绊的文本有点过长了",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_04",
+    "title": "刺客信条",
+    "hint": "在第五章中进行完美潜行，没有触发过一次重试",
+    "after": "不需要切下无名指",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_05",
+    "title": "月之暗面",
+    "hint": "在第六章中登上月球背面",
+    "after": "本永远不为人所知的那个她",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_EXPLORE_06",
+    "title": "博主的自我修养",
+    "hint": "私人相册累计收录至少5处不同主动取景点的实拍照片",
+    "after": "记录美好生活",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_GAG_01",
+    "title": "键帽",
+    "hint": "在第一章踩下干冰踏板或推跑海豚道具车，并在第三章拽断装饰用的紧急制动阀",
+    "after": "可能这就是哈基米的底层代码",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_GAG_02",
+    "title": "请好好地看着我",
+    "hint": "在第二章中拿到企鹅道具，并丢出成功引开巡查剪影回头一次",
+    "after": "咕咕嘎嘎！",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_GAG_03",
+    "title": "打飞机之王",
+    "hint": "在第一章的街机小游戏中荣登榜首",
+    "after": "你喵姐手法牛逼不",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_GAG_04",
+    "title": "飞舞star",
+    "hint": "在第六章连续敲响全部5颗金色纸星星",
+    "after": "不是五个人的队伍吗，什么叫你负责飞舞",
+    "emphasis": false
+  },
+  {
+    "id": "ACH_GAG_05",
+    "title": "我们要复出啊",
+    "hint": "在游戏里遇见所有CRYCHIC的五人",
+    "after": "研发了一个胜兵必骄、骄兵必败、败兵必哀、哀兵必胜的世界观",
+    "emphasis": false
+  }
+]

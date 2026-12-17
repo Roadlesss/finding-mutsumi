@@ -1,0 +1,134 @@
+{
+  "brown_leather": {
+    "source": "https://polyhaven.com/a/brown_leather",
+    "authors": {
+      "Rob Tuytel": "All"
+    },
+    "unit": 400,
+    "files": {
+      "tone": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_albedo_2k.jpg",
+        "b0de2403a31efa31e501b0028c0bd8e504d5bd6318f4a5ce90c550c3067f96d8"
+      ],
+      "normal": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/brown_leather/brown_leather_nor_gl_2k.jpg",
+        "3386277290af50b4d464dc9a9f195bbf8dd6f137b9ae0274552397d2f0135c98"
+      ],
+      "rough": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/brown_leather/brown_leather_rough_1k.jpg",
+        "f9739ef2da2e3d17b9ec253f5042f61b10dc10f3ae28f6cf6491650d3d1b0ca3"
+      ]
+    },
+    "license": "CC0"
+  },
+  "rough_linen": {
+    "source": "https://polyhaven.com/a/rough_linen",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "unit": 271,
+    "files": {
+      "tone": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_diff_2k.jpg",
+        "e71016e08dfebea1dd4e8a2a675e3b617a889a782af782f1abb795906f4db1b4"
+      ],
+      "normal": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rough_linen/rough_linen_nor_gl_2k.jpg",
+        "c5733ad50cfe0f90c546f3d4076590c1c78a4fd1a83c967cc9c92dc8175b99e6"
+      ],
+      "rough": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/rough_linen/rough_linen_rough_1k.jpg",
+        "734ad6718841a6e296aacaa6e9ee2e1686eed5f62bb8d71c915c5605e162bcb4"
+      ]
+    },
+    "license": "CC0"
+  },
+  "herringbone_parquet": {
+    "source": "https://polyhaven.com/a/herringbone_parquet",
+    "authors": {
+      "Jenelle van Heerden": "Processing",
+      "Sergej Majboroda": "Photography"
+    },
+    "unit": 3400,
+    "files": {
+      "tone": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_diff_2k.jpg",
+        "8305c12adf1da61f4d267611948bfdc9293c9b9915da64e41cc1ab68c0167ff1"
+      ],
+      "normal": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/herringbone_parquet/herringbone_parquet_nor_gl_2k.jpg",
+        "8891325197ab8a77689506118fade7bc812944a03bcce47b802e4b8742e590cd"
+      ],
+      "rough": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/herringbone_parquet/herringbone_parquet_rough_1k.jpg",
+        "6058f5a1d27cef64f40057370188fec65c34998868d202a944f346ad9866ed62"
+      ]
+    },
+    "license": "CC0"
+  },
+  "mocha_oak_veneer": {
+    "source": "https://polyhaven.com/a/mocha_oak_veneer",
+    "authors": {
+      "Jenelle van Heerden": "All"
+    },
+    "unit": 1000,
+    "files": {
+      "tone": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mocha_oak_veneer/mocha_oak_veneer_diff_2k.jpg",
+        "e07686bc7e73958f607df9e11ae5e52d7da070ff539a8d5c993d574916643030"
+      ],
+      "normal": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/mocha_oak_veneer/mocha_oak_veneer_nor_gl_2k.jpg",
+        "881180533c4ff610640d7460c9c5bb25a5b0210000c45be575dfff747d525992"
+      ],
+      "rough": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/mocha_oak_veneer/mocha_oak_veneer_rough_1k.jpg",
+        "8406d9c16c5630eaf83e1453b06abad72dbb9b5fe185bc665cc05f39307a4c33"
+      ]
+    },
+    "license": "CC0"
+  },
+  "velour_velvet": {
+    "source": "https://polyhaven.com/a/velour_velvet",
+    "authors": {
+      "colormass": "Photography",
+      "Rico Cilliers": "Processing"
+    },
+    "unit": 284,
+    "files": {
+      "tone": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_diff_2k.jpg",
+        "7c81a1577f50a023825d8d5e26ec7f8596e47534d8ff601aa0b074980833e875"
+      ],
+      "normal": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/velour_velvet/velour_velvet_nor_gl_2k.jpg",
+        "20207c7b1e4328f8b8b635435d33d5adf23c44f045d1f711b4105999d1883745"
+      ],
+      "rough": [
+        "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/velour_velvet/velour_velvet_rough_1k.jpg",
+        "82b6f22e9a225af76dc8960dab3ed4a936ad8a8061e9272137c3367af2970952"
+      ]
+    },
+    "license": "CC0"
+  },
+  "Metal032": {
+    "source": "https://ambientcg.com/view?id=Metal032",
+    "unit": 500,
+    "files": {
+      "tone": [
+        "https://ambientcg.com/get?file=Metal032_2K-JPG.zip",
+        "f444c07a08de291049d0dda880d6fca9faae4b172f293f604c87e5e96ad30370"
+      ],
+      "normal": [
+        "https://ambientcg.com/get?file=Metal032_2K-JPG.zip",
+        "b84a0bfe4639b7e3fac36d04adf1844e0e2654f987a36ece5c966ad77921cd27"
+      ],
+      "rough": [
+        "https://ambientcg.com/get?file=Metal032_2K-JPG.zip",
+        "8a0570593c028cf0eca32a0107d7bc936817f0de7076f1b8b8f48ea7745aee27"
+      ]
+    },
+    "license": "CC0"
+  }
+}
