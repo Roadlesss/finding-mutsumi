@@ -4,10 +4,14 @@ extends "res://actors/footwork.gd"
 # planted shoes in the boardwalk's space, not fixed in the camera's space.
 var road:Node3D
 var mark:=.0
+var phase_offset:=.0
+var stride_scale:=1.0
 
-func track(node:Node3D):
+func track(node:Node3D,p_offset:=.0,s_scale:=1.0):
 	road=node
 	mark=road.position.z
+	phase_offset=p_offset
+	stride_scale=s_scale
 	return self
 
 func clock(a,pose:String,t:float,dt:float)->float:
@@ -16,7 +20,16 @@ func clock(a,pose:String,t:float,dt:float)->float:
 		mark=road.position.z
 		if last.is_finite():last.z+=delta
 		for key in reached:reached[key][0].z+=delta
-	return super.clock(a,pose,t,dt)
+	var was_pose:String=loop
+	var base_phase:float=super.clock(a,pose,t,dt)
+	if SPEED.has(pose):
+		if was_pose!=pose:
+			phase=START.get(pose,0.)+phase_offset
+		elif not frozen and not is_equal_approx(stride_scale,1.0):
+			# Adjust stride cadence slightly without double-counting base delta
+			phase+=(stride_scale-1.0)*minf(absf(dt*(a.velocity if "velocity" in a else 0.)),.28)/float(SPEED[pose])
+		return phase
+	return base_phase
 
 func fit(a,dt:float):
 	# Keep the heels below the lower edge of the long brown dress. Tighten

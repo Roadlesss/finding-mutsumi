@@ -175,7 +175,7 @@ func _cast(g):
 func barrage(g,dt:float):
 	if shot_t<0.:return
 	shot_t+=dt
-	if shot_t<.477:
+	if shot_t<.72:
 		source=g.tempest.point()
 		target=g.pos+Vector3.UP*.927
 		trail.position=source
@@ -184,7 +184,7 @@ func barrage(g,dt:float):
 		return
 	trail.hide()
 	strike.show()
-	var f:float=(shot_t-.477)/.682
+	var f:float=(shot_t-.72)/.74
 	var direction:=source.direction_to(target)
 	strike.position=source.lerp(target,f)
 	strike.quaternion=Quaternion(Vector3.RIGHT,direction)

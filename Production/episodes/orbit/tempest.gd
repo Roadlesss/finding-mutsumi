@@ -202,26 +202,27 @@ func _animation(g,dt:float):
 		var wing:=wings[j]
 		var lift:float=sin(g.clock*1.879+j*PI*.227)*.199
 		flare[j]=move_toward(flare[j],1. if firing else 0.,dt*(9.5 if firing else 1.8))
-		var dive:=smoothstep(.52,.981,rise)*flare[j]
+		var cock:=smoothstep(.04,.55,rise)*flare[j]
+		var dive:=smoothstep(.64,.985,rise)*flare[j]
 		var anchor:=berth.to_global(Vector3(2.613*side,.885,-1.161))
 		var location:=hardware.to_local(anchor)
 		var factor:float=clampf(.526+flare[j]*.479+arc*.316+closing*.169-aim*.508+thrust*.229,0.,1.)
-		var deployed:=Vector3(side*(3.833+.774*arc+.201*thrust-.559*dive),1.278+lift-.961*arc+1.15*flare[j]-1.65*dive,-.842+.771*flare[j]+.955*dive)
+		var deployed:=Vector3(side*(3.833+.774*arc+.201*thrust+.42*cock-.95*dive),1.278+lift-.961*arc+1.65*cock-2.15*dive,-.842-.55*cock+1.45*dive)
 		if overheat:deployed.y=.67
 		var focus:Vector3=location.lerp(deployed,factor*(1.-out))
 		var blend:=1.-exp(-dt*11.214)
 		wing.position=wing.position.lerp(focus,blend)
-		var angular:=Vector3(.106+.312*flare[j]+.321*dive,broadside*(1.-factor)-side*(.19+.297*flare[j]),side*(.132-.443*flare[j]-.376*arc))
+		var angular:=Vector3(.106-.38*cock+.78*dive,broadside*(1.-factor)-side*(.19+.297*flare[j]),side*(.132-.443*flare[j]-.376*arc))
 		var orientation:=Basis.from_euler(angular)
 		if firing and g.hotspot.visible:
 			var dir:=wing.global_position.direction_to(g.hotspot.global_position)
 			if absf(dir.y)<.961:
 				var local:Basis=hardware.global_basis.inverse()*Basis.looking_at(dir,Vector3.UP,true)
-				orientation=orientation.slerp(local,.38+.62*dive)
+				orientation=orientation.slerp(local,.28+.72*dive)
 		wing.quaternion=wing.quaternion.slerp(orientation.get_rotation_quaternion(),blend)
-		var peak_flash:float=smoothstep(.68,.95,rise)
-		nav[j].material_override=g.mat(g.MILK if peak_flash>.65 else g.HOT,3.4 if peak_flash>.65 else 2.5) if firing else g.mat(g.GLOW,.763)
-		glares[j].light_energy=(4.5+4.2*peak_flash)*smoothstep(.04,.88,rise) if firing else .071
+		var peak_flash:float=smoothstep(.60,.86,rise)
+		nav[j].material_override=g.mat(g.MILK if peak_flash>.55 else g.HOT,3.8 if peak_flash>.55 else 2.6) if firing else g.mat(g.GLOW,.763)
+		glares[j].light_energy=(4.8+5.2*peak_flash)*smoothstep(.04,.85,rise) if firing else .071
 
 
 func set_cues(g,dt:float):

@@ -183,17 +183,18 @@ func _actors_on_foot(dt:float):
 	if want_m!=mutsu_pose and (mutsu_pose_cd<=.0 or want_m=="jump"):
 		mutsu_pose=want_m
 		motion(mutsu,want_m,99.)
-	var target_mx:float=pos.x+.52+.12*sin(age*.72)
+	var target_mx:float=pos.x+.58+.16*sin(age*.72)
 	if dt<=.0:mutsu_x=target_mx
-	else:mutsu_x=lerpf(mutsu_x,target_mx,1.-exp(-dt*4.1))
+	else:mutsu_x=lerpf(mutsu_x,target_mx,1.-exp(-dt*3.4))
 	for i in 2:
 		var who:Node3D=[nyamu,mutsu][i]
-		if "footwork" in who and not who.footwork:who.footwork=preload("coast_step.gd").new().track(road)
-		var step_offset:float=(.42+.16*sin(age*1.45))*shift
+		if "footwork" in who and not who.footwork:
+			who.footwork=preload("coast_step.gd").new().track(road,.0 if i==0 else .47,1.0 if i==0 else 1.09)
+		var step_offset:float=(.64+.21*sin(age*1.15))*shift
 		var heel:float=relay.floor_y(run_d+(step_offset if i else .0))
-		var ax:float=(pos.x-.38) if i==0 else mutsu_x
+		var ax:float=(pos.x-.42) if i==0 else mutsu_x
 		var ay:float=(heel+rise) if i==0 else (heel+mutsu_y)
-		who.position=V(ax,ay,.0 if i==0 else -.14-step_offset)
+		who.position=V(ax,ay,.0 if i==0 else -.22-step_offset)
 		var yaw_target:float=toward if i==0 else atan2(target_mx-mutsu_x+stride_v.x*.45,stride_v.z if absf(stride_v.z)>.15 else -1.)
 		who.rotation.y=rotate_toward(who.rotation.y,yaw_target,dt*(9.63 if i==0 else 5.2)) if dt>0. else PI
 		if "velocity" in who:who.velocity=clampf((1.06 if i==0 else .92)*pace,.0,4.151)

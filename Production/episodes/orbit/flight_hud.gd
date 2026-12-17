@@ -313,6 +313,9 @@ func _hull(g,r:Vector2):
 		_hair(p-Vector2(0,4.6),p+Vector2(0,4.6),tint if i<tier else MIST,3.1,a*(1. if i<tier else .45))
 	if g.action_name=="constellation":
 		_text(numeric,"×"+str(g.nebula.countered),o+Vector2(w+38.,3.),26,CYAN,Vector2.ONE,a)
+	if g.phase>0 and g.action_name not in ["advance","finish"]:
+		var cam_tag:String="视角：锁定首领  [中键 / V 切换自由视角]" if g.cam_locked else "视角：自由视角  [中键 / V 锁定首领]"
+		_text(desc,cam_tag,Vector2(here.x,here.y+28.),14,MIST if g.cam_locked else CYAN,Vector2.ONE,a*.88,2)
 	if motion and shock>0.:_lume(end,72.+shock*45.,17.,WHITE,shock*.71)
 
 func _pursuit(g,o:Vector2,w:float,a:float):

@@ -58,6 +58,7 @@ var camera_focus:=Vector3.ZERO
 var warm_t:=0.
 var first_swing:=true
 var arm_side:=0
+var parry_glinted:=false
 var nebula=preload("constellation.gd").new()
 var barrage_done:=false
 var barrage_returns:=0
@@ -157,9 +158,9 @@ func _setup_duel(first:=false):
 		camera_focus=V(2.81,2.85,-1.02)
 		_windup("listen",1.96)
 		if first:
-			speak("help",BOOK.text("u7edd915fdb"),"祥子被锁在上面的悬空断台里了！快站上木箱弹反它的炮火，打断牵引索把她放下来！",4.2)
+			speak("help",BOOK.text("u7edd915fdb"),"若麦！小祥就在上面的悬空控制台里撑着整座星海舞台——快站上木箱右键弹反炮火，再斩断红缆索帮我松开制动！",4.8)
 			motion(uika,"push",7.,brake.global_position)
-			hint("目标：击毁封锁星舰，救下被困上方断台的祥子！",4.0)
+			hint("目标：小祥在上方悬空控制台！先站上木箱弹反×2再斩断红缆索！",4.6)
 	else:
 		hook.hide()
 		crate.hide()
@@ -200,6 +201,7 @@ func _windup(id:String,seconds:float):
 	attack_limit=seconds
 	touched=false
 	deflected=false
+	parry_glinted=false
 	first_swing=true
 	hotspot.hide()
 	cord.hide()
@@ -273,10 +275,10 @@ func press_duel(ev:InputEvent):
 		burst(pos+Vector3.UP*.186,AZURE,1.)
 		sfx("dash")
 	elif ev.is_action_pressed("lens") and dash_t<=0. and parry_cd<=0. and action_cd<.38:
-		parry_cd=.30
+		parry_cd=.23
 		action_cd=0.
 		axe_time=0.
-		block_cd=(.38 if safe else .28)+(.105 if boss_light&2 else 0.)
+		block_cd=(.44 if safe else .34)+(.105 if boss_light&2 else 0.)
 		act("guard",.371,true)
 		ions.pulse()
 		sfx("snap")
@@ -574,9 +576,11 @@ func _cooperate(dt:float):
 				wounds=18.
 				spark(spine.global_position+Vector3.UP*.631,HOT,24,1.674)
 			hp=_max_hp()
-			_windup("close",1.42)
+			_windup("close",1.55)
 			_checkpoint_duel()
 			sfx("lock")
+			speak("phase1",BOOK.text("u7edd915fdb"),"舞台封锁旗舰暴走了！击穿它的护盾，就能强行降下悬空控制台让小祥下来面对面谈清楚！",4.4)
+			hint("目标：击毁封锁星舰（左键斩击 / 右键弹反 / 中键或 V 解锁自由视角）",4.4)
 		return
 	if action_name=="snag":
 		if attack_age<2.2 or safe or planar(pos-SNAG_AT).length()<2.263:hud_line=key("action")+"   "+BOOK.text("6.cable")
@@ -592,11 +596,20 @@ func _crack():
 	wingside.reset()
 	progress=phase
 	if phase<3:
-		pursuit.begin(self)
-		invul=2.11
-		shake=.162
-		spark(spine.global_position,GLOW,17,1.15)
-		sfx("motor")
+		# Grounded phase-break stagger right on the arena deck (no abrupt sky-lift detour!)
+		invul=2.45
+		shake=.24
+		spark(spine.global_position,GLOW,34,1.65)
+		burst(spine.global_position,HOT if phase==2 else AZURE,2.8,true)
+		sfx("drop")
+		host.foley.play_cue("timpani",-2.,1.0)
+		if phase==1:
+			speak("p2_shift",BOOK.text("u7edd915fdb"),"旗舰装甲崩开了！它进入二阶段过载——小心低空扫荡光缆和星幕弹幕！",4.0)
+			hint("二阶段：跳过扫荡光缆 · 右键弹反弹幕核心击落旗舰！",3.8)
+		else:
+			speak("p3_shift",BOOK.text("u7edd915fdb"),"最后一道防线撑不住了！引它撞向场边钢柱露出核心，停下这场独角戏！",4.0)
+			hint("终阶段：引旗舰冲锋撞击场边发光钢柱，起跳斩破暴露核心！",3.8)
+		_windup("phase_shift",1.75)
 	else:
 		wounds=99.8
 		desperation=true
@@ -616,15 +629,15 @@ func _pursue(dt:float):
 	if duration<=0. or (radius<3.1 and attack_age>.44):
 		if phase==1:
 			circuit=0
-			_windup("hammer",1.05)
+			_windup("hammer",1.32)
 		elif phase==2:
 			circuit=0
-			_windup("coil_arm",1.04)
+			_windup("coil_arm",1.28)
 		elif desperation or count_in%2==1:
-			_windup("rush",1.33)
+			_windup("rush",1.38)
 		else:
 			circuit=0
-			_windup("sweep",.92)
+			_windup("sweep",1.26)
 func _melee(dt:float):
 	var slow:=action_name=="smash"
 	var wide:=action_name=="sweep"
@@ -637,6 +650,13 @@ func _melee(dt:float):
 		barrel_ray=d
 	hotspot.visible=not (touched and tempest.reflection_side>=0 and ions.decay>.12)
 	hotspot.position=rig.position+Vector3.UP*.077+barrel_ray*(.821 if wide else 1.676)
+	# Clear Sekiro-style glint & chime right as the parry window opens (0.38s before impact)
+	if not parry_glinted and not slow and duration<=.38 and duration>.04:
+		parry_glinted=true
+		sfx("smallbell")
+		if tempest and tempest.nav.size()>arm_side:
+			burst(tempest.nav[arm_side].global_position,MILK,1.65,true)
+			spark(tempest.nav[arm_side].global_position,AZURE,10,1.2)
 	if duration<=.014 and not touched:
 		touched=true
 		var offset:=planar(pos-hotspot.position)
@@ -665,13 +685,13 @@ func _melee(dt:float):
 		circuit+=1
 		arm_side=1-arm_side
 		if wide:
-			if circuit==1:_windup("sweep",1.411)
+			if circuit==1:_windup("sweep",1.45)
 			else:
 				count_in+=1
 				_windup("reel",1.589)
 		elif slow:_windup("reel",2.061)
-		elif circuit==3:_windup("smash",1.579)
-		else:_windup("hammer",.88)
+		elif circuit==3:_windup("smash",1.65)
+		else:_windup("hammer",1.18)
 func _whip():
 	if action_name=="coil_arm":
 		hotspot.show()
@@ -698,7 +718,7 @@ func _whip():
 		if circuit>=2 and not barrage_done:
 			barrage_done=true
 			nebula.begin(self)
-		elif circuit<3:_windup("coil_arm",.62)
+		elif circuit<3:_windup("coil_arm",1.08)
 		else:_windup("slam",1.548)
 func _shock():
 	var f:=clampf(attack_age/attack_limit,0.,1.)
@@ -759,8 +779,25 @@ func _ram(dt:float):
 		charge_available=false
 		_windup("reel",1.567)
 func _fight(dt:float):
-	if wounds>=100. and not desperation and action_name!="advance":
+	if wounds>=100. and not desperation and action_name not in ["advance","phase_shift"]:
 		_crack()
+		return
+	if action_name=="phase_shift":
+		rig.position=rig.position.move_toward(START_RIG,dt*5.5)
+		if int(attack_age*20.)%3==0:spark(spine.global_position,GLOW if phase==1 else HOT,4,1.15)
+		if duration<=0.:
+			phase+=1
+			wounds=0.
+			hull_now=100.
+			hull_trail=100.
+			poise=0.
+			circuit=0
+			hp=mini(_max_hp(),hp+1)
+			hp_trail=hp
+			reserve=1.
+			invul=1.0
+			_checkpoint_duel()
+			_windup("close",1.55)
 		return
 	if action_name=="finish":
 		if duration<=0.:go_to=4
@@ -856,7 +893,7 @@ func _duel_camera(dt:float):
 	_restore_lens()
 	var eye:Vector3
 	var target:Vector3
-	var fov:=72. if dash_t>0. else 66.
+	var fov:=72. if dash_t>0. else 68.
 	if phase==0:
 		var tracking:=smoothstep(0.,7.844,pos.x)
 		eye=V(3.57+tracking*3.216,1.52+pos.y*.233,maxf(7.14,pos.z+4.45))
@@ -874,16 +911,16 @@ func _duel_camera(dt:float):
 		high_view=move_toward(high_view,1. if action_name=="constellation" else 0.,dt*(.926 if action_name=="constellation" else 1.147))
 		if high_view!=found:_twilight(high_view)
 		if cam_locked:
-			var moving:=(3.917 if dash_t>0. else 5.849)*(1.-smoothstep(0.,.47,high_view))
+			var moving:=(3.35 if dash_t>0. else 4.35)*(1.-smoothstep(0.,.47,high_view))
 			var v:=rotate_toward(atan2(orbit_dir.x,orbit_dir.z),atan2(dir.x,dir.z),dt*moving)
 			orbit_dir=V(sin(v),0,cos(v))
 		else:
 			orbit_dir=V(sin(free_yaw),0,cos(free_yaw))
 		var right:=Vector3.UP.cross(orbit_dir)
 		if cam_locked:
-			eye=planar(pos)+orbit_dir*6.35+right*.55+Vector3.UP*(2.55+pos.y*.25)
-			var bias:=clampf(2.636/maxf(_gap(),.36),.30,.72)
-			target=planar(pos).lerp(planar(rig.position),bias)+right*.28+Vector3.UP*1.95-orbit_dir*.65
+			eye=planar(pos)+orbit_dir*7.45+right*.48+Vector3.UP*(2.85+pos.y*.25)
+			var bias:=clampf(2.636/maxf(_gap(),.36),.30,.68)
+			target=planar(pos).lerp(planar(rig.position),bias)+right*.24+Vector3.UP*1.98-orbit_dir*.55
 		else:
 			var dist:=6.6
 			var cp:=cos(free_pitch)

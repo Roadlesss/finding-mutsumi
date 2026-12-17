@@ -115,17 +115,17 @@ func _pin(a):
 	if epilogue!=2 or take_t<4.192:return
 	_kneel(a,take_t-4.192)
 	var x:=smoothstep(4.389,5.071,take_t)*(1.-smoothstep(5.48,6.019,take_t))
-	var rest:=smoothstep(4.192,4.65,take_t)*(1.-x)
+	var rest:=smoothstep(4.192,4.72,take_t)*(1.-x)
 	var end:=_hairpin()
-	var own_lap:Vector3=a.global_position+V(-.14,.46,.22)
 	if a.has_method("gesture"):
-		a.gesture(".L","point_gesture" if x>.25 else "clasp_shy",maxf(x*.761,rest*.55))
-		a.gesture(".R","clasp_shy",.55)
+		a.gesture(".L","point_gesture" if x>.25 else "clasp_shy",maxf(x*.761,rest*.62))
+		a.gesture(".R","clasp_shy",smoothstep(4.192,4.72,take_t)*.62)
 	if x>.01:
 		P.grip(a,1.,end+V(.119+.047*(1.-x),.032,.024),Vector3.LEFT,x,Vector3.DOWN)
 	if rest>.01:
-		P.grip(a,1.,own_lap+V(-.05,.04,.02),V(-.4,-.3,.85).normalized(),rest*.88,Vector3.UP)
-	P.grip(a,-1.,own_lap+V(.08,.02,.04),V(-.3,-.35,.88).normalized(),smoothstep(4.192,4.7,take_t)*.88,Vector3.UP)
+		# Natural local-space kneeling lap rest: both hands gently cupped on knees/lap, zero wrist twist
+		P.arm(a,true,V(.24,-.86,.22),V(-.36,-.58,.58),rest*.82)
+	P.arm(a,false,V(-.24,-.86,.22),V(.36,-.58,.58),smoothstep(4.192,4.72,take_t)*.82)
 	a.joint("Neck",V(-.172,-.21,.03))
 	_face(a,.076+.141*(1.-x),-.847-.084*x,.058,smoothstep(4.31,4.831,take_t))
 
@@ -446,7 +446,7 @@ func reunion_tick(dt:float):
 	_mist(dt,false)
 
 func _skip_epilogue():
-	if host.get("signs") and host.signs.has_method("quiet"):host.signs.quiet(true)
+	if host.get("signs") and host.signs.has_method("cancel_voice"):host.signs.cancel_voice("")
 	upper.position=V(PLATFORM.x,.007,PLATFORM.z)
 	rig.position=stand_point+Vector3.DOWN*14.
 	doll.position=perch.home()
@@ -459,6 +459,17 @@ func _skip_epilogue():
 	rider.position=HANDOVER-Vector3.RIGHT*1.021
 	cargo[0].rotation.y=1.949
 	cargo[1].rotation.y=-1.949
+	# Ensure the backstage moon flats and gangway are fully lowered so skipping NEVER softlocks exit!
+	moonstage.started=true
+	moonstage.time=10.0
+	moonstage.locked=true
+	if is_instance_valid(moonstage.hinge):moonstage.hinge.rotation.z=0.0
+	if is_instance_valid(moonstage.lever):moonstage.lever.rotation.x=.257
+	if is_instance_valid(moonstage.lamps):moonstage.lamps.show()
+	for i in moonstage.leaves.size():
+		var side:float=-1. if i==0 else 1.
+		moonstage.leaves[i].rotation.y=side*1.882
+		moonstage.leaves[i].position.x=moonstage.MOON.x+side*15.36
 	pos=MARK_N
 	nyamu.position=pos
 	motion(uika,"rise",.4)

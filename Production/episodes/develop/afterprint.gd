@@ -224,6 +224,8 @@ func _ask():
 	known=true
 	g.host.mark("met:taki")
 	g.host.voice("7.taki_quest",7.137)
+	if g.host.get("signs") and g.host.signs.has_method("alert"):
+		g.host.signs.alert("【立希支线】拍照片贴在前方负片帘即可显影升起放行（主线在左侧红墙）")
 	g.host.perform(guide,"wave",1.664,g.cam.position)
 	g._save(g.last_safe)
 

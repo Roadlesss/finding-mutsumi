@@ -43,39 +43,21 @@ func tick(g,a:Vector3,b:Vector3,t:float,clock:float,open:bool,pending:bool):
 	if not fixture:return
 	fixture.visible=g.summit and not g.jamming and not g.broadside.active
 	if not fixture.visible:return
-	var axis:=(b-a).normalized()
-	var side:=axis.cross(Vector3.UP)
-	var mix:=smoothstep(.0,.185,t)*(1.-smoothstep(.882,1.,t))
-	var here:=a.lerp(b,t) if open else a+axis*1.074
-	if open:here.y+=g.bells.lift(t)
-	var v:=.601+.09*sin(clock*2.941)+mix*.28
-	body.position=here+side*(1.028+.16*sin(clock*3.76)+.179*mix)+Vector3.UP*v
-	body.rotation=Vector3(.31+.15*sin(clock*2.1),-.34+.18*cos(clock*3.89),-.107-mix*.23+.043*sin(clock*4.291))
-	gyro.rotation=Vector3(.144*mix,.0,.083*sin(clock*4.17))
-	gyro.position.y=-.018+.064*sin(clock*7.)
-	optic.position.x=.019*sin(clock*3.127)-mix*.019
-	optic.position.y=.009*cos(clock*4.)-mix*.007
-	for mat in inlays:mat.emission_energy_multiplier=.6+mix*1.158+.165*sin(clock*11.78)
-	if not pending:illuminated=-1
-	var building:=open and pending and (t<.999 or illuminated<28)
+	var here:=Vector3(7.1,13.65,-1.15)
+	if open:
+		var orbit_a:=clock*.65
+		here=Vector3(5.6+cos(orbit_a)*2.4,14.15+sin(orbit_a*1.7)*.28,-1.55+sin(orbit_a)*.65)
+	var v:=.18+.09*sin(clock*2.941)
+	body.position=here+Vector3.UP*v
+	body.rotation=Vector3(.16+.08*sin(clock*2.1),-.42+.24*cos(clock*1.3),-.06+.04*sin(clock*2.5))
+	gyro.rotation=Vector3(.12*sin(clock*1.8),.0,.083*sin(clock*4.17))
+	gyro.position.y=-.018+.04*sin(clock*5.)
+	optic.position.x=.015*sin(clock*3.127)
+	optic.position.y=.008*cos(clock*4.)
+	for mat in inlays:mat.emission_energy_multiplier=(1.25 if open else .55)+.18*sin(clock*6.5)
 	for part in rods:
-		part[0].visible=building
-		part[1].visible=building
-		if not building:continue
-		var p:Vector3=body.transform*part[3]
-		var end:=here+side*float(part[2])*(.157+.646*absf(sin(clock*18.36)))
-		var direction:=Quaternion(Vector3.UP,p.direction_to(end))
-		for j in 2:
-			var n:Node3D=part[j]
-			n.position=(p+end)*.5
-			n.quaternion=direction
-			n.scale=Vector3(1.,p.distance_to(end),1.)
-	guide.position=here+Vector3.UP*.199
-	guide.light_energy=2.728+.879*cos(clock*23.74) if building else .0
-	if building:
-		var fresh:=28 if t>=.999 else floori(28.*t)
-		while illuminated<fresh:
-			illuminated+=1
-			var star:Vector3=a.lerp(b,illuminated/28.)+side*(.643 if illuminated%2 else -.643)+Vector3.UP*(.034+g.bells.lift(illuminated/28.))
-			g.spark(fixture.to_global(star),g.GLOW if illuminated%2 else g.HOT,3,.437)
+		part[0].visible=false
+		part[1].visible=false
+	guide.position=body.position+Vector3.DOWN*.18
+	guide.light_energy=1.35+.35*cos(clock*4.2) if open else .35
 

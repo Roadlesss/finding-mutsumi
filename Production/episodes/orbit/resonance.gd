@@ -3,6 +3,7 @@ extends Control
 # the value of the player action is looked up at render/press time.
 const BOOK=preload("res://wording.gd")
 const MOTES=preload("res://vfx/motes.gd")
+const DRUM_POSE=preload("res://episodes/wheat/pose.gd")
 const PULSE:=60./112.
 const LENGTH:=56.*PULSE
 const OFFSET:=2.76
@@ -59,6 +60,10 @@ var point_light:OmniLight3D
 var back_light:OmniLight3D
 var lanterns:Node3D
 var sticks:Array[Node3D]=[]
+var drum_kit:Node3D
+var pad_rings:Array[Node3D]=[]
+var cymbal_node:Node3D
+var prev_pose_cb:Callable
 var aims:=[]
 var tone:=[.0,.0]
 var count_in:=-1
@@ -107,16 +112,74 @@ func enter(h,live,cat):
 		var tip:=Vector3(7.101+x*4.18,14.038-.286*pow(absf(x)*2.,1.64)+.062*cos(j*1.781),-1.147)
 		aims.append(tip)
 	sticks.clear()
-	if scene.nyamu.has_method("socket"):
-		for hand_name in ["Hand.L","Hand.R"]:
-			var hnode:Node3D=scene.nyamu.socket(hand_name)
-			if is_instance_valid(hnode):
-				var st:Node3D=scene.group(hnode,Vector3(0.,.04,.02))
-				scene.filament(st,Vector3(0.,-.04,0.),Vector3(0.,.31,0.),.009,scene.GLOW,1.25)
-				scene.oval(st,Vector3(0.,.32,0.),Vector3(.018,.024,.018),scene.AZURE,2.2)
-				st.rotation=Vector3(1.12,0.,0.)
-				sticks.append(st)
+	pad_rings.clear()
+	if is_instance_valid(scene.plate):scene.plate.hide()
+	# Build a crisp Starlight Twin-Snare & Cymbal Drum Kit right in front of drummer Nyamu!
+	drum_kit=scene.group(lanterns,Vector3(6.62,12.0,0.13))
+	drum_kit.rotation.y=0.67
+	# Chrome tripod stand & main central mast
+	scene.filament(drum_kit,Vector3(0.,0.,0.),Vector3(0.,.84,0.),.018,scene.STEEL,.15)
+	for leg_i in 3:
+		var ang:=float(leg_i)*TAU/3.+.4
+		scene.filament(drum_kit,Vector3(0.,.28,0.),Vector3(cos(ang)*.24,0.,sin(ang)*.24),.012,scene.STEEL,.1)
+	# Twin glowing starlight electronic snare/tom pads (left cyan = A, right warm amber = D)
+	for side_i in 2:
+		var sx:float=-.19 if side_i==0 else .19
+		var pad_col:String=scene.AZURE if side_i==0 else scene.GLOW
+		var arm_p:=Vector3(sx,.84,.02)
+		scene.filament(drum_kit,Vector3(0.,.74,0.),arm_p,.011,scene.STEEL,.15)
+		var pad:Node3D=scene.group(drum_kit,arm_p)
+		pad.rotation=Vector3(-.22,0.,-sx*.45)
+		scene.drum(pad,Vector3(0.,-.04,0.),.155,.085,"1a233d",.12,1.,28)
+		scene.drum(pad,Vector3(0.,.005,0.),.148,.014,"eef8ff",.38,1.,28)
+		var rim_n:Node3D=scene.ring(pad,Vector3(0.,.012,0.),.154,.013,pad_col,1.85)
+		pad_rings.append(rim_n)
+	# Sleek brass crash cymbal on Nyamu's right-front side
+	scene.filament(drum_kit,Vector3(.34,0.,-.14),Vector3(.34,1.18,-.14),.012,scene.STEEL,.15)
+	for leg_j in 3:
+		var cang:=float(leg_j)*TAU/3.
+		scene.filament(drum_kit,Vector3(.34,.22,-.14),Vector3(.34+cos(cang)*.16,0.,-.14+sin(cang)*.16),.009,scene.STEEL,.1)
+	cymbal_node=scene.group(drum_kit,Vector3(.34,1.18,-.14))
+	cymbal_node.rotation=Vector3(-.26,0.,.18)
+	scene.drum(cymbal_node,Vector3.ZERO,.24,.009,"f2c76b",.42,1.,32)
+	scene.oval(cymbal_node,Vector3(0.,.014,0.),Vector3(.055,.022,.055),"ffe6a8",.85)
+	# Clean drumsticks placed cleanly in world-tracked hands (aligned forward toward pads via _drum_pose)
+	for side_i in 2:
+		var st:Node3D=scene.group(lanterns)
+		var col:String=scene.AZURE if side_i==0 else scene.GLOW
+		scene.filament(st,Vector3(0.,0.,-.05),Vector3(0.,0.,.28),.0075,"fff2d6",.45)
+		scene.oval(st,Vector3(0.,0.,.29),Vector3(.012,.012,.018),col,2.1)
+		sticks.append(st)
+	if "portrait_pose" in scene.nyamu:
+		prev_pose_cb=scene.nyamu.portrait_pose
+		scene.nyamu.portrait_pose=_drum_pose
 	_restart()
+
+func _drum_pose(a):
+	if not go or settled or not is_instance_valid(a) or not a.joints:return
+	var beat_l:float=clampf(held[0]/.187,0.,1.)
+	var beat_r:float=clampf(held[1]/.187,0.,1.)
+	var sway:=sin(age/PULSE*PI)*.045
+	# Left arm (A beat -> left cyan pad), Right arm (D beat -> right amber pad)
+	DRUM_POSE.arm(a,true,Vector3(.26,-.64,.52),Vector3(-.18,-.22-.34*beat_l+sway,.84),.92)
+	DRUM_POSE.arm(a,false,Vector3(-.26,-.64,.52),Vector3(.18,-.22-.34*beat_r-sway,.84),.92)
+	if a.has_method("gesture"):
+		a.gesture(".L","grip_bar",.88)
+		a.gesture(".R","grip_bar",.88)
+	if a.has_method("socket"):
+		for idx in 2:
+			if idx>=sticks.size() or not is_instance_valid(sticks[idx]):continue
+			var hname:String="Hand.L" if idx==0 else "Hand.R"
+			var hnode:Node3D=a.socket(hname)
+			if is_instance_valid(hnode) and is_instance_valid(drum_kit):
+				var hand_p:Vector3=hnode.global_position
+				var pad_local:=Vector3(-.18 if idx==0 else .18,.86,.02)
+				var pad_world:Vector3=drum_kit.to_global(pad_local)
+				var lift:float=(1.-(beat_l if idx==0 else beat_r))*.14
+				var aim_pt:=pad_world+Vector3.UP*lift
+				sticks[idx].global_position=hand_p
+				if hand_p.distance_squared_to(aim_pt)>.0004:
+					sticks[idx].look_at(aim_pt,Vector3.UP,true)
 
 func _restart():
 	if audio:host.foley.end_concert()
@@ -169,10 +232,11 @@ func _leave(won:bool):
 	scene.nyamu.global_transform=from_body
 	solo.global_transform=from_cat
 	scene.pos=from_position
+	if "portrait_pose" in scene.nyamu and scene.nyamu.portrait_pose==_drum_pose:
+		scene.nyamu.portrait_pose=prev_pose_cb
 	if is_instance_valid(lanterns):lanterns.queue_free()
-	for st in sticks:
-		if is_instance_valid(st):st.queue_free()
 	sticks.clear()
+	pad_rings.clear()
 	scene.finish_jam(won)
 	get_parent().queue_free()
 func time_stamp()->float:
@@ -331,6 +395,12 @@ func _stage(dt:float):
 	scene.cam.fov=lerpf(prev_fov,40.983,enter)
 	point_light.light_energy=1.216+tone[0]*1.541+throb*.259
 	back_light.light_energy=1.123+tone[1]*1.429+throb*.211
+	for pi in pad_rings.size():
+		if is_instance_valid(pad_rings[pi]):
+			var sc:float=1.+.16*float(tone[pi])
+			pad_rings[pi].scale=Vector3(sc,sc,sc)
+	if is_instance_valid(cymbal_node):
+		cymbal_node.rotation.x=-.26+.12*sin(age*18.)*maxf(float(tone[0]),float(tone[1]))
 	var bells=scene.bells
 	var n:=maxi(0,mini(13,floori(elapsed/(PULSE*4.))))
 	for k in bells.ornaments.size():

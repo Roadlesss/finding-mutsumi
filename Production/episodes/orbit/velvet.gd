@@ -202,7 +202,7 @@ func _home():
 	FLEET.make(hatch,"LensFrame",V(0,1.634,-.17),Vector3.ONE*2.497,4).rotation.z=.783
 	pocket=FLEET.make(cloth,"Receiver",V(1.64,stem_layer,-.713))
 	counter=FLEET.make(cloth,"Lock",V(4.53,stem_layer+2.,0.))
-	filament(cloth,V(4.53,stem_layer+2.,-.032),V(4.53,stem_layer+12.,-.032),.036,GLOW,.517)
+	filament(counter,V(0.,0.,-.032),V(0.,10.,-.032),.036,GLOW,.517)
 	counter.visible=not clasp_open
 	for i in 5:
 		var p:=V(5.+i*4.21,stem_layer+1.39+sin(i*.88)*.823,0)
@@ -308,23 +308,37 @@ func _racket():
 	play_step(next,[.335,.365,.573][next-1])
 	tower_mark=flourish_contact
 
+func _knot_near(k:Array,pad:=0.)->bool:
+	if k[1].open:return false
+	var a_pt:Vector3=k[0].global_position
+	var b_pt:Vector3=k[1].node.global_position
+	var mid_pt:Vector3=(a_pt+b_pt)*.5-Vector3.UP*.581
+	var hit_c:Vector3=pos+Vector3.UP*1.05
+	var offset:Vector3=a_pt-hit_c
+	if absf(offset.x)<3.35+pad and absf(offset.y)<2.65+pad:return true
+	for pair in [[a_pt,mid_pt],[mid_pt,b_pt],[a_pt,b_pt]]:
+		var p0:=Vector2(pair[0].x,pair[0].y)
+		var p1:=Vector2(pair[1].x,pair[1].y)
+		var seg:=p1-p0
+		var t_seg:float=clampf((Vector2(hit_c.x,hit_c.y)-p0).dot(seg)/maxf(.001,seg.length_squared()),0.,1.)
+		if Vector2(hit_c.x,hit_c.y).distance_to(p0+seg*t_seg)<2.55+pad:return true
+	return false
+
 func _sweep_contact():
 	var contacted:bool=false
 	if wings.inside:
 		contacted=wings.hit_stop()
 	else:
 		for k in knots:
-			if k[1].open:continue
-			var a_pt:Vector3=k[0].global_position
-			var b_pt:Vector3=k[1].node.global_position
-			var hit_c:Vector3=pos+Vector3.UP*1.05
-			var seg_ab:=Vector2(b_pt.x-a_pt.x,b_pt.y-a_pt.y)
-			var t_seg:float=clampf(Vector2(hit_c.x-a_pt.x,hit_c.y-a_pt.y).dot(seg_ab)/maxf(.001,seg_ab.length_squared()),0.,1.)
-			var nearest:=Vector2(a_pt.x,a_pt.y)+seg_ab*t_seg
-			var dist_seg:float=Vector2(hit_c.x,hit_c.y).distance_to(nearest)
-			var offset:Vector3=a_pt-hit_c
-			if (absf(offset.x)<3.15 and absf(offset.y)<2.35) or dist_seg<2.35:
+			if _knot_near(k,.2):
 				_cut(k)
+				contacted=true
+		if roll==2 and not clasp_open and pull_time<=0. and is_instance_valid(counter) and counter.visible:
+			if absf(pos.x-4.53)<3.4 and pos.y>stem_layer-.8:
+				pull_time=.001
+				sfx("rail")
+				act("reach",.79,true)
+				stride_v=Vector3.ZERO
 				contacted=true
 		for s in specks:
 			if s.dir!=face and s.n.position.distance_to(pos+Vector3.UP*.95)<2.15:
@@ -485,7 +499,7 @@ func swing_velvet(event:InputEvent):
 	if not held_board:return
 	if event.is_action_pressed("extra"):
 		for k in knots:
-			if not k[1].open and pos.distance_to(k[0].global_position)<3.3:
+			if _knot_near(k,.35):
 				_racket()
 				_cut(k)
 				ring_contact(false)
@@ -585,7 +599,7 @@ func _unspool(dt:float):
 func cloth_tick(dt:float):
 	if tower_mark>.0:
 		tower_mark-=dt
-		if tower_mark<=.0 and lost_time<=.0 and dash_t<=0.:
+		if tower_mark<=.0 and lost_time<=.0:
 			_sweep_contact()
 	if buffered_cut>.0:
 		buffered_cut-=dt
@@ -762,8 +776,8 @@ func cloth_tick(dt:float):
 		elif travel<27.:hud_line=key("back")+" + "+key("action")+BOOK.text("u446fd0ad95")
 		elif travel>56. and travel<68.:hud_line=key("lens")+"   "+BOOK.text("6.deflect_now")
 	for k in knots:
-		if not k[1].open and pos.distance_to(k[0].position)<2.98:
-			hud_line=key("action")+"   "+BOOK.text("6.cable")
+		if _knot_near(k,.25):
+			hud_line=key("action")+" / "+key("extra")+"   "+BOOK.text("6.cable")
 			break
 	wings.prompt()
 	crossings.prompt()

@@ -152,6 +152,7 @@ func _progress():
 			preview.hide()
 			doll.show()
 			host.foley.silence(.526)
+			host.say(preload("res://wording.gd").text("ub6aee22c47"),"前面亮着红光的那台机器是……暗房的照片放大机？！如果把变小的睦放进放大光圈下重新显影的话，说不定能把她变回原样！",4.6)
 			_save("sink")
 
 func _look_at_world():

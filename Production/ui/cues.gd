@@ -313,6 +313,7 @@ func _draw():
 			var shot_time:=elapsed-float(cue.start)
 			if bench:
 				gal.paint(self,face,fs,line,shot_time,a)
+				letters(font,"Enter / → 快进",Vector2(size.x-158.,size.y-24.),14,Color(1.,1.,1.,.58*a),false)
 			else:
 				var steady:bool=game.controls.prefs.reduced
 				var scroll:=0. if steady else 1.-smoothstep(.0,.124,shot_time)
@@ -345,7 +346,7 @@ func _draw():
 				pos.x+=prefix
 				var tint:=ink.lerp(Color.WHITE,.92)
 				letters(face,line,pos,fs,Color(tint,op),false)
-				letters(small,"Enter / → 快进",Vector2(panel.end.x-108,panel.end.y+15),13,Color(1.,1.,1.,.52*op),false)
+				letters(font,"Enter / → 快进",Vector2(panel.end.x-112,panel.end.y+16),13,Color(1.,1.,1.,.58*op),false)
 	if opening>0. and not _ticket() and not _cutin():
 		var compact:bool=is_instance_valid(game.live) and game.live.has_method("in_cg") and bool(game.live.in_cg())
 		PRINT.entrance(self,last_chapter,chapter_name,opening,game.controls.prefs.reduced,compact)
